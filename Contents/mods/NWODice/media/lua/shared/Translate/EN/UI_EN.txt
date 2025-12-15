@@ -1,0 +1,228 @@
+UI_AR = {
+    UI_prof_survivor = "Survivor",
+
+    UI_trait_NWODiceFastCoagulation = "Fast Coagulation",
+    UI_trait_NWODiceFastCoagulationDesc = "Your blood clots quickly, reducing the risk of severe bleeding.",
+    
+    UI_trait_NWODiceHeavyLifter = "Heavy Lifter",
+    UI_trait_NWODiceHeavyLifterDesc = "Increased carrying capacity allows you to lift heavy objects with ease.",
+    
+    UI_trait_NWODiceWeak = "Weak",
+    UI_trait_NWODiceWeakDesc = "Lower physical strength makes lifting objects challenging.",
+    
+    UI_trait_NWODiceVeryWeak = "Very Weak",
+    UI_trait_NWODiceVeryWeakDesc = "Extremely low strength limits your ability to handle weight.",
+    
+    UI_trait_NWODiceUnfit = "Unfit",
+    UI_trait_NWODiceUnfitDesc = "Poor fitness results in decreased stamina and physical performance.",
+    
+    UI_trait_NWODiceVeryUnfit = "Very Unfit",
+    UI_trait_NWODiceVeryUnfitDesc = "Extremely unfit, severely limiting your endurance.",
+    
+    UI_trait_NWODiceAmateurCarpenter = "Amateur Carpenter",
+    UI_trait_NWODiceAmateurCarpenterDesc = "Basic carpentry skills allow you to perform simple repairs.",
+    
+    UI_trait_NWODiceAmateurFarmer = "Amateur Farmer",
+    UI_trait_NWODiceAmateurFarmerDesc = "You possess rudimentary farming skills for basic cultivation.",
+    
+    UI_trait_NWODiceAmateurDoctor = "Amateur Doctor",
+    UI_trait_NWODiceAmateurDoctorDesc = "Basic medical knowledge helps with minor injuries.",
+    
+    UI_trait_NWODiceAmateurMechanic = "Amateur Mechanic",
+    UI_trait_NWODiceAmateurMechanicDesc = "Limited mechanical and electrical skills assist in simple tasks.",
+    
+    UI_trait_NWODiceAmateurMetalworker = "Amateur Metalworker",
+    UI_trait_NWODiceAmateurMetalworkerDesc = "You have basic metalworking abilities for minor repairs.",
+    
+    UI_trait_NWODiceAmateurHomesteader = "Amateur Homesteader",
+    UI_trait_NWODiceAmateurHomesteaderDesc = "Simple farming and cooking skills help you maintain a basic homestead.",
+    
+    UI_trait_NWODiceAmateurShooter = "Amateur Shooter",
+    UI_trait_NWODiceAmateurShooterDesc = "Basic shooting skills improve your aim slightly.",
+    
+    UI_trait_NWODiceAmateurOutdoorsman = "Amateur Outdoorsman",
+    UI_trait_NWODiceAmateurOutdoorsmanDesc = "Fundamental outdoor skills enhance your survival in the wild.",
+    
+    UI_trait_NWODiceAmateurAthlete = "Amateur Athlete",
+    UI_trait_NWODiceAmateurAthleteDesc = "Basic athletic abilities grant a slight edge in physical challenges.",
+    
+    UI_trait_NWODiceAmateurRogue = "Amateur Rogue",
+    UI_trait_NWODiceAmateurRogueDesc = "Rudimentary rogue skills improve your stealth and agility.",
+    
+    UI_trait_NWODiceAmateurFighterSurvival = "Amateur Fighter (Survival)",
+    UI_trait_NWODiceAmateurFighterSurvivalDesc = "Basic survival fighting skills give you a minor advantage in combat.",
+    
+    UI_trait_NWODiceAmateurFighterBlunt = "Amateur Fighter (Blunt)",
+    UI_trait_NWODiceAmateurFighterBluntDesc = "Your introductory training with blunt weapons enhances your combat effectiveness, allowing you to deliver more powerful strikes.",
+    
+    UI_trait_NWODiceAmateurFighterBlade = "Amateur Fighter (Blade)",
+    UI_trait_NWODiceAmateurFighterBladeDesc = "Basic blade skills enhance your ability with edged weapons.",
+
+    UI_trait_NWODiceAmateurTailor = "Amateur Tailor",
+    UI_trait_NWODiceAmateurTailorDesc = "Basic tailoring skills allow you to perform simple clothing repairs.",
+
+    UI_trait_NWODiceAmateurElectrician = "Amateur Electrician",
+    UI_trait_NWODiceAmateurElectricianDesc = "Basic electrical knowledge helps with simple wiring tasks.",
+    
+    UI_trait_NWODiceExperiencedCarpenter = "Experienced Carpenter",
+    UI_trait_NWODiceExperiencedCarpenterDesc = "Advanced carpentry skills allow for more refined constructions.",
+    
+    UI_trait_NWODiceExperiencedFarmer = "Experienced Farmer",
+    UI_trait_NWODiceExperiencedFarmerDesc = "Better farming techniques yield improved crop production.",
+    
+    UI_trait_NWODiceExperiencedDoctor = "Experienced Doctor",
+    UI_trait_NWODiceExperiencedDoctorDesc = "Advanced medical skills help treat more serious injuries.",
+    
+    UI_trait_NWODiceExperiencedMechanic = "Experienced Mechanic",
+    UI_trait_NWODiceExperiencedMechanicDesc = "Improved mechanical and electrical skills assist with complex tasks.",
+    
+    UI_trait_NWODiceExperiencedMetalworker = "Experienced Metalworker",
+    UI_trait_NWODiceExperiencedMetalworkerDesc = "Enhanced metalworking skills enable higher quality repairs.",
+    
+    UI_trait_NWODiceExperiencedHomesteader = "Experienced Homesteader",
+    UI_trait_NWODiceExperiencedHomesteaderDesc = "Improved farming and cooking skills lead to a better-maintained homestead.",
+    
+    UI_trait_NWODiceExperiencedShooter = "Experienced Shooter",
+    UI_trait_NWODiceExperiencedShooterDesc = "Refined shooting skills significantly improve your accuracy.",
+    
+    UI_trait_NWODiceExperiencedOutdoorsman = "Experienced Outdoorsman",
+    UI_trait_NWODiceExperiencedOutdoorsmanDesc = "Advanced outdoor skills boost your survival capabilities in nature.",
+    
+    UI_trait_NWODiceExperiencedAthlete = "Experienced Athlete",
+    UI_trait_NWODiceExperiencedAthleteDesc = "Enhanced athletic ability provides a noticeable advantage in physical activities.",
+    
+    UI_trait_NWODiceExperiencedRogue = "Experienced Rogue",
+    UI_trait_NWODiceExperiencedRogueDesc = "Improved rogue skills enhance your stealth and agility.",
+    
+    UI_trait_NWODiceExperiencedFighterSurvival = "Experienced Fighter (Survival)",
+    UI_trait_NWODiceExperiencedFighterSurvivalDesc = "Advanced survival fighting techniques give you a clear edge in combat.",
+    
+    UI_trait_NWODiceExperiencedFighterBlunt = "Experienced Fighter (Blunt)",
+    UI_trait_NWODiceExperiencedFighterBluntDesc = "Refined blunt weapon skills increase your combat effectiveness.",
+    
+    UI_trait_NWODiceExperiencedFighterBlade = "Experienced Fighter (Blade)",
+    UI_trait_NWODiceExperiencedFighterBladeDesc = "Enhanced blade skills improve your proficiency with edged weapons.",
+
+    UI_trait_NWODiceExperiencedTailor = "Experienced Tailor",
+    UI_trait_NWODiceExperiencedTailorDesc = "Advanced tailoring skills allow for quality clothing repairs and modifications.",
+
+    UI_trait_NWODiceExperiencedElectrician = "Experienced Electrician",
+    UI_trait_NWODiceExperiencedElectricianDesc = "Improved electrical knowledge helps with complex wiring systems.",
+    
+    UI_trait_NWODiceExpertCarpenter = "Expert Carpenter",
+    UI_trait_NWODiceExpertCarpenterDesc = "Master carpentry skills allow you to build with exceptional quality.",
+    
+    UI_trait_NWODiceExpertFarmer = "Expert Farmer",
+    UI_trait_NWODiceExpertFarmerDesc = "Expert farming techniques lead to bountiful harvests.",
+    
+    UI_trait_NWODiceExpertDoctor = "Expert Doctor",
+    UI_trait_NWODiceExpertDoctorDesc = "Expert medical knowledge lets you treat even the most serious injuries.",
+    
+    UI_trait_NWODiceExpertMechanic = "Expert Mechanic",
+    UI_trait_NWODiceExpertMechanicDesc = "Masterful mechanical and electrical skills enable you to solve complex problems.",
+    
+    UI_trait_NWODiceExpertMetalworker = "Expert Metalworker",
+    UI_trait_NWODiceExpertMetalworkerDesc = "Expert metalworking skills let you craft and repair with precision.",
+    
+    UI_trait_NWODiceExpertHomesteader = "Expert Homesteader",
+    UI_trait_NWODiceExpertHomesteaderDesc = "Exceptional farming and cooking skills ensure your homestead thrives.",
+    
+    UI_trait_NWODiceExpertShooter = "Expert Shooter",
+    UI_trait_NWODiceExpertShooterDesc = "Expert shooting skills dramatically enhance your marksmanship.",
+    
+    UI_trait_NWODiceExpertOutdoorsman = "Expert Outdoorsman",
+    UI_trait_NWODiceExpertOutdoorsmanDesc = "Expert outdoor skills greatly increase your survival chances in harsh environments.",
+    
+    UI_trait_NWODiceExpertAthlete = "Expert Athlete",
+    UI_trait_NWODiceExpertAthleteDesc = "Exceptional athletic ability gives you superior performance in physical activities.",
+    
+    UI_trait_NWODiceExpertRogue = "Expert Rogue",
+    UI_trait_NWODiceExpertRogueDesc = "Master rogue skills allow you to move unseen and strike swiftly.",
+    
+    UI_trait_NWODiceExpertFighterSurvival = "Expert Fighter (Survival)",
+    UI_trait_NWODiceExpertFighterSurvivalDesc = "Expert survival fighting techniques make you a formidable combatant.",
+    
+    UI_trait_NWODiceExpertFighterBlunt = "Expert Fighter (Blunt)",
+    UI_trait_NWODiceExpertFighterBluntDesc = "Your expertise of blunt weapons enables you to deliver crushing blows, significantly increasing your damage output.",
+    
+    UI_trait_NWODiceExpertFighterBlade = "Expert Fighter (Blade)",
+    UI_trait_NWODiceExpertFighterBladeDesc = "Expert blade skills ensure precision and lethal strikes with edged weapons.",
+
+    UI_trait_NWODiceExpertTailor = "Expert Tailor",
+    UI_trait_NWODiceExpertTailorDesc = "Master tailoring skills allow you to craft and repair clothing with exceptional quality.",
+
+    UI_trait_NWODiceExpertElectrician = "Expert Electrician",
+    UI_trait_NWODiceExpertElectricianDesc = "Expert electrical knowledge allows you to handle the most complex electrical systems.",
+
+    UI_trait_NWODiceTemporaryInjury = "Temporary Injury",
+    UI_trait_NWODiceTemporaryInjuryDesc = "A recent wound still hampers your movement or focus. It'll pass, but not without slowing you down in the meantime.",
+
+    UI_trait_verystrong = "Very Strong",
+    UI_trait_verystrongdesc = "A lifetime of arduous, hard, manual labour has provided you with highly above average strength.",
+
+    UI_trait_veryfit = "Very Fit",
+    UI_trait_veryfitdesc = "A lifetime of hobbyist jogging, sprinting, distance training, or just door-to-door sales has given you above average stamina.",
+
+    UI_trait_NWODiceBattleHardened = "Battle-Hardened",
+    UI_trait_NWODiceBattleHardenedDesc = "You've seen the worst and walked away. Scarred, but stronger. Trauma has become your teacher.",
+
+    UI_trait_NWODiceScarred = "Scarred",
+    UI_trait_NWODiceScarredDesc = "Physical scars remind you of close calls and hard lessons. They don't hurt, but they tell a story, and maybe give others pause.",
+
+    UI_trait_NWODiceImpairedHearing = "Impaired Hearing",
+    UI_trait_NWODiceImpairedHearingDesc = "Your hearing isn't what it used to be. Conversations are muffled, danger sounds further away.",
+
+    UI_trait_NWODiceMentalScar = "Mental Scar",
+    UI_trait_NWODiceMentalScarDesc = "Something broke inside. The wound is invisible, but the weight is real. Caution, fear, or doubt slows you.",
+
+    UI_trait_NWODiceLimp = "Limp",
+    UI_trait_NWODiceLimpDesc = "Your gait is uneven from past injury. You move slower, and running can be painful.",
+
+    UI_trait_NWODiceBlurredVision = "Blurred Vision",
+    UI_trait_NWODiceBlurredVisionDesc = "Things just don't look right. Edges blur, and details slip past. Whether from trauma or nerves, your eyes can't focus like they should.",
+
+    UI_trait_NWODiceSpinalInjury = "Spinal Injury",
+    UI_trait_NWODiceSpinalInjuryDesc = "Damage to the spine has disrupted your coordination and strength. Recovery is uncertain.",
+
+    UI_trait_NWODiceDamagedMuscles = "Damaged Muscles",
+    UI_trait_NWODiceDamagedMusclesDesc = "Torn or atrophied muscles limit your strength and stamina. The pain is constant.",
+
+    UI_trait_NWODiceDamagedNerves = "Damaged Nerves",
+    UI_trait_NWODiceDamagedNervesDesc = "Your nerves misfire or stay silent entirely. Limbs tremble or fail, and fine control is a struggle.",
+
+    UI_trait_NWODiceMissingEye = "Missing Eye",
+    UI_trait_NWODiceMissingEyeDesc = "You've lost an eye. Depth perception and peripheral vision are permanently compromised.",
+
+    UI_trait_NWODiceMissingFingers = "Missing Fingers",
+    UI_trait_NWODiceMissingFingersDesc = "You've lost a few fingers. Grip strength, dexterity, and finesse all took the hit. Tasks that need precision feel clumsy and frustrating.",
+
+    UI_trait_NWODiceBadlyHealedLimb = "Badly Healed Limb",
+    UI_trait_NWODiceBadlyHealedLimbDesc = "A broken limb healed wrong. It works, but not well. Pain and limited mobility follow every move.",
+
+    UI_trait_NWODiceDamagedOrgans = "Damaged Organs",
+    UI_trait_NWODiceDamagedOrgansDesc = "Internal injuries have left your body weaker and less efficient. Pain, fatigue, and risk of collapse come easier.",
+
+    UI_trait_NWODiceBrainDamage = "Brain Damage",
+    UI_trait_NWODiceBrainDamageDesc = "Injury to the brain has left its mark. Your thoughts can become sluggish, memory unreliable.",
+
+    UI_trait_NWODiceDamagedTendons = "Damaged Tendons",
+    UI_trait_NWODiceDamagedTendonsDesc = "Your movements are stiff and limited, tendons refusing to stretch or flex like they used to.",
+
+    UI_trait_NWODiceMentalTrauma = "Mental Trauma",
+    UI_trait_NWODiceMentalTraumaDesc = "The past haunts you. Flashbacks, intrusive thoughts, and anxiety make even routine tasks unpredictable.",
+
+    UI_trait_NWODiceMissingLeg = "Missing Leg",
+    UI_trait_NWODiceMissingLegDesc = "A missing leg forces you to compensate in every step, if you can walk at all.",
+
+    UI_trait_NWODiceMissingArm = "Missing Arm",
+    UI_trait_NWODiceMissingArmDesc = "You're down an arm. Every action is harder, every task reimagined.",
+
+    UI_trait_NWODiceBlind = "Blind",
+    UI_trait_NWODiceBlindDesc = "Complete loss of vision has reshaped your world. You navigate by sound, memory, and instinct alone.",
+
+    UI_trait_NWODiceWastelander = "Wastelander",
+    UI_trait_NWODiceWastelanderDesc = "You've survived the wasteland through resourcefulness and determination.",
+
+    UI_trait_NWODiceBunkerDweller = "Bunker Dweller",
+    UI_trait_NWODiceBunkerDwellerDesc = "You've spent significant time in protected shelters, maintaining equipment and resources.",
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fileGuidTable>
+    <files>
+        <path>media/clothing/clothingItems/Thornstalk_wear.xml</path>
+        <guid>NWO-FARM-C00000-000000000001</guid>
+    </files>
+    <files>
+        <path>media/clothing/clothingItems/NWO_CowboyHat.xml</path>
+        <guid>NWO-FARM-C00000-000000000002</guid>
+    </files>
+    <files>
+        <path>media/clothing/clothingItems/NWO_CowboyHat_Off.xml</path>
+        <guid>NWO-FARM-C00000-000000000003</guid>
+    </files>
+</fileGuidTable>

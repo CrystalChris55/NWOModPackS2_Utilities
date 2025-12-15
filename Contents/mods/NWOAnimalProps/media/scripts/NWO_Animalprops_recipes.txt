@@ -1,0 +1,147 @@
+module NWOAnimalProps {
+
+recipe Standing
+{
+	NWO_Wolf_Sleeping/NWO_Wolf_Sit/NWO_Wolf_Angry,
+	Result: NWO_Wolf_Standing,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Wolf_Standing/NWO_Wolf_Sit/NWO_Wolf_Angry,
+	Result: NWO_Wolf_Sleeping,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Laying
+{
+	NWO_Wolf_Standing/NWO_Wolf_Sleeping/NWO_Wolf_Angry,
+	Result: NWO_Wolf_Sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Angry
+{
+	NWO_Wolf_Standing/NWO_Wolf_Sleeping/NWO_Wolf_Sit,
+	Result: NWO_Wolf_Angry,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Wolf_Sleeping2/NWO_Wolf_Sit2/NWO_Wolf_Angry2,
+	Result: NWO_Wolf_Standing2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Wolf_Standing2/NWO_Wolf_Sit2/NWO_Wolf_Angry2,
+	Result: NWO_Wolf_Sleeping2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Laying
+{
+	NWO_Wolf_Standing2/NWO_Wolf_Sleeping2/NWO_Wolf_Angry2,
+	Result: NWO_Wolf_Sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Angry
+{
+	NWO_Wolf_Standing2/NWO_Wolf_Sleeping2/NWO_Wolf_Sit2,
+	Result: NWO_Wolf_Angry2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Wolf_Sleeping3/NWO_Wolf_Sit3/NWO_Wolf_Angry3,
+	Result: NWO_Wolf_Standing3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Wolf_Standing3/NWO_Wolf_Sit3/NWO_Wolf_Angry3,
+	Result: NWO_Wolf_Sleeping3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Laying
+{
+	NWO_Wolf_Standing3/NWO_Wolf_Sleeping3/NWO_Wolf_Angry3,
+	Result: NWO_Wolf_Sit3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Angry
+{
+	NWO_Wolf_Standing3/NWO_Wolf_Sleeping3/NWO_Wolf_Sit3,
+	Result: NWO_Wolf_Angry3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Wolf_Sleeping4/NWO_Wolf_Sit4/NWO_Wolf_Angry4,
+	Result: NWO_Wolf_Standing4,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Wolf_Standing4/NWO_Wolf_Sit4/NWO_Wolf_Angry4,
+	Result: NWO_Wolf_Sleeping4,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Laying
+{
+	NWO_Wolf_Standing4/NWO_Wolf_Sleeping4/NWO_Wolf_Angry4,
+	Result: NWO_Wolf_Sit4,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Angry
+{
+	NWO_Wolf_Standing4/NWO_Wolf_Sleeping4/NWO_Wolf_Sit4,
+	Result: NWO_Wolf_Angry4,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+}

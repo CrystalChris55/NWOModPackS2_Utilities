@@ -1,0 +1,491 @@
+module NWOFarming {
+    imports { Base }
+
+    recipe Open Packet of Maize Seeds {
+        NWOMaizeSeedsPacket,
+
+        Result:NWOMaizeSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+    recipe Put Maize Seeds in Packet {
+        NWOMaizeSeeds=50,
+
+        Result:NWOMaizeSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+    
+recipe Open Packet of Agave Seeds {
+        NWOAgaveSeedsPacket,
+
+        Result:NWOAgaveSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Agave Seeds in Packet {
+        NWOAgaveSeeds=50,
+
+        Result:NWOAgaveSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Aloe Seeds {
+        NWOAloaSeedsPacket,
+
+        Result:NWOAloaSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Aloe Seeds in Packet {
+        NWOAloaSeeds=50,
+
+        Result:NWOAloaSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Banana Yucca Seeds {
+        NWOBananaYuccaSeedsPacket,
+
+        Result:NWOBananaYuccaSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Banana Yucca Seeds in Packet {
+        NWOBananaYuccaSeeds=50,
+
+        Result:NWOBananaYuccaSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Barrel Cactus Seeds {
+        NWOBarrelCactusSeedsPacket,
+
+        Result:NWOBarrelCactusSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Barrel Cactus Seeds in Packet {
+        NWOBarrelCactusSeeds=50,
+
+        Result:NWOBarrelCactusSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Cinderberry Seeds {
+        NWOCinderberrySeedsPacket,
+
+        Result:NWOCinderberrySeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Cinderberry Seeds in Packet {
+        NWOCinderberrySeeds=50,
+
+        Result:NWOCinderberrySeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Gourd Seeds {
+        NWOGourdSeedsPacket,
+
+        Result:NWOGourdSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Gourd Seeds in Packet {
+        NWOGourdSeeds=50,
+
+        Result:NWOGourdSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Gritroot Seeds {
+        NWOGritrootSeedsPacket,
+
+        Result:NWOGritrootSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Gritroot Seeds in Packet {
+        NWOGritrootSeeds=50,
+
+        Result:NWOGritrootSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Jalapeno Seeds {
+        NWOJalapenoSeedsPacket,
+
+        Result:NWOJalapenoSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Jalapeno Seeds in Packet {
+        NWOJalapenoSeeds=50,
+
+        Result:NWOJalapenoSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Melon Seeds {
+        NWOMelonSeedsPacket,
+
+        Result:NWOMelonSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Melon Seeds in Packet {
+        NWOMelonSeeds=50,
+
+        Result:NWOMelonSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Pepper Seeds {
+        NWOPepperSeedsPacket,
+
+        Result:NWOPepperSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Pepper Seeds in Packet {
+        NWOPepperSeeds=50,
+
+        Result:NWOPepperSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Peyote Seeds {
+        NWOPeyoteSeedsPacket,
+
+        Result:NWOPeyoteSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Peyote Seeds in Packet {
+        NWOPeyoteSeeds=50,
+
+        Result:NWOPeyoteSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Pinyon Seeds {
+        NWOPinyonSeedsPacket,
+
+        Result:NWOPinyonSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Pinyon Seeds in Packet {
+        NWOPinyonSeeds=50,
+
+        Result:NWOPinyonSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Tomato Seeds {
+        NWOPomatoSeedsPacket,
+
+        Result:NWOPomatoSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Tomato Seeds in Packet {
+        NWOPomatoSeeds=50,
+
+        Result:NWOPomatoSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Prickly Pear Seeds {
+        NWOPricklyPearSeedsPacket,
+
+        Result:NWOPricklyPearSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Prickly Pear Seeds in Packet {
+        NWOPricklyPearSeeds=50,
+
+        Result:NWOPricklyPearSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Siltberry Seeds {
+        NWOSiltberrySeedsPacket,
+
+        Result:NWOSiltberrySeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Siltberry Seeds in Packet {
+        NWOSiltberrySeeds=50,
+
+        Result:NWOSiltberrySeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Sunblister Seeds {
+        NWOSunblisterSeedsPacket,
+
+        Result:NWOSunblisterSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Sunblister Seeds in Packet {
+        NWOSunblisterSeeds=50,
+
+        Result:NWOSunblisterSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Sunflower Seeds {
+        NWOSunflowerSeedsPacket,
+
+        Result:NWOSunflowerSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Sunflower Seeds in Packet {
+        NWOSunflowerSeeds=50,
+
+        Result:NWOSunflowerSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Thornstalk Seeds {
+        NWOThornstalkSeedsPacket,
+
+        Result:NWOThornstalkSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Thornstalk Seeds in Packet {
+        NWOThornstalkSeeds=50,
+
+        Result:NWOThornstalkSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Ash Cap Seeds {
+        NWOAshcapSeedsPacket,
+
+        Result:NWOAshCapSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Ash Cap Seeds in Packet {
+        NWOAshCapSeeds=50,
+
+        Result:NWOAshcapSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Wild Carrots Seeds {
+        NWOCarrotsSeedsPacket,
+
+        Result:NWOWildCarrotSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Wild Carrots Seeds in Packet {
+        NWOWildCarrotSeeds=50,
+
+        Result:NWOCarrotsSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Honey Mesquite Seeds {
+        NWOMesquiteSeedsPacket,
+
+        Result:NWOMesquitePodsSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Honey Mesquite Seeds in Packet {
+        NWOMesquitePodsSeeds=50,
+
+        Result:NWOMesquiteSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Pinto Beans Seeds {
+        NWOPintoSeedsPacket,
+
+        Result:NWOPintoBeansSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Pinto Beans Seeds in Packet {
+        NWOPintoBeansSeeds=50,
+
+        Result:NWOPintoSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Desert Poppy Seeds {
+        NWOPoppySeedsPacket,
+
+        Result:NWODesertPoppiesSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Desert Poppy Seeds in Packet {
+        NWODesertPoppiesSeeds=50,
+
+        Result:NWOPoppySeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Sugarbeet Seeds {
+        NWOSugarbeetSeedsPacket,
+
+        Result:NWOSugarBeetSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Sugarbeet Seeds in Packet {
+        NWOSugarBeetSeeds=50,
+
+        Result:NWOSugarbeetSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of Coyote Tobacco Seeds {
+        NWOTobaccoSeedsPacket,
+
+        Result:NWOCoyoteTobaccoSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put Coyote Tobacco Seeds in Packet {
+        NWOCoyoteTobaccoSeeds=50,
+
+        Result:NWOTobaccoSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Open Packet of White Horsenettle Seeds {
+        NWOWhiteHorseNettleSeedsPacket,
+
+        Result:NWOWhiteHorsenettleSeeds=50,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+recipe Put White Horsenettle Seeds in Packet {
+        NWOWhiteHorsenettleSeeds=50,
+
+        Result:NWOWhiteHorseNettleSeedsPacket,
+        Time:20.0,
+        Category:Farming,
+        Sound:OpenSeedPacket,
+    }
+
+}

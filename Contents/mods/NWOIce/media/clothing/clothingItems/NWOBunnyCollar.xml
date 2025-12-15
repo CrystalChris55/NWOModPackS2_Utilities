@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_FemaleModel>Static\Clothes\NWOBunnyCollar</m_FemaleModel>
+	<m_MaleModel>Static\Clothes\NWOBunnyCollar</m_MaleModel>
+	<m_GUID>NWO-ICE-C00000-000000000003</m_GUID>
+	<m_Static>true</m_Static>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone>Bip01_Neck</m_AttachBone>
+	<m_MasksFolder>none</m_MasksFolder>
+	<textureChoices>Clothes/NWOBunnyCollar</textureChoices>
+</clothingItem>

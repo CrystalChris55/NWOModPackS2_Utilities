@@ -1,0 +1,1328 @@
+module Base
+{
+
+	sound GSE_bells
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_bells.ogg, volume = 0.20, }
+	}
+
+	sound GSE_king
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_king.ogg, volume = 0.20, }
+	}
+	sound GSE_Clicker_1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_Clicker_1.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Stalker_1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_Stalker_1.ogg, volume = 0.20, }
+	}
+	sound GSE_Stalker_Distance
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_Stalker_Distance.ogg, volume = 0.10, }
+	}
+
+	sound GSE_Clicker_Detect_Loud
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_Clicker_Detect_Loud.ogg, volume = 0.10, }
+	}
+
+sound GSE_Ambience_Bells
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Bells.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Breaking_Glass
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Breaking_Glass.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Breaking_Glass2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Breaking_Glass2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Breaking_Glass3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Breaking_Glass3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Breaking_Plate
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Breaking_Plate.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Chain_Fence_Rattle
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Chain_Fence_Rattle.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Coughing_Indoor
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Coughing_Indoor.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Coughing_Indoor2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Coughing_Indoor2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Coughing_Indoor3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Coughing_Indoor3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Curtain_Flap
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Curtain_Flap.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Curtain_Flap2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Curtain_Flap2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Door_Rattle
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Door_Rattle.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Door_Smash
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Door_Smash.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Explosion_Distant
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Explosion_Distant.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Explosion_Distant2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Explosion_Distant2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Explosion_Distant3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Explosion_Distant3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Explosion_Distant4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Explosion_Distant4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Fence_Movement
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Fence_Movement.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Fence_Movement2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Fence_Movement2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Dirt
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Dirt.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Echo
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Echo.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Grass
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Grass.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Grass2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Grass2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Grass4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Grass4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Gravel
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Gravel.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Halls
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Halls.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Heavy
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Heavy.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Snow
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Snow.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Upstairs
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Upstairs.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Upstairs2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Upstairs2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Footsteps_Wood
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Footsteps_Wood.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_ForestFire
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_ForestFire.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Fridge
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Fridge.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Guns_Distant4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Guns_Distant4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Leafes
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Leafes.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Leafes2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Leafes2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Leafes3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Leafes3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Lift_Gate
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Lift_Gate.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Night_Crickets
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Night_Crickets.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Panic
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Panic.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Phone_Dead
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Phone_Dead.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Rain
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Rain.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Rain2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Rain2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Rain_Gentle
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Rain_Gentle.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Scream
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Scream.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Scream2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Scream2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Scream3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Scream3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Sewers2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Sewers2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Sewers_Infested
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Sewers_Infested.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Sewers_Rat
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Sewers_Rat.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Talking_Muffled_Indoor
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Talking_Muffled_Indoor.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Traffic_Jam
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Traffic_Jam.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Water_Distant
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Water_Distant.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Water_River
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Water_River.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Water_River2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Water_River2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Wind
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Wind.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Wind2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Wind2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Ambience_Wind3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Ambience_Wind3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill5
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill5.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Chill6
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Chill6.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Curious
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Curious.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Hope
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Hope.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Hope2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Hope2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Quiet
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Quiet.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Romance
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Romance.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Sad
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Sad.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Sad2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Sad2.ogg, volume = 0.20, }
+	}
+
+sound GSE_Animals_Birds_Day
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day5
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day5.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day6
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day6.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Day7
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Day7.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Flying_Away
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Flying_Away.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Birds_Flying_Away2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Birds_Flying_Away2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Bird_Alert
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Bird_Alert.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Bird_Alert2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Bird_Alert2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Cicada
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Cicada.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Cicada2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Cicada2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Cicada3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Cicada3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Cicada4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Cicada4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Cicada5
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Cicada5.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Dog_Bark
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Dog_Bark.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Dog_Bark2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Dog_Bark2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Dog_Bark3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Dog_Bark3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Dog_Bark4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Dog_Bark4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Frog
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Frog.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Frog2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Frog2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Rats_Run
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Rats_Run.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Toad
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Toad.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Animals_Toad2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Animals_Toad2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_LowTense
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_LowTense.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension5
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension5.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension6
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension6.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension7
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension7.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Tension8
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_Tension8.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_VeryTense
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_VeryTense.ogg, volume = 0.20, }
+	}
+
+sound GSE_Infected_Bloater
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Bloater.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Aggrod
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Aggrod.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Aggrod2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Aggrod2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Aggrod3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Aggrod3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Idle
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Idle.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Idle2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Idle2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Search
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Search.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Search2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Search2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Search3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Search3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Sewer
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Sewer.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Tunnel
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Tunnel.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Upstairs
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Upstairs.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Wander
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Wander.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Clicker_Wander2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Clicker_Wander2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Door_Bust_open
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Door_Bust_open.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_RatKing
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_RatKing.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner4
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner4.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner5
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner5.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner_Distant
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner_Distant.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner_Distant2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner_Distant2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner_Distant_Group
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner_Distant_Group.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Runner_Struggle
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Runner_Struggle.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Sewer
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Sewer.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Stinger
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Stinger.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Infected_Stinger2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Infected_Stinger2.ogg, volume = 0.20, }
+	}
+
+sound GSE_Weapon_Flamethrower
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Flamethrower.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Grenade_Explode
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Grenade_Explode.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Guns_Distant1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Guns_Distant1.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Guns_Distant2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Guns_Distant2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Guns_Distant3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Guns_Distant3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Molotov
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Molotov.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Molotov_Burn
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Molotov_Burn.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Molotov_Burn2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Molotov_Burn2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Molotov_Explode
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Molotov_Explode.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Pistol_Empty
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Pistol_Empty.ogg, volume = 0.20, }
+	}
+
+	sound GSE_Weapon_Smoke_Bomb
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_Weapon_Smoke_Bomb.ogg, volume = 0.20, }
+	}
+	sound GSE_InfectedBloaterRoar1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_InfectedBloaterRoar1.ogg, volume = 0.20, }
+	}
+
+	sound GSE_InfectedBloaterRoar2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_InfectedBloaterRoar2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_InfectedBloaterRoar3
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_InfectedBloaterRoar3.ogg, volume = 0.20, }
+	}
+
+	sound GSE_InfectedBloaterRoarEcho
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_InfectedBloaterRoarEcho.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Sinister
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Sinister.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Intense
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_BattleMusic_Intense.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_NoWayOut
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_BattleMusic_NoWayOut.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Depressing
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Depressing.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Combat1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_BattleMusic_Combat1.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Tense
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Tense.ogg, volume = 0.20, }
+	}
+
+	sound GSE_BattleMusic_Combat2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_BattleMusic_Combat2.ogg, volume = 0.20, }
+	}
+
+	sound GSE_InfectedBloaterEcho2
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_InfectedBloaterEcho2.ogg, volume = 0.20, }
+	}
+	sound GSE_AmbienceMusic_TheHunters
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_TheHunters.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Smugglers
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Smugglers.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Grieving
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Grieving.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_EyeForEye
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_EyeForEye.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Pulse_and_Anxiety
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Pulse_and_Anxiety.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Old_Town_Horror
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Old_Town_Horror.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Longing
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Longing.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Disgustipated
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Disgustipated.ogg, volume = 0.20, }
+	}
+
+	sound GSE_AmbienceMusic_Rattlers
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Rattlers.ogg, volume = 0.20, }
+	}
+
+		sound GSE_AmbienceMusic_Heartbeat
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_Heartbeat.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_TheChase
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,	
+		clip { file = media/sound/GSE_AmbienceMusic_TheChase.ogg, volume = 0.30, }
+	}
+	sound GSE_AmbienceMusic_Sanitarium
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Sanitarium.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_Invader
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Invader.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_TheButcher
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_TheButcher.ogg, volume = 0.30, }
+	}
+
+	sound GSE_BattleMusic_LastStand-Escape
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_LastStand-Escape.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_Underground
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_Underground.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_TunnelMusic
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_TunnelMusic.ogg, volume = 0.30, }
+	}
+
+	sound GSE_AmbienceMusic_SinisterChittering
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_AmbienceMusic_SinisterChittering.ogg, volume = 0.30, }
+	}
+	sound GSE_BattleMusic_TorchlessFinal
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_TorchlessFinal.ogg, volume = 0.30, }
+	}
+
+	sound GSE_BattleMusic_CloseQuarters
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_CloseQuarters.ogg, volume = 0.30, }
+	}
+
+	sound GSE_BattleMusic_RatKingPT2-WhereIsYourGod
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_RatKingPT2-WhereIsYourGod.ogg, volume = 0.30, }
+	}
+
+	sound GSE_BattleMusic_RatKingPT1
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_RatKingPT1.ogg, volume = 0.30, }
+	}
+
+	sound GSE_BattleMusic_TriumphantNextChapter
+	{
+		category = Item,
+		maxInstancesPerEmitter = 1,
+		clip { file = media/sound/GSE_BattleMusic_TriumphantNextChapter.ogg, volume = 0.30, }
+	}
+	
+	sound GSE_BattleMusic_BloodStarvedBeast
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_BloodStarvedBeast.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_InTheSky
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_InTheSky.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_Deadwalk
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_Deadwalk.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_Peril
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_Peril.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_Fade
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_Fade.ogg, volume = 0.20, }
+}
+}
+

@@ -1,0 +1,9 @@
+Folder descriptions:
+
+1. Lua/client - In this folder it's the file that contains the code which will insert your sound effects into the GSE panel.
+
+2. scripts - In this folder it's a text file that contains the definitions of your sound effects.
+
+3. sound - In this folder are the sound effects that you want to add (.wav or .ogg files).
+
+4. shared\Translate\{lang_code}\IG_UI_{lang_code}.txt - In this file are the translations for the names of the sound effects.

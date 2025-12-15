@@ -1,0 +1,17 @@
+Tooltip_EN = {
+Tooltip_NWOCoyoteTobacco = "Chew for mild pain relief. Too many make you nauseous.",    
+Tooltip_NWOPeyota = "Potent hallucinogen. One is plenty. Two is too many.",
+Tooltip_NWOPoppyPods = "Crude opiate source. Eases pain but more than one or two can stop your heart.",
+Tooltip_NWOPintobeans = "Edible only cooked.",
+Tooltip_NWOGritroot = "Eat to soothe bouts of food poisoning.",
+Tooltip_NWOAloa = "Can be ground into cream for burns.",
+Tooltip_NWOHerb = "Can be ground into pulp for poultice.",
+Tooltip_NWOPoultice = "Can be combined with other poultices.",
+Tooltip_BarrelCactusPoultice = "Aids recovery from wounds.",
+Tooltip_AshCapPoultice = "Draws out infection and neutralizes rot.",
+Tooltip_SunblisterPoultice = "Accelerates healing of open wounds and ulcers.",
+Tooltip_MixPoultice = "Combines cactus moisture, fungal antiseptic and flower stimulant to hasten recovery from any injury.",
+Tooltip_NWOGritrootPoultice = "Slows infection and counters toxins.",
+Tooltip_CookedPinto = "Great source of protein.",
+Tooltip_BananaYucca = "Inedible raw, but roasted is undeniably sweet."
+}

@@ -1,0 +1,5 @@
+name=Wasteland Admin Tools(NWO)
+id=WastelandAdminTools(NWO)
+poster=
+description=Simple Tools for Admins
+require=WastelandLib(NWO)

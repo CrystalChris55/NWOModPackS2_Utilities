@@ -1,0 +1,540 @@
+module NwoIce {
+	imports {
+		Base
+    }
+
+model NWOpleatedminiskirtgnd
+{
+    mesh = WorldItems/Clothing/NWOpleatedminiskirtgnd,
+    scale = 1
+}
+	
+item TTRP_Valentina_Earring
+    {
+        DisplayName = Valentinas Earrings,
+        Type = Clothing,
+        DisplayCategory = Accessory,
+        ClothingItem = TTRP_Valentina_Earring,
+	    BodyLocation = Ears,
+		Insulation = 1.0,
+        WorldStaticModel = Earring_LoopSmallSilver_Ground,
+        Icon = Earring_Stud_Pearl,
+	    Weight = 0.1,
+    }
+	
+item TTRP_Valentina_Choker
+    {
+        DisplayName = Valentinas Choker,
+        Type = Clothing,
+		Insulation = 1.0,
+        DisplayCategory = Accessory,
+        ClothingItem = TTRP_Valentina_Choker,
+	    BodyLocation = Neck,
+        WorldStaticModel = Choker_Ground,
+        Icon = Necklace_Choker,
+	    Weight = 0.1,
+    }
+
+item NWOBunnyChoker
+    {
+        DisplayName = Bunny Choker,
+        Type = Clothing,
+        DisplayCategory = Accessory,
+        ClothingItem = NWOBunnyChoker,
+	    BodyLocation = Neck,
+        WorldStaticModel = Choker_Ground,
+        Icon = Necklace_Choker,
+	    Weight = 0.1,
+    }
+	
+
+item NWOBunnyLeash
+    {
+        DisplayName = Bunny Leash,
+        Type = Clothing,
+        DisplayCategory = Accessory,
+        ClothingItem = NWOBunnyLeash,
+	    BodyLocation = Neck,
+        WorldStaticModel = Leash,
+        Icon = Leash,
+	    Weight = 0.1,
+    }
+	
+item NWOBunnyCollar
+    {
+        DisplayName = Bunny Collar,
+        Type = Clothing,
+        DisplayCategory = Accessory,
+        ClothingItem = NWOBunnyCollar,
+	    BodyLocation = Neck,
+        WorldStaticModel = Choker_Ground,
+        Icon = Necklace_Choker,
+	    Weight = 0.1,
+    }
+	
+ item NWOBunnyEars
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Ears,
+		ClothingItem = NWOBunnyEars,
+		BodyLocation = Hat,
+		Icon = RabbitearsWhite,
+		ChanceToFall = 0,
+       	BloodLocation = Head,
+        Insulation = 0.15,
+		CanHaveHoles = false,
+        WindResistance = 0.1,
+        Weight = 0.1,
+		WorldStaticModel = WorldItem_BunnyEarsBlack,	
+    } 
+	
+	item NWOBunnyMask
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Mask,
+		ClothingItem = NWOBunnyMask,
+		BodyLocation = MaskEyes,
+		Icon = RabbitearsBlack,
+		CanHaveHoles = false,
+        BloodLocation = Head,
+        Insulation = 0.75,
+		Weight = 0.1,
+        WindResistance = 0.60,
+        WaterResistance = 1.0,
+		WorldStaticModel = WorldItem_BunnyEarsBlack,	
+	}
+
+	item NwoBunnyTail
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Bunny Tail,
+        ClothingItem = NWOBunnyTail,
+        BodyLocation = Tail,
+        Icon = Rabbittail,
+        WorldStaticModel = BunnyTail_Ground,
+    }
+	item NWOBunnySuitBlack
+	{
+	    DisplayCategory = Clothing,
+		Type = Clothing,
+		DisplayName = Bunny Suit Black,
+		ClothingItem = NWOBunnySuitBlack,
+		BodyLocation = TankTop,
+		BloodLocation = ShirtNoSleeves,
+		Icon = Underwear2,
+		Weight = 0.1,
+	Insulation = 0.1,
+	WindResistance = 0.1,
+	FabricType = Leather,
+	WorldStaticModel = BunnySuitBlack_Ground,
+		ScratchDefense = 5,
+	}
+	item NWOBunnySuitPink
+	{
+	    DisplayCategory = Clothing,
+		Type = Clothing,
+		DisplayName = Bunny Suit Red,
+		ClothingItem = NWOBunnySuitPink,
+		BodyLocation = TankTop,
+		BloodLocation = ShirtNoSleeves,
+		Icon = Underwear2,
+		Weight = 0.1,
+	Insulation = 0.1,
+	WindResistance = 0.1,
+	FabricType = Leather,
+	WorldStaticModel = BunnySuitPink_Ground,
+		ScratchDefense = 5,
+	}
+	
+    item Jacket_BlackVestWeb
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Mark's Leather Jacket Vest,
+        ClothingItem = Jacket_BlackVestWeb,
+        ClothingItemExtra = Jacket_BlackVestWebOPEN,
+        ClothingItemExtraOption = Wear Open,
+        clothingExtraSubmenu = Wear Closed,
+        BodyLocation = TorsoExtraVest,
+        Iconsfortexture = JacketBlack,
+        BloodLocation = ShirtNoSleeves;Neck,
+        RunSpeedModifier = 0.95,
+        BiteDefense = 20,
+        ScratchDefense = 40,
+        NeckProtectionModifier = 0.5,
+        Insulation = 0.40,
+        WindResistance = 0.6,
+        FabricType = Leather,
+        WaterResistance = 0.4,
+        Weight = 2,
+        WorldStaticModel = BulletVest_Ground,
+    }
+    item Jacket_BlackVestWebOPEN
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Mark's Leather Jacket Open Vest,
+        ClothingItem = Jacket_BlackVestWebOPEN,
+        ClothingItemExtra = Jacket_BlackVestWeb,
+        ClothingItemExtraOption = Wear Closed,
+        clothingExtraSubmenu = Wear Open,
+        BodyLocation = TorsoExtraVest,
+        Iconsfortexture = JacketBlack,
+        BloodLocation = ShirtNoSleeves;Neck,
+        RunSpeedModifier = 0.95,
+        BiteDefense = 20,
+        ScratchDefense = 40,
+        NeckProtectionModifier = 0.5,
+        Insulation = 0.40,
+        WindResistance = 0.6,
+        FabricType = Leather,
+        WaterResistance = 0.4,
+        Weight = 2,
+        WorldStaticModel = BulletVest_Ground,
+    }
+
+    item NwoTightsFishnets
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Fishnets Black,
+		ClothingItem = NWOFishnets,
+		BodyLocation = UnderwearExtra1,
+		Icon = PantyhoseFishnet,
+		Insulation = 1.0,
+		Weight = 0.1,
+		WorldStaticModel = TightsFishnet_Ground,
+	}
+	
+    item NwoTightsFishnetsWhite
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Fishnets White,
+		ClothingItem = NWOFishnetsWhite,
+		BodyLocation = UnderwearExtra1,
+		Insulation = 1.0,
+		Icon = PantyhoseFishnet,
+		Weight = 0.1,
+		WorldStaticModel = TightsFishnet_Ground,
+	}
+
+    item NwoStockingWhite
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Lace Stockings White,
+		ClothingItem = NWOStockingWhite,
+		BodyLocation = Socks,
+		Icon = StockingsWhite,
+		Weight = 0.1,
+		Insulation = 1.0,
+		WorldStaticModel = StockingsWhite_Ground,
+	}
+
+    item NwoStockingWhite2
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Stockings White,
+		ClothingItem = NWOStockingWhite2,
+		BodyLocation = Socks,
+		Insulation = 1.0,
+		Icon = StockingsWhite,
+		Weight = 0.1,
+		WorldStaticModel = StockingsWhite_Ground,
+	}
+
+    item NwoStocking
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Bunny Lace Stockings Black,
+		ClothingItem = NWOStocking,
+		BodyLocation = Socks,
+		Insulation = 1.0,
+		Icon = StockingsWhite,
+		Weight = 0.1,
+		WorldStaticModel = StockingsWhite_Ground,
+	}
+
+item NwoGloves
+	{
+		DisplayName = Bunny Gloves Black,
+		DisplayCategory = Accessory,
+		Type = Clothing,
+		Weight = 0.1,
+		Icon = GlovesLongBlack,
+		BloodLocation = Hands,
+		BodyLocation = Hands,
+		ClothingItem = NwoGloves,
+		FabricType = Cotton,
+		Insulation = 0.5,
+		WindResistance = 0.5,
+		WorldStaticModel = GlovesLong_Ground,
+	}
+
+item NwoGlovesWhite
+	{
+		DisplayName = Bunny Lace Gloves White,
+		DisplayCategory = Accessory,
+		Type = Clothing,
+		Weight = 0.1,
+		Icon = GlovesLongBlack,
+		BloodLocation = Hands,
+		BodyLocation = Hands,
+		ClothingItem = NwoGlovesWhite,
+		FabricType = Cotton,
+		Insulation = 0.5,
+		WindResistance = 0.5,
+		WorldStaticModel = GlovesLong_Ground,
+	}
+
+item NwoGlovesWhite2
+	{
+		DisplayName = Bunny Gloves White,
+		DisplayCategory = Accessory,
+		Type = Clothing,
+		Weight = 0.1,
+		Icon = GlovesLongBlack,
+		BloodLocation = Hands,
+		BodyLocation = Hands,
+		ClothingItem = NwoGlovesWhite2,
+		FabricType = Cotton,
+		Insulation = 0.5,
+		WindResistance = 0.5,
+		WorldStaticModel = GlovesLong_Ground,
+	}
+
+item NwoGlovesWhite3
+	{
+		DisplayName = Bunny Gloves White,
+		DisplayCategory = Accessory,
+		Type = Clothing,
+		Weight = 0.1,
+		Icon = GlovesLongBlack,
+		BloodLocation = Hands,
+		BodyLocation = Hands,
+		ClothingItem = NwoGlovesWhite3,
+		FabricType = Cotton,
+		Insulation = 0.5,
+		WindResistance = 0.5,
+		WorldStaticModel = GlovesLong_Ground,
+	}
+
+item NwoUndies
+	{
+		DisplayName = Bunny Underpants Black,
+		DisplayCategory = Clothing,
+		Type = Clothing,
+		Weight = 0.2,
+		Icon = Underwear2,
+		BodyLocation = UnderwearBottom,
+		CanHaveHoles = FALSE,
+		Insulation = 1.0,
+		ClothingItem = NwoUndies,
+		WorldStaticModel = UnderpantsBlack_Ground,
+		FabricType = Cotton,
+	}
+
+item NwoUndiesWhite
+	{
+		DisplayName = Bunny Underpants White,
+		DisplayCategory = Clothing,
+		Type = Clothing,
+		Weight = 0.2,
+		Icon = Underwear2,
+		Insulation = 1.0,
+		BodyLocation = UnderwearBottom,
+		CanHaveHoles = FALSE,
+		ClothingItem = NwoUndiesWhite,
+		WorldStaticModel = UnderpantsBlack_Ground,
+		FabricType = Cotton,
+	}
+
+item NwoUndiesBlack
+	{
+		DisplayName = High Underpants Black,
+		DisplayCategory = Clothing,
+		Type = Clothing,
+		Weight = 0.2,
+		Insulation = 1.0,
+		Icon = Underwear2,
+		BodyLocation = UnderwearBottom,
+		CanHaveHoles = FALSE,
+		ClothingItem = NWOBlackUndies,
+		WorldStaticModel = UnderpantsBlack_Ground,
+		FabricType = Cotton,
+	}
+
+    item NwoBlackbra
+	{
+	    DisplayCategory = Clothing,
+		Type = Clothing,
+		DisplayName = Black Lace Bra,
+		ClothingItem = NwoBlackBra,
+		BodyLocation = UnderwearTop,
+		Insulation = 1.0,
+		Icon = BraGeneric,
+		Weight = 0.2,
+        ColorRed = 58,
+        ColorGreen = 58,
+        ColorBlue = 58,
+		CanHaveHoles = false,
+		WorldStaticModel = BraBlack_Ground,
+	}
+	
+item NwoBoots
+	{
+	DisplayCategory = Clothing,		
+	Type = Clothing,
+	DisplayName = Bunny Boots,
+	ClothingItem = NwoBoots,
+	BodyLocation = Shoes,
+	Icon = Shoes,
+	BloodLocation = Shoes,
+    ScratchDefense = 100,
+    BiteDefense = 100,
+   	Insulation = 0.5,
+  	WindResistance = 1.0,
+   	WaterResistance = 1.0,
+	StompPower = 2.5,
+	RunSpeedModifier = 0.9,
+        RemoveOnBroken = false,
+        Weight = 1,
+        WorldStaticModel = Shoes_Ground,		
+	}
+
+item NwoValentinaPiercing
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Valentinas Piercing,
+		ClothingItem = NwoValentinaPiercing,
+		BodyLocation = BellyButton,
+		Icon = NoseRing_Gold,
+		Weight = 0.1,
+		Cosmetic = TRUE,
+	}
+
+item NWOpleatedminiskirt
+{
+    Type = Clothing,
+    DisplayName = Pleated Miniskirt,
+    ClothingItem = NWOpleatedminiskirt,
+    BodyLocation = Skirt,
+	Insulation = 1.0,
+    Icon = NWOskirt,
+    BloodLocation = ShortsShort,
+    Weight = 0.2,
+    FabricType = Cotton,
+    WorldStaticModel = NWOpleatedminiskirtgnd,
+}
+
+item NWOSweaterCutOut
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Sweater Cutout,
+        ClothingItem = NWOSweaterCutOut,
+        BodyLocation = TankTop,
+        Icon = SweaterTurtleneckWhite,
+        BloodLocation = ShirtNoSleeves,
+        Insulation = 0.80,
+        WindResistance = 0.30,
+        FabricType = Cotton,
+        WorldStaticModel = Jumper_Ground,
+    }
+
+item NWOStringTop
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = String Top,
+        ClothingItem = NWOStringTop,
+        BodyLocation = TankTop,
+        Icon = TubeTopGeneric,
+        BloodLocation = ShirtNoSleeves,
+        Insulation = 0.80,
+        WindResistance = 0.50,
+        FabricType = Cotton,
+        WorldStaticModel = CropTop_Ground,
+    }
+
+item NWOPentagramTop
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Pentagram Top,
+        ClothingItem = NWOPentagramTop,
+        BodyLocation = TankTop,
+        Icon = TubeTopGeneric,
+        BloodLocation = ShirtNoSleeves,
+        Insulation = 0.80,
+        WindResistance = 0.50,
+        FabricType = Cotton,
+        WorldStaticModel = CropTop_Ground,
+    }
+
+item NWOSweaterTop
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Sweater Top,
+        ClothingItem = NWOSweaterTop,
+        BodyLocation = TankTop,
+        Icon = SweaterTurtleneckWhite,
+        BloodLocation = ShirtNoSleeves,
+        Insulation = 1.00,
+        WindResistance = 1.00,
+        FabricType = Cotton,
+        WorldStaticModel = Jumper_Ground,
+    }
+
+item NWOBoundTop
+    {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Bound Top,
+        ClothingItem = NWOBoundTop,
+        BodyLocation = TankTop,
+        Icon = TubeTopGeneric,
+        BloodLocation = ShirtNoSleeves,
+        Insulation = 1.00,
+        WindResistance = 1.00,
+        FabricType = Cotton,
+        WorldStaticModel = CropTop_Ground,
+    }
+
+item NWOHotPants
+	{
+		DisplayName = Short Hotpants,
+		DisplayCategory = Clothing,
+		Type = Clothing,
+		Icon = ShortsWhite,
+		BodyLocation = Pants,
+		ClothingItem = NWOHotPants,
+		FabricType = Cotton,
+		Insulation = 0.15,
+		WindResistance = 0.10,
+		WorldStaticModel = ShortShorts_Ground,
+	}
+
+item NWOWaistHotPants
+	{
+		DisplayName = High-Waist Shorts,
+		DisplayCategory = Clothing,
+		Type = Clothing,
+		Icon = ShortsWhite,
+		BodyLocation = Pants,
+		ClothingItem = NWOWaistHotPants,
+		FabricType = Cotton,
+		Insulation = 0.15,
+		WindResistance = 0.10,
+		WorldStaticModel = ShortShorts_Ground,
+	}
+
+}

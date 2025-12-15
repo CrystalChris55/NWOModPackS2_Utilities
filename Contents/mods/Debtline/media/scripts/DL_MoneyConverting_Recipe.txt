@@ -1,0 +1,25 @@
+module DLM
+{
+    imports
+    {
+   	 Base,
+    }
+
+    recipe Convert Money
+    {
+        Money=1,
+
+        Result:5Dollar,
+        Time:1.0,
+    }	
+
+    recipe Open Wallet
+    {
+	Wallet/Wallet2/Wallet3/Wallet4,
+
+	Result: 5Dollar,
+	OnCreate: Recipe.OnCreate.Wallet,
+	RemoveResultItem: true,
+	Time: 25.0,
+    }
+}

@@ -1,0 +1,50 @@
+module NWOAnimalProps {
+
+	item OstrichEgg
+	{
+		DisplayName = Ostrich Egg,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.1,
+		Icon = Egg,
+		DangerousUncooked = TRUE,
+		FoodType = Egg,
+		IsCookable = true,
+		MinutesToCook = 4,
+		MinutesToBurn = 20,
+		DaysFresh = 14,
+		DaysTotallyRotten = 21,
+		HungerChange = -30,
+		Calories = 563,
+		Carbohydrates = 0.32,
+		Lipids = 4.18,
+		Proteins = 555,
+		WorldStaticModel = NWO_OstrichEgg,
+		Tags = Egg,
+	}
+
+    item EmuEgg
+	{
+		DisplayName = Emu Egg,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.1,
+		Icon = Egg,
+		DangerousUncooked = TRUE,
+		FoodType = Egg,
+		IsCookable = true,
+		MinutesToCook = 4,
+		MinutesToBurn = 20,
+		DaysFresh = 14,
+		DaysTotallyRotten = 21,
+		HungerChange = -30,
+		Calories = 563,
+		Carbohydrates = 0.32,
+		Lipids = 4.18,
+		Proteins = 555,
+		WorldStaticModel = NWO_EmuEgg,
+		Tags = Egg,
+	}
+
+
+}

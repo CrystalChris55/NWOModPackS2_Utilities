@@ -1,0 +1,4241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hairStyles>
+  <male>
+    <name>M_TTRP_Astarion</name>
+    <model>skinned\hair\TTRP_Astarion</model>
+    <texture>TTRP_Astarion</texture>
+    <alternate category="default" style="M_TTRP_Astarion" />
+    <alternate category="Group01" style="M_TTRP_AstarionHat" />
+    <alternate category="Group02" style="M_TTRP_AstarionHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Anderson</name>
+    <model>skinned\hair\TTRP_Anderson</model>
+    <texture>TTRP_Anderson</texture>
+    <alternate category="default" style="M_TTRP_Anderson" />
+    <alternate category="Group01" style="M_TTRP_Anderson_Hat" />
+    <alternate category="Group02" style="M_TTRP_Anderson" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Bedhead</name>
+    <model>skinned\hair\TTRP_Bedhead</model>
+    <texture>TTRP_Bedhead</texture>
+    <alternate category="default" style="M_TTRP_Bedhead" />
+    <alternate category="Group01" style="M_TTRP_BedheadHat" />
+    <alternate category="Group02" style="M_TTRP_Bedhead" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Billy</name>
+    <model>skinned\hair\TTRP_Billy</model>
+    <texture>TTRP_Billy</texture>
+    <alternate category="default" style="M_TTRP_Billy" />
+    <alternate category="Group01" style="M_TTRP_BillyHat" />
+    <alternate category="Group02" style="M_TTRP_Billy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Bridgerton</name>
+    <model>skinned\hair\TTRP_Bridgerton</model>
+    <texture>TTRP_Bridgerton</texture>
+    <alternate category="default" style="M_TTRP_Bridgerton" />
+    <alternate category="Group01" style="M_TestHair" />
+    <alternate category="Group02" style="M_TTRP_Bridgerton" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_BroccoliTop</name>
+    <model>skinned\hair\TTRP_BroccoliTop</model>
+    <texture>TTRP_BroccoliTop</texture>
+    <alternate category="default" style="M_TTRP_BroccoliTop" />
+    <alternate category="Group01" style="M_TTRP_BroccoliTopHat" />
+    <alternate category="Group02" style="M_TTRP_BroccoliTop" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_CandyKing</name>
+    <model>skinned\hair\TTRP_CandyKing</model>
+    <texture>TTRP_CandyKing</texture>
+    <alternate category="default" style="M_TTRP_CandyKing" />
+    <alternate category="Group01" style="M_TTRP_CandyKingHat" />
+    <alternate category="Group02" style="M_TTRP_CandyKing" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Centerpart</name>
+    <model>skinned\hair\TTRP_Centerpart</model>
+    <texture>TTRP_Centerpart</texture>
+    <alternate category="default" style="M_TTRP_Centerpart" />
+    <alternate category="Group01" style="M_TTRP_CenterpartHat" />
+    <alternate category="Group02" style="M_TTRP_Centerpart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Charming</name>
+    <model>skinned\hair\TTRP_Charming</model>
+    <texture>TTRP_Charming</texture>
+    <alternate category="default" style="M_TTRP_Charming" />
+    <alternate category="Group01" style="M_TTRP_Charming_Hat" />
+    <alternate category="Group02" style="M_TTRP_Charming" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Clark</name>
+    <model>skinned\hair\TTRP_Clark</model>
+    <texture>TTRP_Clark</texture>
+    <alternate category="default" style="M_TTRP_Clark" />
+    <alternate category="Group01" style="M_TTRP_Clark_Hat" />
+    <alternate category="Group02" style="M_TTRP_Clark" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Curlytiedbun</name>
+    <model>skinned\hair\TTRP_Curlytiedbun</model>
+    <texture>TTRP_Curlytiedbun</texture>
+    <alternate category="default" style="M_TTRP_Curlytiedbun" />
+    <alternate category="Group01" style="M_TTRP_Curlytiedbun_Hat" />
+    <alternate category="Group02" style="M_TTRP_Curlytiedbun" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Dante</name>
+    <model>skinned\hair\TTRP_Dante</model>
+    <texture>TTRP_Dante</texture>
+    <alternate category="default" style="M_TTRP_Dante" />
+    <alternate category="Group01" style="M_TTRP_Dante_Hat" />
+    <alternate category="Group02" style="M_TTRP_Dante" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Griffith</name>
+    <model>skinned\hair\TTRP_Griffith</model>
+    <texture>TTRP_Griffith</texture>
+    <alternate category="default" style="M_TTRP_Griffith" />
+    <alternate category="Group01" style="M_GriffithHat" />
+    <alternate category="Group02" style="M_TTRP_Griffith" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Halftied</name>
+    <model>skinned\hair\TTRP_Halftied</model>
+    <texture>TTRP_Halftied</texture>
+    <alternate category="default" style="M_TTRP_Halftied" />
+    <alternate category="Group01" style="M_TTRP_Halftied_Hat" />
+    <alternate category="Group02" style="M_TTRP_Halftied" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Hanzo</name>
+    <model>skinned\hair\TTRP_Hanzo</model>
+    <texture>TTRP_Hanzo</texture>
+    <alternate category="default" style="M_TTRP_Hanzo" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_Hanzo" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_HanzoNoFade</name>
+    <model>skinned\hair\TTRP_HanzoNoFade</model>
+    <texture>TTRP_HanzoNoFade</texture>
+    <alternate category="default" style="M_TTRP_HanzoNoFade" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_HanzoNoFade" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Harry</name>
+    <model>skinned\hair\TTRP_Harry</model>
+    <texture>TTRP_Harry</texture>
+    <alternate category="default" style="M_TTRP_Harry" />
+    <alternate category="Group01" style="M_TTRP_Harry_Hat" />
+    <alternate category="Group02" style="M_TTRP_Harry" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_JeanDeArc</name>
+    <model>skinned\hair\TTRP_JeanDeArc</model>
+    <texture>TTRP_JeanDeArc</texture>
+    <alternate category="default" style="M_TTRP_JeanDeArc" />
+    <alternate category="Group01" style="M_TTRP_JeanDeArc_Hat" />
+    <alternate category="Group02" style="M_TTRP_JeanDeArc" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_JohnnyTest</name>
+    <model>skinned\hair\TTRP_JohnnyTest</model>
+    <texture>TTRP_JohnnyTest</texture>
+    <alternate category="default" style="M_TTRP_JohnnyTest" />
+    <alternate category="Group01" style="M_TTRP_JohnnyTest_Hat" />
+    <alternate category="Group02" style="M_TTRP_JohnnyTest" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_LeftPart</name>
+    <model>skinned\hair\TTRP_LeftPart</model>
+    <texture>TTRP_LeftPart</texture>
+    <alternate category="default" style="M_TTRP_LeftPart" />
+    <alternate category="Group01" style="M_TTRP_LeftPart_Hat" />
+    <alternate category="Group02" style="M_TTRP_LeftPart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_LeftPartingUnderCut</name>
+    <model>skinned\hair\TTRP_LeftPartingUnderCut</model>
+    <texture>TTRP_LeftPartingUnderCut</texture>
+    <alternate category="default" style="M_TTRP_LeftPartingUnderCut" />
+    <alternate category="Group01" style="M_TTRP_LeftPartingUnderCut_Hat" />
+    <alternate category="Group02" style="M_TTRP_LeftPartingUnderCut" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_LeftPartMessy</name>
+    <model>skinned\hair\TTRP_LeftPartMessy</model>
+    <texture>TTRP_LeftPartMessy</texture>
+    <alternate category="default" style="M_TTRP_LeftPartMessy" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_LeftPartMessy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Longleftpart</name>
+    <model>skinned\hair\TTRP_Longleftpart</model>
+    <texture>TTRP_Longleftpart</texture>
+    <alternate category="default" style="M_TTRP_Longleftpart" />
+    <alternate category="Group01" style="M_TTRP_Longleftpart_Hat" />
+    <alternate category="Group02" style="M_TTRP_Longleftpart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Marcus</name>
+    <model>skinned\hair\TTRP_Marcus</model>
+    <texture>TTRP_Marcus</texture>
+    <alternate category="default" style="M_TTRP_Marcus" />
+    <alternate category="Group01" style="M_TTRP_Marcus_Hat" />
+    <alternate category="Group02" style="M_TTRP_Marcus" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_MessyCenterPart</name>
+    <model>skinned\hair\TTRP_MessyCenterPart</model>
+    <texture>TTRP_MessyCenterPart</texture>
+    <alternate category="default" style="M_TTRP_MessyCenterPart" />
+    <alternate category="Group01" style="M_TTRP_MessyCenterPart_Hat" />
+    <alternate category="Group02" style="M_TTRP_MessyCenterPart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_MessyCoiffe</name>
+    <model>skinned\hair\TTRP_MessyCoiffe</model>
+    <texture>TTRP_MessyCoiffe</texture>
+    <alternate category="default" style="M_TTRP_MessyCoiffe" />
+    <alternate category="Group01" style="M_TTRP_MessyCoiffe_Hat" />
+    <alternate category="Group02" style="M_TTRP_MessyCoiffe" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Mohawk</name>
+    <model>skinned\hair\TTRP_Mohawk</model>
+    <texture>TTRP_Mohawk</texture>
+    <alternate category="default" style="M_TTRP_Mohawk" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_Mohawk" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_PeakyBlinders</name>
+    <model>skinned\hair\TTRP_PeakyBlinders</model>
+    <texture>TTRP_PeakyBlinders</texture>
+    <alternate category="default" style="M_TTRP_PeakyBlinders" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_PeakyBlinders" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Pomp</name>
+    <model>skinned\hair\TTRP_Pomp</model>
+    <texture>TTRP_Pomp</texture>
+    <alternate category="default" style="M_TTRP_Pomp" />
+    <alternate category="Group01" style="M_TTRP_Pomp_Hat" />
+    <alternate category="Group02" style="M_TTRP_Pomp" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_PulledBun</name>
+    <model>skinned\hair\TTRP_PulledBun</model>
+    <texture>TTRP_PulledBun</texture>
+    <alternate category="default" style="M_TTRP_PulledBun" />
+    <alternate category="Group01" style="M_TTRP_PulledBun_Hat" />
+    <alternate category="Group02" style="M_TTRP_PulledBun" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_PulledTail</name>
+    <model>skinned\hair\TTRP_PulledTail</model>
+    <texture>TTRP_PulledTail</texture>
+    <alternate category="default" style="M_TTRP_PulledTail" />
+    <alternate category="Group01" style="M_TTRP_PulledTail_Hat" />
+    <alternate category="Group02" style="M_TTRP_PulledTail" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_RightPart</name>
+    <model>skinned\hair\TTRP_RightPart</model>
+    <texture>TTRP_RightPart</texture>
+    <alternate category="default" style="M_TTRP_RightPart" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_RightPart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Sam</name>
+    <model>skinned\hair\TTRP_Sam</model>
+    <texture>TTRP_Sam</texture>
+    <alternate category="default" style="M_TTRP_Sam" />
+    <alternate category="Group01" style="M_TTRP_Sam_Hat" />
+    <alternate category="Group02" style="M_TTRP_Sam" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_ShortDishevelled</name>
+    <model>skinned\hair\TTRP_ShortDishevelled</model>
+    <texture>TTRP_ShortDishevelled</texture>
+    <alternate category="default" style="M_TTRP_ShortDishevelled" />
+    <alternate category="Group01" style="M_TTRP_ShortDishevelled_Hat" />
+    <alternate category="Group02" style="M_TTRP_ShortDishevelled" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Skatercut</name>
+    <model>skinned\hair\TTRP_Skatercut</model>
+    <texture>TTRP_Skatercut</texture>
+    <alternate category="default" style="M_TTRP_Skatercut" />
+    <alternate category="Group01" style="M_TTRP_Skatercut_Hat" />
+    <alternate category="Group02" style="M_TTRP_Skatercut" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Slickback</name>
+    <model>skinned\hair\TTRP_Slickback</model>
+    <texture>TTRP_Slickback</texture>
+    <alternate category="default" style="M_TTRP_Slickback" />
+    <alternate category="Group01" style="M_TTRP_Slickback_Hat" />
+    <alternate category="Group02" style="M_TTRP_Slickback" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_SlickedBusiness</name>
+    <model>skinned\hair\TTRP_SlickedBusiness</model>
+    <texture>TTRP_SlickedBusiness</texture>
+    <alternate category="default" style="M_TTRP_SlickedBusiness" />
+    <alternate category="Group01" style="M_TTRP_SlickedBusiness_Hat" />
+    <alternate category="Group02" style="M_TTRP_SlickedBusiness" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Spikyshort</name>
+    <model>skinned\hair\TTRP_Spikyshort</model>
+    <texture>TTRP_Spikyshort</texture>
+    <alternate category="default" style="M_TTRP_Spikyshort" />
+    <alternate category="Group01" style="M_TTRP_Spikyshort_Hat" />
+    <alternate category="Group02" style="M_TTRP_Spikyshort" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_SurferLongBun</name>
+    <model>skinned\hair\TTRP_SurferLongBun</model>
+    <texture>TTRP_SurferLongBun</texture>
+    <alternate category="default" style="M_TTRP_SurferLongBun" />
+    <alternate category="Group01" style="M_GriffithHat" />
+    <alternate category="Group02" style="M_TTRP_SurferLongBun" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_TheBrandon</name>
+    <model>skinned\hair\TTRP_TheBrandon</model>
+    <texture>TTRP_TheBrandon</texture>
+    <alternate category="default" style="M_TTRP_TheBrandon" />
+    <alternate category="Group01" style="M_TTRP_TheBrandon_Hat" />
+    <alternate category="Group02" style="M_TTRP_TheBrandon" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_TheGeoff</name>
+    <model>skinned\hair\TTRP_TheGeoff</model>
+    <texture>TTRP_TheGeoff</texture>
+    <alternate category="default" style="M_TTRP_TheGeoff" />
+    <alternate category="Group01" style="M_TTRP_TheGeoff_Hat" />
+    <alternate category="Group02" style="M_TTRP_TheGeoff" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_TuckedCenterPart</name>
+    <model>skinned\hair\TTRP_TuckedCenterPart</model>
+    <texture>TTRP_TuckedCenterPart</texture>
+    <alternate category="default" style="M_TTRP_TuckedCenterPart" />
+    <alternate category="Group01" style="M_TTRP_TuckedCenterPart_Hat" />
+    <alternate category="Group02" style="M_TTRP_TuckedCenterPart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Alan</name>
+    <model>skinned\hair\TTRP_Alan</model>
+    <texture>TTRP_Alan</texture>
+    <alternate category="default" style="M_TTRP_Alan" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_Alan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Beau</name>
+    <model>skinned\hair\TTRP_Beau</model>
+    <texture>TTRP_Beau</texture>
+    <alternate category="default" style="M_TTRP_Beau" />
+    <alternate category="Group01" style="M_TTRP_BeauHat" />
+    <alternate category="Group02" style="M_TTRP_BeauHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Dixon</name>
+    <model>skinned\hair\TTRP_Dixon</model>
+    <texture>TTRP_Dixon</texture>
+    <alternate category="default" style="M_TTRP_Dixon" />
+    <alternate category="Group01" style="M_TTRP_Dixon_Hat" />
+    <alternate category="Group02" style="M_TTRP_Dixon" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Pryce</name>
+    <model>skinned\hair\TTRP_Pryce</model>
+    <texture>TTRP_Pryce</texture>
+    <alternate category="default" style="M_TTRP_Pryce" />
+    <alternate category="Group01" style="M_TTRP_Pryce_Hat" />
+    <alternate category="Group02" style="M_TTRP_Pryce" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Ryan</name>
+    <model>skinned\hair\TTRP_Ryan</model>
+    <texture>TTRP_Ryan</texture>
+    <alternate category="default" style="M_TTRP_Ryan" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_Ryan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Trentan</name>
+    <model>skinned\hair\TTRP_Trentan</model>
+    <texture>TTRP_Trentan</texture>
+    <alternate category="default" style="M_TTRP_Trentan" />
+    <alternate category="Group01" style="M_TTRP_AlanHat" />
+    <alternate category="Group02" style="M_TTRP_Trentan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Trevor</name>
+    <model>skinned\hair\TTRP_Trevor</model>
+    <texture>TTRP_Trevor</texture>
+    <alternate category="default" style="M_TTRP_Trevor" />
+    <alternate category="Group01" style="M_TTRP_Trevor_Hat" />
+    <alternate category="Group02" style="M_TTRP_Trevor" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Victor</name>
+    <model>skinned\hair\TTRP_Victor</model>
+    <texture>TTRP_Victor</texture>
+    <alternate category="default" style="M_TTRP_Victor" />
+    <alternate category="Group01" style="M_TTRP_Victor_Hat" />
+    <alternate category="Group02" style="M_TTRP_Victor" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Graham</name>
+    <model>skinned\hair\TTRP_Victor</model>
+    <texture>TTRP_Graham</texture>
+    <alternate category="default" style="M_TTRP_Graham" />
+    <alternate category="Group01" style="M_TTRP_Graham_Hat" />
+    <alternate category="Group02" style="M_TTRP_Graham" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Graham</name>
+    <model>skinned\hair\TTRP_Victor</model>
+    <texture>TTRP_Graham</texture>
+    <alternate category="default" style="M_TTRP_Graham" />
+    <alternate category="Group01" style="M_TTRP_Graham_Hat" />
+    <alternate category="Group02" style="M_TTRP_Graham" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Elliot</name>
+    <model>skinned\hair\TTRP_GrahamCracker</model>
+    <texture>TTRP_Elliot</texture>
+    <alternate category="default" style="M_TTRP_Elliot" />
+    <alternate category="Group01" style="M_TTRP_Elliot_Hat" />
+    <alternate category="Group02" style="M_TTRP_Elliot" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_GrahamCracker</name>
+    <model>skinned\hair\TTRP_GrahamCracker</model>
+    <texture>TTRP_GrahamCracker2</texture>
+    <alternate category="default" style="M_TTRP_GrahamCracker" />
+    <alternate category="Group01" style="M_TTRP_GrahamCracker_Hat" />
+    <alternate category="Group02" style="M_TTRP_GrahamCracker" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Alistair</name>
+    <model>skinned\hair\TTRP_Alistair</model>
+    <texture>TTRP_Alistair</texture>
+    <alternate category="default" style="M_TTRP_Alistair" />
+    <alternate category="Group01" style="M_TTRP_Alistair_Hat" />
+    <alternate category="Group02" style="M_TTRP_Alistair" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Anakin</name>
+    <model>skinned\hair\TTRP_Anakin</model>
+    <texture>TTRP_Anakin</texture>
+    <alternate category="default" style="M_TTRP_Anakin" />
+    <alternate category="Group01" style="M_TTRP_Anakin_Hat" />
+    <alternate category="Group02" style="M_TTRP_Anakin" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Boylover</name>
+    <model>skinned\hair\TTRP_Boylover</model>
+    <texture>TTRP_Boylover</texture>
+    <alternate category="default" style="M_TTRP_Boylover" />
+    <alternate category="Group01" style="M_TTRP_Boylover_Hat" />
+    <alternate category="Group02" style="M_TTRP_Boylover" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_BuddyBoy</name>
+    <model>skinned\hair\TTRP_BuddyBoy</model>
+    <texture>TTRP_BuddyBoy</texture>
+    <alternate category="default" style="M_TTRP_BuddyBoy" />
+    <alternate category="Group01" style="M_TTRP_BuddyBoy_Hat" />
+    <alternate category="Group02" style="M_TTRP_BuddyBoy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Bunny</name>
+    <model>skinned\hair\TTRP_Bunny</model>
+    <texture>TTRP_Bunny</texture>
+    <alternate category="default" style="M_TTRP_Bunny" />
+    <alternate category="Group01" style="M_TTRP_Bunny_Hat" />
+    <alternate category="Group02" style="M_TTRP_Bunny" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_BushHead</name>
+    <model>skinned\hair\TTRP_BushHead</model>
+    <texture>TTRP_BushHead</texture>
+    <alternate category="default" style="M_TTRP_BushHead" />
+    <alternate category="Group01" style="M_TTRP_BushHead_Hat" />
+    <alternate category="Group02" style="M_TTRP_BushHead" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Butch</name>
+    <model>skinned\hair\TTRP_Butch</model>
+    <texture>TTRP_Butch</texture>
+    <alternate category="default" style="M_TTRP_Butch" />
+    <alternate category="Group01" style="M_TTRP_Butch_Hat" />
+    <alternate category="Group02" style="M_TTRP_Butch" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Buzz</name>
+    <model>skinned\hair\TTRP_Buzz</model>
+    <texture>TTRP_Buzz</texture>
+    <alternate category="default" style="M_TTRP_Buzz" />
+    <alternate category="Group01" style="M_TTRP_Buzz_Hat" />
+    <alternate category="Group02" style="M_TTRP_Buzz" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Corbin</name>
+    <model>skinned\hair\TTRP_Corbin</model>
+    <texture>TTRP_Corbin</texture>
+    <alternate category="default" style="M_TTRP_Corbin" />
+    <alternate category="Group01" style="M_TTRP_Corbin_Hat" />
+    <alternate category="Group02" style="M_TTRP_Corbin" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Curtainman</name>
+    <model>skinned\hair\TTRP_Curtainman</model>
+    <texture>TTRP_Curtainman</texture>
+    <alternate category="default" style="M_TTRP_Curtainman" />
+    <alternate category="Group01" style="M_TTRP_Curtainman_Hat" />
+    <alternate category="Group02" style="M_TTRP_Curtainman" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Donald</name>
+    <model>skinned\hair\TTRP_Donald</model>
+    <texture>TTRP_Donald</texture>
+    <alternate category="default" style="M_TTRP_Donald" />
+    <alternate category="Group01" style="M_TTRP_Donald_Hat" />
+    <alternate category="Group02" style="M_TTRP_Donald" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Finnegan</name>
+    <model>skinned\hair\TTRP_Finnegan</model>
+    <texture>TTRP_Finnegan</texture>
+    <alternate category="default" style="M_TTRP_Finnegan" />
+    <alternate category="Group01" style="M_TTRP_Finnegan_Hat" />
+    <alternate category="Group02" style="M_TTRP_Finnegan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_FiveHead</name>
+    <model>skinned\hair\TTRP_FiveHead</model>
+    <texture>TTRP_FiveHead</texture>
+    <alternate category="default" style="M_TTRP_FiveHead" />
+    <alternate category="Group01" style="M_TTRP_FiveHead_Hat" />
+    <alternate category="Group02" style="M_TTRP_FiveHead" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_FloofHead</name>
+    <model>skinned\hair\TTRP_FloofHead</model>
+    <texture>TTRP_FloofHead</texture>
+    <alternate category="default" style="M_TTRP_FloofHead" />
+    <alternate category="Group01" style="M_TTRP_FloofHead_Hat" />
+    <alternate category="Group02" style="M_TTRP_FloofHead" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_FrickBoy</name>
+    <model>skinned\hair\TTRP_FrickBoy</model>
+    <texture>TTRP_FrickBoy</texture>
+    <alternate category="default" style="M_TTRP_FrickBoy" />
+    <alternate category="Group01" style="M_TTRP_FrickBoy_Hat" />
+    <alternate category="Group02" style="M_TTRP_FrickBoy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Greaser</name>
+    <model>skinned\hair\TTRP_Greaser</model>
+    <texture>TTRP_Greaser</texture>
+    <alternate category="default" style="M_TTRP_Greaser" />
+    <alternate category="Group01" style="M_TTRP_Greaser_Hat" />
+    <alternate category="Group02" style="M_TTRP_Greaser" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Keanu</name>
+    <model>skinned\hair\TTRP_Keanu</model>
+    <texture>TTRP_Keanu</texture>
+    <alternate category="default" style="M_TTRP_Keanu" />
+    <alternate category="Group01" style="M_TTRP_Keanu_Hat" />
+    <alternate category="Group02" style="M_TTRP_Keanu" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Malik</name>
+    <model>skinned\hair\TTRP_Malik</model>
+    <texture>TTRP_Malik</texture>
+    <alternate category="default" style="M_TTRP_Malik" />
+    <alternate category="Group01" style="M_TTRP_Malik_Hat" />
+    <alternate category="Group02" style="M_TTRP_Malik" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Pony</name>
+    <model>skinned\hair\TTRP_Pony</model>
+    <texture>TTRP_Pony</texture>
+    <alternate category="default" style="M_TTRP_Pony" />
+    <alternate category="Group01" style="M_TTRP_Pony_Hat" />
+    <alternate category="Group02" style="M_TTRP_Pony" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Proper</name>
+    <model>skinned\hair\TTRP_Proper</model>
+    <texture>TTRP_Proper</texture>
+    <alternate category="default" style="M_TTRP_Proper" />
+    <alternate category="Group01" style="M_TTRP_Proper_Hat" />
+    <alternate category="Group02" style="M_TTRP_Proper" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Ruder</name>
+    <model>skinned\hair\TTRP_Ruder</model>
+    <texture>TTRP_Ruder</texture>
+    <alternate category="default" style="M_TTRP_Ruder" />
+    <alternate category="Group01" style="M_TTRP_Ruder_Hat" />
+    <alternate category="Group02" style="M_TTRP_Ruder" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Seargant</name>
+    <model>skinned\hair\TTRP_Seargant</model>
+    <texture>TTRP_Seargant</texture>
+    <alternate category="default" style="M_TTRP_Seargant" />
+    <alternate category="Group01" style="M_TestHair" />
+    <alternate category="Group02" style="M_TTRP_Seargant" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Sephiroth</name>
+    <model>skinned\hair\TTRP_Sephiroth</model>
+    <texture>TTRP_Sephiroth</texture>
+    <alternate category="default" style="M_TTRP_Sephiroth" />
+    <alternate category="Group01" style="M_TTRP_Sephiroth_Hat" />
+    <alternate category="Group02" style="M_TTRP_Sephiroth" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_SurferBoy</name>
+    <model>skinned\hair\TTRP_SurferBoy</model>
+    <texture>TTRP_SurferBoy</texture>
+    <alternate category="default" style="M_TTRP_SurferBoy" />
+    <alternate category="Group01" style="M_TTRP_SurferBoy_Hat" />
+    <alternate category="Group02" style="M_TTRP_SurferBoy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Tryndamere</name>
+    <model>skinned\hair\TTRP_Tryndamere</model>
+    <texture>TTRP_Tryndamere</texture>
+    <alternate category="default" style="M_TTRP_Tryndamere" />
+    <alternate category="Group01" style="M_TTRP_Tryndamere_Hat" />
+    <alternate category="Group02" style="M_TTRP_Tryndamere" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Twink</name>
+    <model>skinned\hair\TTRP_Twink</model>
+    <texture>TTRP_Twink</texture>
+    <alternate category="default" style="M_TTRP_Twink" />
+    <alternate category="Group01" style="M_TTRP_Twink_Hat" />
+    <alternate category="Group02" style="M_TTRP_Twink" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Vladimir</name>
+    <model>skinned\hair\TTRP_Vladimir</model>
+    <texture>TTRP_Vladimir</texture>
+    <alternate category="default" style="M_TTRP_Vladimir" />
+    <alternate category="Group01" style="M_TTRP_Vladimir_Hat" />
+    <alternate category="Group02" style="M_TTRP_Vladimir" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Uggy</name>
+    <model>skinned\hair\TTRP_Uggy</model>
+    <texture>TTRP_Uggy</texture>
+    <alternate category="default" style="M_TTRP_Uggy" />
+    <alternate category="Group01" style="M_TTRP_Uggy_Hat" />
+    <alternate category="Group02" style="M_TTRP_Uggy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Radz</name>
+    <model>skinned\hair\TTRP_Radz</model>
+    <texture>TTRP_Radz</texture>
+    <alternate category="default" style="M_TTRP_Radz" />
+    <alternate category="Group01" style="M_TTRP_Radz_Hat" />
+    <alternate category="Group02" style="M_TTRP_Radz" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Radz_Hat</name>
+    <model>skinned/hair/TTRP_Radz_Hat</model>
+    <texture>TTRP_Radz</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Punkem</name>
+    <model>skinned\hair\TTRP_Punkem</model>
+    <texture>TTRP_Punkem</texture>
+    <alternate category="default" style="M_TTRP_Punkem" />
+    <alternate category="Group02" style="M_TTRP_AlanHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+  <male>
+    <name>M_TTRP_Punky</name>
+    <model>skinned\hair\TTRP_Punky</model>
+    <texture>TTRP_Punky</texture>
+    <alternate category="default" style="M_TTRP_Punky" />
+    <alternate category="Group02" style="M_TTRP_AlanHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </male>
+
+
+  <female>
+    <name>F_TTRP_Roulette</name>
+    <model>skinned\hair\TTRP_Roulette</model>
+    <texture>TTRP_Roulette</texture>
+    <alternate category="default" style="F_TTRP_Roulette" />
+    <alternate category="Group01" style="F_TTRP_Roulette_Hat" />
+    <alternate category="Group02" style="F_TTRP_Roulette" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Undead</name>
+    <model>skinned\hair\TTRP_Undead</model>
+    <texture>TTRP_Undead</texture>
+    <alternate category="default" style="F_TTRP_Undead" />
+    <alternate category="Group01" style="F_TTRP_Undead_Hat" />
+    <alternate category="Group02" style="F_TTRP_Undead" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Roulette_Hat</name>
+    <model>skinned/hair/TTRP_Roulette_Hat</model>
+    <texture>TTRP_Roulette</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Undead_Hat</name>
+    <model>skinned/hair/TTRP_Undead_Hat</model>
+    <texture>TTRP_Undead</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ambi</name>
+    <model>skinned\hair\TTRP_Ambi</model>
+    <texture>TTRP_Ambi</texture>
+    <alternate category="default" style="F_TTRP_Ambi" />
+    <alternate category="Group01" style="F_TTRP_Ambi_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ambi" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Caroliney</name>
+    <model>skinned\hair\TTRP_Caroliney</model>
+    <texture>TTRP_Caroliney</texture>
+    <alternate category="default" style="F_TTRP_Caroliney" />
+    <alternate category="Group01" style="F_TTRP_Caroliney_Hat" />
+    <alternate category="Group02" style="F_TTRP_Caroliney" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Madeleine</name>
+    <model>skinned\hair\TTRP_Madeleine</model>
+    <texture>TTRP_Madeleine</texture>
+    <alternate category="default" style="F_TTRP_Madeleine" />
+    <alternate category="Group01" style="F_TTRP_Madeleine_Hat" />
+    <alternate category="Group02" style="F_TTRP_Madeleine" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Waven</name>
+    <model>skinned\hair\TTRP_Waven</model>
+    <texture>TTRP_Waven</texture>
+    <alternate category="default" style="F_TTRP_Waven" />
+    <alternate category="Group01" style="F_TTRP_Waven_Hat" />
+    <alternate category="Group02" style="F_TTRP_Waven" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Xochitl</name>
+    <model>skinned\hair\TTRP_Xochitl</model>
+    <texture>TTRP_Xochitl</texture>
+    <alternate category="default" style="F_TTRP_Xochitl" />
+    <alternate category="Group01" style="F_TTRP_Xochitl_Hat" />
+    <alternate category="Group02" style="F_TTRP_Xochitl" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ambi_Hat</name>
+    <model>skinned/hair/TTRP_Ambi_Hat</model>
+    <texture>TTRP_Ambi</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Caroliney_Hat</name>
+    <model>skinned/hair/TTRP_Caroliney_Hat</model>
+    <texture>TTRP_Caroliney</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Madeleine_Hat</name>
+    <model>skinned/hair/TTRP_Madeleine_Hat</model>
+    <texture>TTRP_Madeleine</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Waven_Hat</name>
+    <model>skinned/hair/TTRP_Waven_Hat</model>
+    <texture>TTRP_Waven</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Xochitl_Hat</name>
+    <model>skinned/hair/TTRP_Xochitl_Hat</model>
+    <texture>TTRP_Xochitl</texture>
+    <noChoose>true</noChoose>
+  </female>
+
+
+  <!--FEMALE HAIRSTYLES-->
+  <female>
+    <name>F_TTRP_Punker</name>
+    <model>skinned\hair\TTRP_Punker</model>
+    <texture>TTRP_Punkem</texture>
+    <alternate category="default" style="F_TTRP_Punker" />
+    <alternate category="Group02" style="M_TTRP_AlanHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Punkey</name>
+    <model>skinned\hair\TTRP_Punkey</model>
+    <texture>TTRP_Punky</texture>
+    <alternate category="default" style="F_TTRP_Punkey" />
+    <alternate category="Group02" style="M_TTRP_AlanHat" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Alex</name>
+    <model>skinned\hair\TTRP_Alex</model>
+    <texture>TTRP_Alex</texture>
+    <alternate category="default" style="F_TTRP_Alex" />
+    <alternate category="Group01" style="F_TTRP_Alex_Hat" />
+    <alternate category="Group02" style="F_TTRP_Alex_Hat" />
+    <alternate category="Group04" style="F_TTRP_Alex_Hat" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Aoba</name>
+    <model>skinned\hair\TTRP_Aoba</model>
+    <texture>TTRP_Aoba</texture>
+    <alternate category="default" style="F_TTRP_Aoba" />
+    <alternate category="Group01" style="F_TTRP_Aoba_Hat" />
+    <alternate category="Group02" style="F_TTRP_Aoba" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Aurora</name>
+    <model>skinned\hair\TTRP_Aurora</model>
+    <texture>TTRP_Aurora</texture>
+    <alternate category="default" style="F_TTRP_Aurora" />
+    <alternate category="Group01" style="F_TTRP_Aurora_Hat" />
+    <alternate category="Group02" style="F_TTRP_Aurora" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ava</name>
+    <model>skinned\hair\TTRP_Ava</model>
+    <texture>TTRP_Ava</texture>
+    <alternate category="default" style="F_TTRP_Ava" />
+    <alternate category="Group01" style="F_TTRP_Ava_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ava" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Becky</name>
+    <model>skinned\hair\TTRP_Becky</model>
+    <texture>TTRP_Becky</texture>
+    <alternate category="default" style="F_TTRP_Becky" />
+    <alternate category="Group01" style="F_TTRP_Becky_Hat" />
+    <alternate category="Group02" style="F_TTRP_Becky" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Bella</name>
+    <model>skinned\hair\TTRP_Bella</model>
+    <texture>TTRP_Bella</texture>
+    <alternate category="default" style="F_TTRP_Bella" />
+    <alternate category="Group01" style="F_TTRP_Bella_Hat" />
+    <alternate category="Group02" style="F_TTRP_Bella" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Betsy</name>
+    <model>skinned\hair\TTRP_Betsy</model>
+    <texture>TTRP_Betsy</texture>
+    <alternate category="default" style="F_TTRP_Betsy" />
+    <alternate category="Group01" style="F_TTRP_Betsy_Hat" />
+    <alternate category="Group02" style="F_TTRP_Betsy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Blossom</name>
+    <model>skinned\hair\TTRP_Blossom</model>
+    <texture>TTRP_Blossom</texture>
+    <alternate category="default" style="F_TTRP_Blossom" />
+    <alternate category="Group01" style="F_TTRP_Blossom_Hat" />
+    <alternate category="Group02" style="F_TTRP_Blossom" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Camilla</name>
+    <model>skinned\hair\TTRP_Camilla</model>
+    <texture>TTRP_Camilla</texture>
+    <alternate category="default" style="F_TTRP_Camilla" />
+    <alternate category="Group01" style="F_TTRP_Camilla_Hat" />
+    <alternate category="Group02" style="F_TTRP_Camilla" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cassie</name>
+    <model>skinned\hair\TTRP_Cassie</model>
+    <texture>TTRP_Cassie</texture>
+    <alternate category="default" style="F_TTRP_Cassie" />
+    <alternate category="Group01" style="F_TTRP_Cassie_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cassie" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Charlotte</name>
+    <model>skinned\hair\TTRP_Charlotte</model>
+    <texture>TTRP_Charlotte</texture>
+    <alternate category="default" style="F_TTRP_Charlotte" />
+    <alternate category="Group01" style="F_TTRP_Charlotte_Hat" />
+    <alternate category="Group02" style="F_TTRP_Charlotte" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cheerleader</name>
+    <model>skinned\hair\TTRP_Cheerleader</model>
+    <texture>TTRP_Cheerleader</texture>
+    <alternate category="default" style="F_TTRP_Cheerleader" />
+    <alternate category="Group01" style="F_TTRP_Cheerleader_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cheerleader" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Chloe</name>
+    <model>skinned\hair\TTRP_Chloe</model>
+    <texture>TTRP_Chloe</texture>
+    <alternate category="default" style="F_TTRP_Chloe" />
+    <alternate category="Group01" style="F_TTRP_Chloe_Hat" />
+    <alternate category="Group02" style="F_TTRP_Chloe" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Daisy</name>
+    <model>skinned\hair\TTRP_Daisy</model>
+    <texture>TTRP_Daisy</texture>
+    <alternate category="default" style="F_TTRP_Daisy" />
+    <alternate category="Group01" style="F_TTRP_Daisy_Hat" />
+    <alternate category="Group02" style="F_TTRP_Daisy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Diana</name>
+    <model>skinned\hair\TTRP_Diana</model>
+    <texture>TTRP_Diana</texture>
+    <alternate category="default" style="F_TTRP_Diana" />
+    <alternate category="Group01" style="F_TTRP_Diana_Hat" />
+    <alternate category="Group02" style="F_TTRP_Diana" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Dreyse</name>
+    <model>skinned\hair\TTRP_Dreyse</model>
+    <texture>TTRP_Dreyse</texture>
+    <alternate category="default" style="F_TTRP_Dreyse" />
+    <alternate category="Group01" style="F_TTRP_Dreyse_Hat" />
+    <alternate category="Group02" style="F_TTRP_Dreyse" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Edgerunner</name>
+    <model>skinned\hair\TTRP_Edgerunner</model>
+    <texture>TTRP_Edgerunner</texture>
+    <alternate category="default" style="F_TTRP_Edgerunner" />
+    <alternate category="Group01" style="F_TTRP_Edgerunner_Hat" />
+    <alternate category="Group02" style="F_TTRP_Edgerunner" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Elizabeth</name>
+    <model>skinned\hair\TTRP_Elizabeth</model>
+    <texture>TTRP_Elizabeth</texture>
+    <alternate category="default" style="F_TTRP_Elizabeth" />
+    <alternate category="Group01" style="F_TTRP_Elizabeth_Hat" />
+    <alternate category="Group02" style="F_TTRP_Elizabeth" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Emilia</name>
+    <model>skinned\hair\TTRP_Emilia</model>
+    <texture>TTRP_Emilia</texture>
+    <alternate category="default" style="F_TTRP_Emilia" />
+    <alternate category="Group01" style="F_TTRP_Emilia_Hat" />
+    <alternate category="Group02" style="F_TTRP_Emilia" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_FluffyShort</name>
+    <model>skinned\hair\TTRP_FluffyShort</model>
+    <texture>TTRP_FluffyShort</texture>
+    <alternate category="default" style="F_TTRP_FluffyShort" />
+    <alternate category="Group01" style="F_TTRP_FluffyShort_Hat" />
+    <alternate category="Group02" style="F_TTRP_FluffyShort" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Gaga</name>
+    <model>skinned\hair\TTRP_Gaga</model>
+    <texture>TTRP_Gaga</texture>
+    <alternate category="default" style="F_TTRP_Gaga" />
+    <alternate category="Group01" style="F_TTRP_Gaga_Hat" />
+    <alternate category="Group02" style="F_TTRP_Gaga" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Gwendolyn</name>
+    <model>skinned\hair\TTRP_Gwendolyn</model>
+    <texture>TTRP_Gwendolyn</texture>
+    <alternate category="default" style="F_TTRP_Gwendolyn" />
+    <alternate category="Group01" style="F_TTRP_Gwendolyn_Hat" />
+    <alternate category="Group02" style="F_TTRP_Gwendolyn" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Harper</name>
+    <model>skinned\hair\TTRP_Harper</model>
+    <texture>TTRP_Harper</texture>
+    <alternate category="default" style="F_TTRP_Harper" />
+    <alternate category="Group01" style="F_TTRP_Harper_Hat" />
+    <alternate category="Group02" style="F_TTRP_Harper" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Housemaker</name>
+    <model>skinned\hair\TTRP_Housemaker</model>
+    <texture>TTRP_Housemaker</texture>
+    <alternate category="default" style="F_TTRP_Housemaker" />
+    <alternate category="Group01" style="F_TTRP_Housemaker_Hat" />
+    <alternate category="Group02" style="F_TTRP_Housemaker" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Jacqueline</name>
+    <model>skinned\hair\TTRP_Jacqueline</model>
+    <texture>TTRP_Jacqueline</texture>
+    <alternate category="default" style="F_TTRP_Jacqueline" />
+    <alternate category="Group01" style="F_TTRP_Jacqueline_Hat" />
+    <alternate category="Group02" style="F_TTRP_Jacqueline" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Jessica</name>
+    <model>skinned\hair\TTRP_Jessica</model>
+    <texture>TTRP_Jessica</texture>
+    <alternate category="default" style="F_TTRP_Jessica" />
+    <alternate category="Group01" style="F_TTRP_Jessica_Hat" />
+    <alternate category="Group02" style="F_TTRP_Jessica" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Jinx</name>
+    <model>skinned\hair\TTRP_Jinx</model>
+    <texture>TTRP_Jinx</texture>
+    <alternate category="default" style="F_TTRP_Jinx" />
+    <alternate category="Group01" style="F_TTRP_Jinx_Hat" />
+    <alternate category="Group02" style="F_TTRP_Jinx" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Karen</name>
+    <model>skinned\hair\TTRP_Karen</model>
+    <texture>TTRP_Karen</texture>
+    <alternate category="default" style="F_TTRP_Karen" />
+    <alternate category="Group01" style="F_TTRP_Karen_Hat" />
+    <alternate category="Group02" style="F_TTRP_Karen" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Kim</name>
+    <model>skinned\hair\TTRP_Kim</model>
+    <texture>TTRP_Kim</texture>
+    <alternate category="default" style="F_TTRP_Kim" />
+    <alternate category="Group01" style="F_TTRP_Kim_Hat" />
+    <alternate category="Group02" style="F_TTRP_Kim" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lara</name>
+    <model>skinned\hair\TTRP_Lara</model>
+    <texture>TTRP_Lara</texture>
+    <alternate category="default" style="F_TTRP_Lara" />
+    <alternate category="Group01" style="F_TTRP_Lara_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lara" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lilliana</name>
+    <model>skinned\hair\TTRP_Lilliana</model>
+    <texture>TTRP_Lilliana</texture>
+    <alternate category="default" style="F_TTRP_Lilliana" />
+    <alternate category="Group01" style="F_TTRP_Lilliana_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lilliana" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Luna</name>
+    <model>skinned\hair\TTRP_Luna</model>
+    <texture>TTRP_Luna</texture>
+    <alternate category="default" style="F_TTRP_Luna" />
+    <alternate category="Group01" style="F_TTRP_Luna_Hat" />
+    <alternate category="Group02" style="F_TTRP_Luna" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lydia</name>
+    <model>skinned\hair\TTRP_Lydia</model>
+    <texture>TTRP_Lydia</texture>
+    <alternate category="default" style="F_TTRP_Lydia" />
+    <alternate category="Group01" style="F_TTRP_Lydia_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lydia" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Morgan</name>
+    <model>skinned\hair\TTRP_Morgan</model>
+    <texture>TTRP_Morgan</texture>
+    <alternate category="default" style="F_TTRP_Morgan" />
+    <alternate category="Group01" style="F_TTRP_Morgan_Hat" />
+    <alternate category="Group02" style="F_TTRP_Morgan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Nancy</name>
+    <model>skinned\hair\TTRP_Nancy</model>
+    <texture>TTRP_Nancy</texture>
+    <alternate category="default" style="F_TTRP_Nancy" />
+    <alternate category="Group01" style="F_TTRP_Nancy_Hat" />
+    <alternate category="Group02" style="F_TTRP_Nancy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Penelope</name>
+    <model>skinned\hair\TTRP_Penelope</model>
+    <texture>TTRP_Penelope</texture>
+    <alternate category="default" style="F_TTRP_Penelope" />
+    <alternate category="Group01" style="F_TTRP_Penelope_Hat" />
+    <alternate category="Group02" style="F_TTRP_Penelope" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Persephone</name>
+    <model>skinned\hair\TTRP_Persephone</model>
+    <texture>TTRP_Persephone</texture>
+    <alternate category="default" style="F_TTRP_Persephone" />
+    <alternate category="Group01" style="F_TTRP_Persephone_Hat" />
+    <alternate category="Group02" style="F_TTRP_Persephone" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_PulledbackHairclips</name>
+    <model>skinned\hair\TTRP_PulledbackHairclips</model>
+    <texture>TTRP_PulledbackHairclips</texture>
+    <alternate category="default" style="F_TTRP_PulledbackHairclips" />
+    <alternate category="Group01" style="F_TTRP_PulledbackHairclips_Hat" />
+    <alternate category="Group02" style="F_TTRP_PulledbackHairclips" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Riley</name>
+    <model>skinned\hair\TTRP_Riley</model>
+    <texture>TTRP_Riley</texture>
+    <alternate category="default" style="F_TTRP_Riley" />
+    <alternate category="Group01" style="F_TTRP_Riley_Hat" />
+    <alternate category="Group02" style="F_TTRP_Riley" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Shieldmaiden</name>
+    <model>skinned\hair\TTRP_Shieldmaiden</model>
+    <texture>TTRP_Shieldmaiden</texture>
+    <alternate category="default" style="F_TTRP_Shieldmaiden" />
+    <alternate category="Group01" style="F_TTRP_Shieldmaiden_Hat" />
+    <alternate category="Group02" style="F_TTRP_Shieldmaiden" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Taki</name>
+    <model>skinned\hair\TTRP_Taki</model>
+    <texture>TTRP_Taki</texture>
+    <alternate category="default" style="F_TTRP_Taki" />
+    <alternate category="Group01" style="F_TTRP_Jessica_Hat" />
+    <alternate category="Group02" style="F_TTRP_Taki" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Valentine</name>
+    <model>skinned\hair\TTRP_Valentine</model>
+    <texture>TTRP_Valentine</texture>
+    <alternate category="default" style="F_TTRP_Valentine" />
+    <alternate category="Group01" style="F_TTRP_Valentine_Hat" />
+    <alternate category="Group02" style="F_TTRP_Valentine" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vanessa</name>
+    <model>skinned\hair\TTRP_Vanessa</model>
+    <texture>TTRP_Vanessa</texture>
+    <alternate category="default" style="F_TTRP_Vanessa" />
+    <alternate category="Group01" style="F_TTRP_Vanessa_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vanessa" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Veronica</name>
+    <model>skinned\hair\TTRP_Veronica</model>
+    <texture>TTRP_Veronica</texture>
+    <alternate category="default" style="F_TTRP_Veronica" />
+    <alternate category="Group01" style="F_TTRP_Veronica_Hat" />
+    <alternate category="Group02" style="F_TTRP_Veronica" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vi</name>
+    <model>skinned\hair\TTRP_Vi</model>
+    <texture>TTRP_Vi</texture>
+    <alternate category="default" style="F_TTRP_Vi" />
+    <alternate category="Group01" style="F_TTRP_Vi_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vi" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Violet</name>
+    <model>skinned\hair\TTRP_Violet</model>
+    <texture>TTRP_Violet</texture>
+    <alternate category="default" style="F_TTRP_Violet" />
+    <alternate category="Group01" style="F_TTRP_Violet_Hat" />
+    <alternate category="Group02" style="F_TTRP_Violet" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Wolfcut</name>
+    <model>skinned\hair\TTRP_Wolfcut</model>
+    <texture>TTRP_Wolfcut</texture>
+    <alternate category="default" style="F_TTRP_Wolfcut" />
+    <alternate category="Group01" style="F_TTRP_Wolfcut_Hat" />
+    <alternate category="Group02" style="F_TTRP_Wolfcut" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Eisenhart</name>
+    <model>skinned\hair\TTRP_Eisenhart</model>
+    <texture>TTRP_Eisenhart</texture>
+    <alternate category="default" style="F_TTRP_Eisenhart" />
+    <alternate category="Group01" style="F_TTRP_Eisenhart_Hat" />
+    <alternate category="Group02" style="F_TTRP_Eisenhart" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Delilah</name>
+    <model>skinned\hair\TTRP_Delilah</model>
+    <texture>TTRP_Delilah</texture>
+    <alternate category="default" style="F_TTRP_Delilah" />
+    <alternate category="Group01" style="F_TTRP_Delilah_Hat" />
+    <alternate category="Group02" style="F_TTRP_Delilah" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Genesis</name>
+    <model>skinned\hair\TTRP_Genesis</model>
+    <texture>TTRP_Genesis</texture>
+    <alternate category="default" style="F_TTRP_Genesis" />
+    <alternate category="Group01" style="F_TTRP_Genesis_Hat" />
+    <alternate category="Group02" style="F_TTRP_Genesis" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>3</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Isabella</name>
+    <model>skinned\hair\TTRP_Isabella</model>
+    <texture>TTRP_Isabella</texture>
+    <alternate category="default" style="F_TTRP_Isabella" />
+    <alternate category="Group01" style="F_TTRP_Isabella_Hat" />
+    <alternate category="Group02" style="F_TTRP_Isabella" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Zoe</name>
+    <model>skinned\hair\TTRP_Zoe</model>
+    <texture>TTRP_Zoe</texture>
+    <alternate category="default" style="F_TTRP_Zoe" />
+    <alternate category="Group01" style="F_TTRP_Zoe_Hat" />
+    <alternate category="Group02" style="F_TTRP_Zoe" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_AlmostKaren</name>
+    <model>skinned\hair\TTRP_AlmostKaren</model>
+    <texture>TTRP_AlmostKaren</texture>
+    <alternate category="default" style="F_TTRP_AlmostKaren" />
+    <alternate category="Group01" style="F_TTRP_AlmostKaren_Hat" />
+    <alternate category="Group02" style="F_TTRP_AlmostKaren" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Amalia</name>
+    <model>skinned\hair\TTRP_Amalia</model>
+    <texture>TTRP_Amalia</texture>
+    <alternate category="default" style="F_TTRP_Amalia" />
+    <alternate category="Group01" style="F_TTRP_Amalia_Hat" />
+    <alternate category="Group02" style="F_TTRP_Amalia" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Arabella</name>
+    <model>skinned\hair\TTRP_Arabella</model>
+    <texture>TTRP_Arabella</texture>
+    <alternate category="default" style="F_TTRP_Arabella" />
+    <alternate category="Group01" style="F_TTRP_Arabella_Hat" />
+    <alternate category="Group02" style="F_TTRP_Arabella" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ari</name>
+    <model>skinned\hair\TTRP_Ari</model>
+    <texture>TTRP_Ari</texture>
+    <alternate category="default" style="F_TTRP_Ari" />
+    <alternate category="Group01" style="F_TTRP_Ari_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ari" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Armani</name>
+    <model>skinned\hair\TTRP_Armani</model>
+    <texture>TTRP_Armani</texture>
+    <alternate category="default" style="F_TTRP_Armani" />
+    <alternate category="Group01" style="F_TTRP_Armani_Hat" />
+    <alternate category="Group02" style="F_TTRP_Armani" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Autumn</name>
+    <model>skinned\hair\TTRP_Autumn</model>
+    <texture>TTRP_Autumn</texture>
+    <alternate category="default" style="F_TTRP_Autumn" />
+    <alternate category="Group01" style="F_TTRP_Autumn_Hat" />
+    <alternate category="Group02" style="F_TTRP_Autumn" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Aylani</name>
+    <model>skinned\hair\TTRP_Aylani</model>
+    <texture>TTRP_Aylani</texture>
+    <alternate category="default" style="F_TTRP_Aylani" />
+    <alternate category="Group01" style="F_TTRP_Aylani_Hat" />
+    <alternate category="Group02" style="F_TTRP_Aylani" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_BunMaam</name>
+    <model>skinned\hair\TTRP_BunMaam</model>
+    <texture>TTRP_BunMaam</texture>
+    <alternate category="default" style="F_TTRP_BunMaam" />
+    <alternate category="Group01" style="F_TTRP_BunMaam_Hat" />
+    <alternate category="Group02" style="F_TTRP_BunMaam" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Chipmunk</name>
+    <model>skinned\hair\TTRP_Chipmunk</model>
+    <texture>TTRP_Chipmunk</texture>
+    <alternate category="default" style="F_TTRP_Chipmunk" />
+    <alternate category="Group01" style="F_TTRP_Chipmunk_Hat" />
+    <alternate category="Group02" style="F_TTRP_Chipmunk" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cloud</name>
+    <model>skinned\hair\TTRP_Cloud</model>
+    <texture>TTRP_Cloud</texture>
+    <alternate category="default" style="F_TTRP_Cloud" />
+    <alternate category="Group01" style="F_TTRP_Cloud_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cloud" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cranberry</name>
+    <model>skinned\hair\TTRP_Cranberry</model>
+    <texture>TTRP_Cranberry</texture>
+    <alternate category="default" style="F_TTRP_Cranberry" />
+    <alternate category="Group01" style="F_TTRP_Cranberry_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cranberry" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Curtains</name>
+    <model>skinned\hair\TTRP_Curtains</model>
+    <texture>TTRP_Curtains</texture>
+    <alternate category="default" style="F_TTRP_Curtains" />
+    <alternate category="Group01" style="F_TTRP_Curtains_Hat" />
+    <alternate category="Group02" style="F_TTRP_Curtains" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cutiepie</name>
+    <model>skinned\hair\TTRP_Cutiepie</model>
+    <texture>TTRP_Cutiepie</texture>
+    <alternate category="default" style="F_TTRP_Cutiepie" />
+    <alternate category="Group01" style="F_TTRP_Cutiepie_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cutiepie" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Cyclops</name>
+    <model>skinned\hair\TTRP_Cyclops</model>
+    <texture>TTRP_Cyclops</texture>
+    <alternate category="default" style="F_TTRP_Cyclops" />
+    <alternate category="Group01" style="F_TTRP_Cyclops_Hat" />
+    <alternate category="Group02" style="F_TTRP_Cyclops" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_DoubleBun</name>
+    <model>skinned\hair\TTRP_DoubleBun</model>
+    <texture>TTRP_DoubleBun</texture>
+    <alternate category="default" style="F_TTRP_DoubleBun" />
+    <alternate category="Group01" style="F_TTRP_DoubleBun_Hat" />
+    <alternate category="Group02" style="F_TTRP_DoubleBun" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Drapes</name>
+    <model>skinned\hair\TTRP_Drapes</model>
+    <texture>TTRP_Drapes</texture>
+    <alternate category="default" style="F_TTRP_Drapes" />
+    <alternate category="Group01" style="F_TTRP_Drapes_Hat" />
+    <alternate category="Group02" style="F_TTRP_Drapes" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Edith</name>
+    <model>skinned\hair\TTRP_Edith</model>
+    <texture>TTRP_Edith</texture>
+    <alternate category="default" style="F_TTRP_Edith" />
+    <alternate category="Group01" style="F_TTRP_Edith_Hat" />
+    <alternate category="Group02" style="F_TTRP_Edith" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ellies</name>
+    <model>skinned\hair\TTRP_Ellies</model>
+    <texture>TTRP_Ellies</texture>
+    <alternate category="default" style="F_TTRP_Ellies" />
+    <alternate category="Group01" style="F_TTRP_Ellies_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ellies" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Faye</name>
+    <model>skinned\hair\TTRP_Faye</model>
+    <texture>TTRP_Faye</texture>
+    <alternate category="default" style="F_TTRP_Faye" />
+    <alternate category="Group01" style="F_TTRP_Faye_Hat" />
+    <alternate category="Group02" style="F_TTRP_Faye" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Fluffyloo</name>
+    <model>skinned\hair\TTRP_Fluffyloo</model>
+    <texture>TTRP_Fluffyloo</texture>
+    <alternate category="default" style="F_TTRP_Fluffyloo" />
+    <alternate category="Group01" style="F_TTRP_Fluffyloo_Hat" />
+    <alternate category="Group02" style="F_TTRP_Fluffyloo" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Freya</name>
+    <model>skinned\hair\TTRP_Freya</model>
+    <texture>TTRP_Freya</texture>
+    <alternate category="default" style="F_TTRP_Freya" />
+    <alternate category="Group01" style="F_TTRP_Freya_Hat" />
+    <alternate category="Group02" style="F_TTRP_Freya" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Gracelyn</name>
+    <model>skinned\hair\TTRP_Gracelyn</model>
+    <texture>TTRP_Gracelyn</texture>
+    <alternate category="default" style="F_TTRP_Gracelyn" />
+    <alternate category="Group01" style="F_TTRP_Gracelyn_Hat" />
+    <alternate category="Group02" style="F_TTRP_Gracelyn" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Halo</name>
+    <model>skinned\hair\TTRP_Halo</model>
+    <texture>TTRP_Halo</texture>
+    <alternate category="default" style="F_TTRP_Halo" />
+    <alternate category="Group01" style="F_TTRP_Halo_Hat" />
+    <alternate category="Group02" style="F_TTRP_Halo" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Iona</name>
+    <model>skinned\hair\TTRP_Iona</model>
+    <texture>TTRP_Iona</texture>
+    <alternate category="default" style="F_TTRP_Iona" />
+    <alternate category="Group01" style="F_TTRP_Iona_Hat" />
+    <alternate category="Group02" style="F_TTRP_Iona" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Isla</name>
+    <model>skinned\hair\TTRP_Isla</model>
+    <texture>TTRP_Isla</texture>
+    <alternate category="default" style="F_TTRP_Isla" />
+    <alternate category="Group01" style="F_TTRP_Isla_Hat" />
+    <alternate category="Group02" style="F_TTRP_Isla" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Jennifer</name>
+    <model>skinned\hair\TTRP_Jennifer</model>
+    <texture>TTRP_Jennifer</texture>
+    <alternate category="default" style="F_TTRP_Jennifer" />
+    <alternate category="Group01" style="F_TTRP_Jennifer_Hat" />
+    <alternate category="Group02" style="F_TTRP_Jennifer" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Johnna</name>
+    <model>skinned\hair\TTRP_Johnna</model>
+    <texture>TTRP_Johnna</texture>
+    <alternate category="default" style="F_TTRP_Johnna" />
+    <alternate category="Group01" style="F_TTRP_Johnna_Hat" />
+    <alternate category="Group02" style="F_TTRP_Johnna" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Kobani</name>
+    <model>skinned\hair\TTRP_Kobani</model>
+    <texture>TTRP_Kobani</texture>
+    <alternate category="default" style="F_TTRP_Kobani" />
+    <alternate category="Group01" style="F_TTRP_Kobani_Hat" />
+    <alternate category="Group02" style="F_TTRP_Kobani" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lila</name>
+    <model>skinned\hair\TTRP_Lila</model>
+    <texture>TTRP_Lila</texture>
+    <alternate category="default" style="F_TTRP_Lila" />
+    <alternate category="Group01" style="F_TTRP_Lila_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lila" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lilith</name>
+    <model>skinned\hair\TTRP_Lilith</model>
+    <texture>TTRP_Lilith</texture>
+    <alternate category="default" style="F_TTRP_Lilith" />
+    <alternate category="Group01" style="F_TTRP_Lilith_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lilith" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lithe</name>
+    <model>skinned\hair\TTRP_Lithe</model>
+    <texture>TTRP_Lithe</texture>
+    <alternate category="default" style="F_TTRP_Lithe" />
+    <alternate category="Group01" style="F_TTRP_Lithe_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lithe" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Makayla</name>
+    <model>skinned\hair\TTRP_Makayla</model>
+    <texture>TTRP_Makayla</texture>
+    <alternate category="default" style="F_TTRP_Makayla" />
+    <alternate category="Group01" style="F_TTRP_Makayla_Hat" />
+    <alternate category="Group02" style="F_TTRP_Makayla" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Marlee</name>
+    <model>skinned\hair\TTRP_Marlee</model>
+    <texture>TTRP_Marlee</texture>
+    <alternate category="default" style="F_TTRP_Marlee" />
+    <alternate category="Group01" style="F_TTRP_Marlee_Hat" />
+    <alternate category="Group02" style="F_TTRP_Marlee" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Maxine</name>
+    <model>skinned\hair\TTRP_Maxine</model>
+    <texture>TTRP_Maxine</texture>
+    <alternate category="default" style="F_TTRP_Maxine" />
+    <alternate category="Group01" style="F_TTRP_Maxine_Hat" />
+    <alternate category="Group02" style="F_TTRP_Maxine" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Mop</name>
+    <model>skinned\hair\TTRP_Mop</model>
+    <texture>TTRP_Mop</texture>
+    <alternate category="default" style="F_TTRP_Mop" />
+    <alternate category="Group01" style="F_TTRP_Mop_Hat" />
+    <alternate category="Group02" style="F_TTRP_Mop" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Nellie</name>
+    <model>skinned\hair\TTRP_Nellie</model>
+    <texture>TTRP_Nellie</texture>
+    <alternate category="default" style="F_TTRP_Nellie" />
+    <alternate category="Group01" style="F_TTRP_Nellie_Hat" />
+    <alternate category="Group02" style="F_TTRP_Nellie" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Oaklee</name>
+    <model>skinned\hair\TTRP_Oaklee</model>
+    <texture>TTRP_Oaklee</texture>
+    <alternate category="default" style="F_TTRP_Oaklee" />
+    <alternate category="Group01" style="F_TTRP_Oaklee_Hat" />
+    <alternate category="Group02" style="F_TTRP_Oaklee" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_PeePunk</name>
+    <model>skinned\hair\TTRP_PeePunk</model>
+    <texture>TTRP_PeePunk</texture>
+    <alternate category="default" style="F_TTRP_PeePunk" />
+    <alternate category="Group01" style="F_TTRP_PeePunk_Hat" />
+    <alternate category="Group02" style="F_TTRP_PeePunk" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ponyland</name>
+    <model>skinned\hair\TTRP_Ponyland</model>
+    <texture>TTRP_Ponyland</texture>
+    <alternate category="default" style="F_TTRP_Ponyland" />
+    <alternate category="Group01" style="F_TTRP_Ponyland_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ponyland" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Powley</name>
+    <model>skinned\hair\TTRP_Powley</model>
+    <texture>TTRP_Powley</texture>
+    <alternate category="default" style="F_TTRP_Powley" />
+    <alternate category="Group01" style="F_TTRP_Powley_Hat" />
+    <alternate category="Group02" style="F_TTRP_Powley" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Renata</name>
+    <model>skinned\hair\TTRP_Renata</model>
+    <texture>TTRP_Renata</texture>
+    <alternate category="default" style="F_TTRP_Renata" />
+    <alternate category="Group01" style="F_TTRP_Renata_Hat" />
+    <alternate category="Group02" style="F_TTRP_Renata" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Roselyn</name>
+    <model>skinned\hair\TTRP_Roselyn</model>
+    <texture>TTRP_Roselyn</texture>
+    <alternate category="default" style="F_TTRP_Roselyn" />
+    <alternate category="Group01" style="F_TTRP_Roselyn_Hat" />
+    <alternate category="Group02" style="F_TTRP_Roselyn" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Rosy</name>
+    <model>skinned\hair\TTRP_Rosy</model>
+    <texture>TTRP_Rosy</texture>
+    <alternate category="default" style="F_TTRP_Rosy" />
+    <alternate category="Group01" style="F_TTRP_Rosy_Hat" />
+    <alternate category="Group02" style="F_TTRP_Rosy" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Sheeple</name>
+    <model>skinned\hair\TTRP_Sheeple</model>
+    <texture>TTRP_Sheeple</texture>
+    <alternate category="default" style="F_TTRP_Sheeple" />
+    <alternate category="Group01" style="F_TTRP_Sheeple_Hat" />
+    <alternate category="Group02" style="F_TTRP_Sheeple" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Straight</name>
+    <model>skinned\hair\TTRP_Straight</model>
+    <texture>TTRP_Straight</texture>
+    <alternate category="default" style="F_TTRP_Straight" />
+    <alternate category="Group01" style="F_TTRP_Straight_Hat" />
+    <alternate category="Group02" style="F_TTRP_Straight" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Sugar</name>
+    <model>skinned\hair\TTRP_Sugar</model>
+    <texture>TTRP_Sugar</texture>
+    <alternate category="default" style="F_TTRP_Sugar" />
+    <alternate category="Group01" style="F_TTRP_Sugar_Hat" />
+    <alternate category="Group02" style="F_TTRP_Sugar" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Swiftie</name>
+    <model>skinned\hair\TTRP_Swiftie</model>
+    <texture>TTRP_Swiftie</texture>
+    <alternate category="default" style="F_TTRP_Swiftie" />
+    <alternate category="Group01" style="F_TTRP_Swiftie_Hat" />
+    <alternate category="Group02" style="F_TTRP_Swiftie" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Tiam</name>
+    <model>skinned\hair\TTRP_Tiam</model>
+    <texture>TTRP_Tiam</texture>
+    <alternate category="default" style="F_TTRP_Tiam" />
+    <alternate category="Group01" style="F_TTRP_Tiam_Hat" />
+    <alternate category="Group02" style="F_TTRP_Tiam" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Trixi</name>
+    <model>skinned\hair\TTRP_Trixi</model>
+    <texture>TTRP_Trixi</texture>
+    <alternate category="default" style="F_TTRP_Trixi" />
+    <alternate category="Group01" style="F_TTRP_Trixi_Hat" />
+    <alternate category="Group02" style="F_TTRP_Trixi" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak</name>
+    <model>skinned\hair\TTRP_Uvlak</model>
+    <texture>TTRP_Uvlak</texture>
+    <alternate category="default" style="F_TTRP_Uvlak" />
+    <alternate category="Group01" style="F_TTRP_Uvlak_Hat" />
+    <alternate category="Group02" style="F_TTRP_Uvlak" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak2</name>
+    <model>skinned\hair\TTRP_Uvlak2</model>
+    <texture>TTRP_Uvlak2</texture>
+    <alternate category="default" style="F_TTRP_Uvlak2" />
+    <alternate category="Group01" style="F_TTRP_Uvlak2_Hat" />
+    <alternate category="Group02" style="F_TTRP_Uvlak2" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak4</name>
+    <model>skinned\hair\TTRP_Uvlak4</model>
+    <texture>TTRP_Uvlak4</texture>
+    <alternate category="default" style="F_TTRP_Uvlak4" />
+    <alternate category="Group01" style="F_TTRP_Uvlak4_Hat" />
+    <alternate category="Group02" style="F_TTRP_Uvlak4" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vanilla</name>
+    <model>skinned\hair\TTRP_Vanilla</model>
+    <texture>TTRP_Vanilla</texture>
+    <alternate category="default" style="F_TTRP_Vanilla" />
+    <alternate category="Group01" style="F_TTRP_Vanilla_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vanilla" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vegan</name>
+    <model>skinned\hair\TTRP_Vegan</model>
+    <texture>TTRP_Vegan</texture>
+    <alternate category="default" style="F_TTRP_Vegan" />
+    <alternate category="Group01" style="F_TTRP_Vegan_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vegan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vienna</name>
+    <model>skinned\hair\TTRP_Vienna</model>
+    <texture>TTRP_Vienna</texture>
+    <alternate category="default" style="F_TTRP_Vienna" />
+    <alternate category="Group01" style="F_TTRP_Vienna_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vienna" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Skylar</name>
+    <model>skinned\hair\TTRP_Skylar</model>
+    <texture>TTRP_Skylar</texture>
+    <alternate category="default" style="F_TTRP_Skylar" />
+    <alternate category="Group01" style="F_TTRP_Skylar_Hat" />
+    <alternate category="Group02" style="F_TTRP_Skylar" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Siyu</name>
+    <model>skinned\hair\TTRP_Siyu</model>
+    <texture>TTRP_Siyu</texture>
+    <alternate category="default" style="F_TTRP_Siyu" />
+    <alternate category="Group01" style="F_TTRP_Siyu_Hat" />
+    <alternate category="Group02" style="F_TTRP_Siyu" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Valentina</name>
+    <model>skinned\hair\TTRP_Valentina</model>
+    <texture>TTRP_Valentina</texture>
+    <alternate category="default" style="F_TTRP_Valentina" />
+    <alternate category="Group01" style="F_TTRP_Valentina_Hat" />
+    <alternate category="Group02" style="F_TTRP_Valentina" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="F_TTRP_Valentina" />
+    <level>2</level>
+    <attachedHair>true</attachedHair>
+  </female>
+
+  <female>
+    <name>F_TTRP_Alma</name>
+    <model>skinned\hair\TTRP_Alma</model>
+    <texture>TTRP_Alma</texture>
+    <alternate category="default" style="F_TTRP_Alma" />
+    <alternate category="Group01" style="F_TTRP_Alma_Hat" />
+    <alternate category="Group02" style="F_TTRP_Alma" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Angela</name>
+    <model>skinned\hair\TTRP_Angela</model>
+    <texture>TTRP_Angela</texture>
+    <alternate category="default" style="F_TTRP_Angela" />
+    <alternate category="Group01" style="F_TTRP_Angela_Hat" />
+    <alternate category="Group02" style="F_TTRP_Angela" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Beth</name>
+    <model>skinned\hair\TTRP_Beth</model>
+    <texture>TTRP_Beth</texture>
+    <alternate category="default" style="F_TTRP_Beth" />
+    <alternate category="Group01" style="F_TTRP_Beth_Hat" />
+    <alternate category="Group02" style="F_TTRP_Beth" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Caroline</name>
+    <model>skinned\hair\TTRP_Caroline</model>
+    <texture>TTRP_Caroline</texture>
+    <alternate category="default" style="F_TTRP_Caroline" />
+    <alternate category="Group01" style="F_TTRP_Caroline_Hat" />
+    <alternate category="Group02" style="F_TTRP_Caroline" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Celeste</name>
+    <model>skinned\hair\TTRP_Celeste</model>
+    <texture>TTRP_Celeste</texture>
+    <alternate category="default" style="F_TTRP_Celeste" />
+    <alternate category="Group01" style="F_TTRP_Celeste_Hat" />
+    <alternate category="Group02" style="F_TTRP_Celeste" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Helen</name>
+    <model>skinned\hair\TTRP_Helen</model>
+    <texture>TTRP_Helen</texture>
+    <alternate category="default" style="F_TTRP_Helen" />
+    <alternate category="Group01" style="F_TTRP_Helen_Hat" />
+    <alternate category="Group02" style="F_TTRP_Helen" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Loretta</name>
+    <model>skinned\hair\TTRP_Loretta</model>
+    <texture>TTRP_Loretta</texture>
+    <alternate category="default" style="F_TTRP_Loretta" />
+    <alternate category="Group01" style="F_TTRP_Loretta_Hat" />
+    <alternate category="Group02" style="F_TTRP_Loretta" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Lori</name>
+    <model>skinned\hair\TTRP_Lori</model>
+    <texture>TTRP_Lori</texture>
+    <alternate category="default" style="F_TTRP_Lori" />
+    <alternate category="Group01" style="F_TTRP_Lori_Hat" />
+    <alternate category="Group02" style="F_TTRP_Lori" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Ruth</name>
+    <model>skinned\hair\TTRP_Ruth</model>
+    <texture>TTRP_Ruth</texture>
+    <alternate category="default" style="F_TTRP_Ruth" />
+    <alternate category="Group01" style="F_TTRP_Ruth_Hat" />
+    <alternate category="Group02" style="F_TTRP_Ruth" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Stella</name>
+    <model>skinned\hair\TTRP_Stella</model>
+    <texture>TTRP_Stella</texture>
+    <alternate category="default" style="F_TTRP_Stella" />
+    <alternate category="Group01" style="F_TTRP_Stella_Hat" />
+    <alternate category="Group02" style="F_TTRP_Stella" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Teresa</name>
+    <model>skinned\hair\TTRP_Teresa</model>
+    <texture>TTRP_Teresa</texture>
+    <alternate category="default" style="F_TTRP_Teresa" />
+    <alternate category="Group01" style="F_TTRP_Teresa_Hat" />
+    <alternate category="Group02" style="F_TTRP_Teresa" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Tracey</name>
+    <model>skinned\hair\TTRP_Tracey</model>
+    <texture>TTRP_Tracey</texture>
+    <alternate category="default" style="F_TTRP_Tracey" />
+    <alternate category="Group01" style="F_TTRP_Tracey_Hat" />
+    <alternate category="Group02" style="F_TTRP_Tracey" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Vickie</name>
+    <model>skinned\hair\TTRP_Vickie</model>
+    <texture>TTRP_Vickie</texture>
+    <alternate category="default" style="F_TTRP_Vickie" />
+    <alternate category="Group01" style="F_TTRP_Vickie_Hat" />
+    <alternate category="Group02" style="F_TTRP_Vickie" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Wednesday</name>
+    <model>skinned\hair\TTRP_Wednesday</model>
+    <texture>TTRP_Wednesday</texture>
+    <alternate category="default" style="F_TTRP_Wednesday" />
+    <alternate category="Group01" style="F_TTRP_Wednesday_Hat" />
+    <alternate category="Group02" style="F_TTRP_Wednesday" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Hopper</name>
+    <model>skinned\hair\TTRP_Hopper</model>
+    <texture>TTRP_Hopper</texture>
+    <alternate category="default" style="F_TTRP_Hopper" />
+    <alternate category="Group01" style="F_TTRP_Hopper_Hat" />
+    <alternate category="Group02" style="F_TTRP_Hopper" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Kinsley</name>
+    <model>skinned\hair\TTRP_Kinsley</model>
+    <texture>TTRP_Kinsley</texture>
+    <alternate category="default" style="F_TTRP_Kinsley" />
+    <alternate category="Group01" style="F_TTRP_Kinsley_Hat" />
+    <alternate category="Group02" style="F_TTRP_Kinsley" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Maren</name>
+    <model>skinned\hair\TTRP_Maren</model>
+    <texture>TTRP_Maren</texture>
+    <alternate category="default" style="F_TTRP_Maren" />
+    <alternate category="Group01" style="F_TTRP_Maren_Hat" />
+    <alternate category="Group02" style="F_TTRP_Maren" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Nora</name>
+    <model>skinned\hair\TTRP_Nora</model>
+    <texture>TTRP_Nora</texture>
+    <alternate category="default" style="F_TTRP_Nora" />
+    <alternate category="Group01" style="F_TTRP_Nora_Hat" />
+    <alternate category="Group02" style="F_TTRP_Nora" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Aponi</name>
+    <model>skinned\hair\TTRP_Aponi</model>
+    <texture>TTRP_Aponi</texture>
+    <alternate category="default" style="F_TTRP_Aponi" />
+    <alternate category="Group01" style="F_TTRP_Aponi_Hat" />
+    <alternate category="Group02" style="F_TTRP_Aponi" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Maia</name>
+    <model>skinned\hair\TTRP_Maia</model>
+    <texture>TTRP_Maia</texture>
+    <alternate category="default" style="F_TTRP_Maia" />
+    <alternate category="Group01" style="F_TTRP_Maia_Hat" />
+    <alternate category="Group02" style="F_TTRP_Maia" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Sandra</name>
+    <model>skinned\hair\TTRP_Sandra</model>
+    <texture>TTRP_Sandra</texture>
+    <alternate category="default" style="F_TTRP_Sandra" />
+    <alternate category="Group01" style="F_TTRP_Sandra_Hat" />
+    <alternate category="Group02" style="F_TTRP_Sandra" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_ValentinaOpen</name>
+    <model>skinned\hair\TTRP_ValentinaOpen</model>
+    <texture>TTRP_ValentinaOpen</texture>
+    <alternate category="default" style="F_TTRP_ValentinaOpen" />
+    <alternate category="Group01" style="F_TTRP_ValentinaOpen_Hat" />
+    <alternate category="Group02" style="F_TTRP_ValentinaOpen" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="F_TTRP_Valentina" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Megan</name>
+    <model>skinned\hair\TTRP_Megan</model>
+    <texture>TTRP_Megan</texture>
+    <alternate category="default" style="F_TTRP_Megan" />
+    <alternate category="Group01" style="F_TTRP_Megan" />
+    <alternate category="Group02" style="F_TTRP_Megan" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="F_TTRP_Valentina" />
+    <level>2</level>
+    <attachedHair>false</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Eden</name>
+    <model>skinned\hair\TTRP_Eden</model>
+    <texture>TTRP_Eden</texture>
+    <alternate category="default" style="F_TTRP_Eden" />
+    <alternate category="Group01" style="F_TTRP_Eden_Hat" />
+    <alternate category="Group02" style="F_TTRP_Eden" />
+    <alternate category="Group04" style="M_TestHair" />
+    <alternate category="Group05" style="M_TestHair" />
+    <alternate category="Group06" style="Bound" />
+    <level>1</level>
+    <attachedHair>false</attachedHair>
+  </female>
+
+  <!--Hat Female-->
+  <female>
+    <name>F_TTRP_Eden_Hat</name>
+    <model>skinned/hair/TTRP_Eden_Hat</model>
+    <texture>TTRP_Eden</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_ValentinaOpen_Hat</name>
+    <model>skinned/hair/TTRP_ValentinaOpen_Hat</model>
+    <texture>TTRP_ValentinaOpen</texture>
+    <noChoose>true</noChoose>
+    <alternate category="Group06" style="F_TTRP_Valentina_Hat" />
+  </female>
+  <female>
+    <name>F_TTRP_Aponi_Hat</name>
+    <model>skinned/hair/TTRP_Aponi_Hat</model>
+    <texture>TTRP_Aponi</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Maia_Hat</name>
+    <model>skinned/hair/TTRP_Maia_Hat</model>
+    <texture>TTRP_Maia</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Sandra_Hat</name>
+    <model>skinned/hair/TTRP_Sandra_Hat</model>
+    <texture>TTRP_Sandra</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Hopper_Hat</name>
+    <model>skinned/hair/TTRP_Hopper_Hat</model>
+    <texture>TTRP_Hopper</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Kinsley_Hat</name>
+    <model>skinned/hair/TTRP_Kinsley_Hat</model>
+    <texture>TTRP_Kinsley</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Maren_Hat</name>
+    <model>skinned/hair/TTRP_Maren_Hat</model>
+    <texture>TTRP_Maren</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Nora_Hat</name>
+    <model>skinned/hair/TTRP_Nora_Hat</model>
+    <texture>TTRP_Nora</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Alma_Hat</name>
+    <model>skinned/hair/TTRP_Alma_Hat</model>
+    <texture>TTRP_Alma</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Angela_Hat</name>
+    <model>skinned/hair/TTRP_Angela_Hat</model>
+    <texture>TTRP_Angela</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Beth_Hat</name>
+    <model>skinned/hair/TTRP_Beth_Hat</model>
+    <texture>TTRP_Beth</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Caroline_Hat</name>
+    <model>skinned/hair/TTRP_Caroline_Hat</model>
+    <texture>TTRP_Caroline</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Celeste_Hat</name>
+    <model>skinned/hair/TTRP_Celeste_Hat</model>
+    <texture>TTRP_Celeste</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Helen_Hat</name>
+    <model>skinned/hair/TTRP_Helen_Hat</model>
+    <texture>TTRP_Helen</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Loretta_Hat</name>
+    <model>skinned/hair/TTRP_Loretta_Hat</model>
+    <texture>TTRP_Loretta</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lori_Hat</name>
+    <model>skinned/hair/TTRP_Lori_Hat</model>
+    <texture>TTRP_Lori</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ruth_Hat</name>
+    <model>skinned/hair/TTRP_Ruth_Hat</model>
+    <texture>TTRP_Ruth</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Stella_Hat</name>
+    <model>skinned/hair/TTRP_Stella_Hat</model>
+    <texture>TTRP_Stella</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Teresa_Hat</name>
+    <model>skinned/hair/TTRP_Teresa_Hat</model>
+    <texture>TTRP_Teresa</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Tracey_Hat</name>
+    <model>skinned/hair/TTRP_Tracey_Hat</model>
+    <texture>TTRP_Tracey</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vickie_Hat</name>
+    <model>skinned/hair/TTRP_Vickie_Hat</model>
+    <texture>TTRP_Vickie</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Wednesday_Hat</name>
+    <model>skinned/hair/TTRP_Wednesday_Hat</model>
+    <texture>TTRP_Wednesday</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Valentina_Hat</name>
+    <model>skinned/hair/TTRP_Valentina_Hat</model>
+    <texture>TTRP_Valentina_Hat</texture>
+    <noChoose>true</noChoose>
+    <attachedHair>true</attachedHair>
+  </female>
+  <female>
+    <name>F_TTRP_Siyu_Hat</name>
+    <model>skinned/hair/TTRP_Siyu_Hat</model>
+    <texture>TTRP_Siyu</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Skylar_Hat</name>
+    <model>skinned/hair/TTRP_Skylar_Hat</model>
+    <texture>TTRP_Skylar</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Alex_Hat</name>
+    <model>skinned/hair/TTRP_Alex_Hat</model>
+    <texture>TTRP_Alex</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ava_Hat</name>
+    <model>skinned/hair/TTRP_Ava_Hat</model>
+    <texture>TTRP_Ava</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Aoba_Hat</name>
+    <model>skinned/hair/TTRP_Aoba_Hat</model>
+    <texture>TTRP_Aoba</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Aurora_Hat</name>
+    <model>skinned/hair/TTRP_Aurora_Hat</model>
+    <texture>TTRP_Aurora</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Becky_Hat</name>
+    <model>skinned/hair/TTRP_Becky_Hat</model>
+    <texture>TTRP_Becky</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Bella_Hat</name>
+    <model>skinned/hair/TTRP_Bella_Hat</model>
+    <texture>TTRP_Bella</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Betsy_Hat</name>
+    <model>skinned/hair/TTRP_Betsy_Hat</model>
+    <texture>TTRP_Betsy</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Blossom_Hat</name>
+    <model>skinned/hair/TTRP_Blossom_Hat</model>
+    <texture>TTRP_Blossom</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Camilla_Hat</name>
+    <model>skinned/hair/TTRP_Camilla_Hat</model>
+    <texture>TTRP_Camilla</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cassie_Hat</name>
+    <model>skinned/hair/TTRP_Cassie_Hat</model>
+    <texture>TTRP_Cassie</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Charlotte_Hat</name>
+    <model>skinned/hair/TTRP_Charlotte_Hat</model>
+    <texture>TTRP_Charlotte</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cheerleader_Hat</name>
+    <model>skinned/hair/TTRP_Cheerleader_Hat</model>
+    <texture>TTRP_Cheerleader</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Chloe_Hat</name>
+    <model>skinned/hair/TTRP_Chloe_Hat</model>
+    <texture>TTRP_Chloe</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Daisy_Hat</name>
+    <model>skinned/hair/TTRP_Daisy_Hat</model>
+    <texture>TTRP_Daisy</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Diana_Hat</name>
+    <model>skinned/hair/TTRP_Diana_Hat</model>
+    <texture>TTRP_Diana</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Dreyse_Hat</name>
+    <model>skinned/hair/TTRP_Dreyse_Hat</model>
+    <texture>TTRP_Dreyse</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Edgerunner_Hat</name>
+    <model>skinned/hair/TTRP_Edgerunner_Hat</model>
+    <texture>TTRP_Edgerunner</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Elizabeth_Hat</name>
+    <model>skinned/hair/TTRP_Elizabeth_Hat</model>
+    <texture>TTRP_Elizabeth</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Emilia_Hat</name>
+    <model>skinned/hair/TTRP_Emilia_Hat</model>
+    <texture>TTRP_Emilia</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_FluffyShort_Hat</name>
+    <model>skinned/hair/TTRP_FluffyShort_Hat</model>
+    <texture>TTRP_FluffyShort</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Gaga_Hat</name>
+    <model>skinned/hair/TTRP_Gaga_Hat</model>
+    <texture>TTRP_Gaga</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Gwendolyn_Hat</name>
+    <model>skinned/hair/TTRP_Gwendolyn_Hat</model>
+    <texture>TTRP_Gwendolyn</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Harper_Hat</name>
+    <model>skinned/hair/TTRP_Harper_Hat</model>
+    <texture>TTRP_Harper</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Housemaker_Hat</name>
+    <model>skinned/hair/TTRP_Housemaker_Hat</model>
+    <texture>TTRP_Housemaker</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Jacqueline_Hat</name>
+    <model>skinned/hair/TTRP_Jacqueline_Hat</model>
+    <texture>TTRP_Jacqueline</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Jessica_Hat</name>
+    <model>skinned/hair/TTRP_Jessica_Hat</model>
+    <texture>TTRP_Jessica</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Jinx_Hat</name>
+    <model>skinned/hair/TTRP_Jinx_Hat</model>
+    <texture>TTRP_Jinx</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Karen_Hat</name>
+    <model>skinned/hair/TTRP_Karen_Hat</model>
+    <texture>TTRP_Karen</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Kim_Hat</name>
+    <model>skinned/hair/TTRP_Kim_Hat</model>
+    <texture>TTRP_Kim</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lara_Hat</name>
+    <model>skinned/hair/TTRP_Lara_Hat</model>
+    <texture>TTRP_Lara</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lilliana_Hat</name>
+    <model>skinned/hair/TTRP_Lilliana_Hat</model>
+    <texture>TTRP_Lilliana</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Luna_Hat</name>
+    <model>skinned/hair/TTRP_Luna_Hat</model>
+    <texture>TTRP_Luna</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lydia_Hat</name>
+    <model>skinned/hair/TTRP_Lydia_Hat</model>
+    <texture>TTRP_Lydia</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Morgan_Hat</name>
+    <model>skinned/hair/TTRP_Morgan_Hat</model>
+    <texture>TTRP_Morgan</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Nancy_Hat</name>
+    <model>skinned/hair/TTRP_Nancy_Hat</model>
+    <texture>TTRP_Nancy</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Penelope_Hat</name>
+    <model>skinned/hair/TTRP_Penelope_Hat</model>
+    <texture>TTRP_Penelope</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Persephone_Hat</name>
+    <model>skinned/hair/TTRP_Persephone_Hat</model>
+    <texture>TTRP_Persephone</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_PulledbackHairclips_Hat</name>
+    <model>skinned/hair/TTRP_PulledbackHairclips_Hat</model>
+    <texture>TTRP_PulledbackHairclips</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Riley_Hat</name>
+    <model>skinned/hair/TTRP_Riley_Hat</model>
+    <texture>TTRP_Riley</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Shieldmaiden_Hat</name>
+    <model>skinned/hair/TTRP_Shieldmaiden_Hat</model>
+    <texture>TTRP_Shieldmaiden</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Taki_Hat</name>
+    <model>skinned/hair/TTRP_Taki_Hat</model>
+    <texture>TTRP_Taki</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Valentine_Hat</name>
+    <model>skinned/hair/TTRP_Valentine_Hat</model>
+    <texture>TTRP_Valentine</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vanessa_Hat</name>
+    <model>skinned/hair/TTRP_Vanessa_Hat</model>
+    <texture>TTRP_Vanessa</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Veronica_Hat</name>
+    <model>skinned/hair/TTRP_Veronica_Hat</model>
+    <texture>TTRP_Veronica</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vi_Hat</name>
+    <model>skinned/hair/TTRP_Vi_Hat</model>
+    <texture>TTRP_Vi</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Violet_Hat</name>
+    <model>skinned/hair/TTRP_Violet_Hat</model>
+    <texture>TTRP_Violet</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Wolfcut_Hat</name>
+    <model>skinned/hair/TTRP_Wolfcut_Hat</model>
+    <texture>TTRP_Wolfcut</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Zoe_Hat</name>
+    <model>skinned/hair/TTRP_Zoe_Hat</model>
+    <texture>TTRP_Zoe</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Isabella_Hat</name>
+    <model>skinned/hair/TTRP_Isabella_Hat</model>
+    <texture>TTRP_Isabella</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Genesis_Hat</name>
+    <model>skinned/hair/TTRP_Genesis_Hat</model>
+    <texture>TTRP_Genesis</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Eisenhart_Hat</name>
+    <model>skinned/hair/TTRP_Eisenhart_Hat</model>
+    <texture>TTRP_Eisenhart</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Delilah_Hat</name>
+    <model>skinned/hair/TTRP_Delilah_Hat</model>
+    <texture>TTRP_Delilah</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_AlmostKaren_Hat</name>
+    <model>skinned/hair/TTRP_AlmostKaren_Hat</model>
+    <texture>TTRP_AlmostKaren</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Amalia_Hat</name>
+    <model>skinned/hair/TTRP_Amalia_Hat</model>
+    <texture>TTRP_Amalia</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Arabella_Hat</name>
+    <model>skinned/hair/TTRP_Arabella_Hat</model>
+    <texture>TTRP_Arabella</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ari_Hat</name>
+    <model>skinned/hair/TTRP_Ari_Hat</model>
+    <texture>TTRP_Ari</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Armani_Hat</name>
+    <model>skinned/hair/TTRP_Armani_Hat</model>
+    <texture>TTRP_Armani</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Autumn_Hat</name>
+    <model>skinned/hair/TTRP_Autumn_Hat</model>
+    <texture>TTRP_Autumn</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Aylani_Hat</name>
+    <model>skinned/hair/TTRP_Aylani_Hat</model>
+    <texture>TTRP_Aylani</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_BunMaam_Hat</name>
+    <model>skinned/hair/TTRP_BunMaam_Hat</model>
+    <texture>TTRP_BunMaam</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Chipmunk_Hat</name>
+    <model>skinned/hair/TTRP_Chipmunk_Hat</model>
+    <texture>TTRP_Chipmunk</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cloud_Hat</name>
+    <model>skinned/hair/TTRP_Cloud_Hat</model>
+    <texture>TTRP_Cloud</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cranberry_Hat</name>
+    <model>skinned/hair/TTRP_Cranberry_Hat</model>
+    <texture>TTRP_Cranberry</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Curtains_Hat</name>
+    <model>skinned/hair/TTRP_Curtains_Hat</model>
+    <texture>TTRP_Curtains</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cutiepie_Hat</name>
+    <model>skinned/hair/TTRP_Cutiepie_Hat</model>
+    <texture>TTRP_Cutiepie</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Cyclops_Hat</name>
+    <model>skinned/hair/TTRP_Cyclops_Hat</model>
+    <texture>TTRP_Cyclops</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_DoubleBun_Hat</name>
+    <model>skinned/hair/TTRP_DoubleBun_Hat</model>
+    <texture>TTRP_DoubleBun</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Drapes_Hat</name>
+    <model>skinned/hair/TTRP_Drapes_Hat</model>
+    <texture>TTRP_Drapes</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Edith_Hat</name>
+    <model>skinned/hair/TTRP_Edith_Hat</model>
+    <texture>TTRP_Edith</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ellies_Hat</name>
+    <model>skinned/hair/TTRP_Ellies_Hat</model>
+    <texture>TTRP_Ellies</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Faye_Hat</name>
+    <model>skinned/hair/TTRP_Faye_Hat</model>
+    <texture>TTRP_Faye</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Fluffyloo_Hat</name>
+    <model>skinned/hair/TTRP_Fluffyloo_Hat</model>
+    <texture>TTRP_Fluffyloo</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Freya_Hat</name>
+    <model>skinned/hair/TTRP_Freya_Hat</model>
+    <texture>TTRP_Freya</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Gracelyn_Hat</name>
+    <model>skinned/hair/TTRP_Gracelyn_Hat</model>
+    <texture>TTRP_Gracelyn</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Halo_Hat</name>
+    <model>skinned/hair/TTRP_Halo_Hat</model>
+    <texture>TTRP_Halo</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Iona_Hat</name>
+    <model>skinned/hair/TTRP_Iona_Hat</model>
+    <texture>TTRP_Iona</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Isla_Hat</name>
+    <model>skinned/hair/TTRP_Isla_Hat</model>
+    <texture>TTRP_Isla</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Jennifer_Hat</name>
+    <model>skinned/hair/TTRP_Jennifer_Hat</model>
+    <texture>TTRP_Jennifer</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Johnna_Hat</name>
+    <model>skinned/hair/TTRP_Johnna_Hat</model>
+    <texture>TTRP_Johnna</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Kobani_Hat</name>
+    <model>skinned/hair/TTRP_Kobani_Hat</model>
+    <texture>TTRP_Kobani</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lila_Hat</name>
+    <model>skinned/hair/TTRP_Lila_Hat</model>
+    <texture>TTRP_Lila</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lilith_Hat</name>
+    <model>skinned/hair/TTRP_Lilith_Hat</model>
+    <texture>TTRP_Lilith</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Lithe_Hat</name>
+    <model>skinned/hair/TTRP_Lithe_Hat</model>
+    <texture>TTRP_Lithe</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Makayla_Hat</name>
+    <model>skinned/hair/TTRP_Makayla_Hat</model>
+    <texture>TTRP_Makayla</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Marlee_Hat</name>
+    <model>skinned/hair/TTRP_Marlee_Hat</model>
+    <texture>TTRP_Marlee</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Maxine_Hat</name>
+    <model>skinned/hair/TTRP_Maxine_Hat</model>
+    <texture>TTRP_Maxine</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Mop_Hat</name>
+    <model>skinned/hair/TTRP_Mop_Hat</model>
+    <texture>TTRP_Mop</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Nellie_Hat</name>
+    <model>skinned/hair/TTRP_Nellie_Hat</model>
+    <texture>TTRP_Nellie</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Oaklee_Hat</name>
+    <model>skinned/hair/TTRP_Oaklee_Hat</model>
+    <texture>TTRP_Oaklee</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_PeePunk_Hat</name>
+    <model>skinned/hair/TTRP_PeePunk_Hat</model>
+    <texture>TTRP_PeePunk</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Ponyland_Hat</name>
+    <model>skinned/hair/TTRP_Ponyland_Hat</model>
+    <texture>TTRP_Ponyland</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Powley_Hat</name>
+    <model>skinned/hair/TTRP_Powley_Hat</model>
+    <texture>TTRP_Powley</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Renata_Hat</name>
+    <model>skinned/hair/TTRP_Renata_Hat</model>
+    <texture>TTRP_Renata</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Roselyn_Hat</name>
+    <model>skinned/hair/TTRP_Roselyn_Hat</model>
+    <texture>TTRP_Roselyn</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Rosy_Hat</name>
+    <model>skinned/hair/TTRP_Rosy_Hat</model>
+    <texture>TTRP_Rosy</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Sheeple_Hat</name>
+    <model>skinned/hair/TTRP_Sheeple_Hat</model>
+    <texture>TTRP_Sheeple</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Straight_Hat</name>
+    <model>skinned/hair/TTRP_Straight_Hat</model>
+    <texture>TTRP_Straight</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Sugar_Hat</name>
+    <model>skinned/hair/TTRP_Sugar_Hat</model>
+    <texture>TTRP_Sugar</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Swiftie_Hat</name>
+    <model>skinned/hair/TTRP_Swiftie_Hat</model>
+    <texture>TTRP_Swiftie</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Tiam_Hat</name>
+    <model>skinned/hair/TTRP_Tiam_Hat</model>
+    <texture>TTRP_Tiam</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Trixi_Hat</name>
+    <model>skinned/hair/TTRP_Trixi_Hat</model>
+    <texture>TTRP_Trixi</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak_Hat</name>
+    <model>skinned/hair/TTRP_Uvlak_Hat</model>
+    <texture>TTRP_Uvlak</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak2_Hat</name>
+    <model>skinned/hair/TTRP_Uvlak2_Hat</model>
+    <texture>TTRP_Uvlak2</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Uvlak4_Hat</name>
+    <model>skinned/hair/TTRP_Uvlak4_Hat</model>
+    <texture>TTRP_Uvlak4</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vanilla_Hat</name>
+    <model>skinned/hair/TTRP_Vanilla_Hat</model>
+    <texture>TTRP_Vanilla</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vegan_Hat</name>
+    <model>skinned/hair/TTRP_Vegan_Hat</model>
+    <texture>TTRP_Vegan</texture>
+    <noChoose>true</noChoose>
+  </female>
+  <female>
+    <name>F_TTRP_Vienna_Hat</name>
+    <model>skinned/hair/TTRP_Vienna_Hat</model>
+    <texture>TTRP_Vienna</texture>
+    <noChoose>true</noChoose>
+  </female>
+
+  <!--Hat Male-->
+  <male>
+    <name>M_TTRP_Uggy_Hat</name>
+    <model>skinned/hair/TTRP_Uggy_Hat</model>
+    <texture>TTRP_Uggy</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Alistair_Hat</name>
+    <model>skinned/hair/TTRP_Alistair_Hat</model>
+    <texture>TTRP_Alistair</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Anakin_Hat</name>
+    <model>skinned/hair/TTRP_Anakin_Hat</model>
+    <texture>TTRP_Anakin</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Boylover_Hat</name>
+    <model>skinned/hair/TTRP_Boylover_Hat</model>
+    <texture>TTRP_Boylover</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BuddyBoy_Hat</name>
+    <model>skinned/hair/TTRP_BuddyBoy_Hat</model>
+    <texture>TTRP_BuddyBoy</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Bunny_Hat</name>
+    <model>skinned/hair/TTRP_Bunny_Hat</model>
+    <texture>TTRP_Bunny</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BushHead_Hat</name>
+    <model>skinned/hair/TTRP_BushHead_Hat</model>
+    <texture>TTRP_BushHead</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Butch_Hat</name>
+    <model>skinned/hair/TTRP_Butch_Hat</model>
+    <texture>TTRP_Butch</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Buzz_Hat</name>
+    <model>skinned/hair/TTRP_Buzz_Hat</model>
+    <texture>TTRP_Buzz</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Corbin_Hat</name>
+    <model>skinned/hair/TTRP_Corbin_Hat</model>
+    <texture>TTRP_Corbin</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Curtainman_Hat</name>
+    <model>skinned/hair/TTRP_Curtainman_Hat</model>
+    <texture>TTRP_Curtainman</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Donald_Hat</name>
+    <model>skinned/hair/TTRP_Donald_Hat</model>
+    <texture>TTRP_Donald</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Finnegan_Hat</name>
+    <model>skinned/hair/TTRP_Finnegan_Hat</model>
+    <texture>TTRP_Finnegan</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_FiveHead_Hat</name>
+    <model>skinned/hair/TTRP_FiveHead_Hat</model>
+    <texture>TTRP_FiveHead</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_FloofHead_Hat</name>
+    <model>skinned/hair/TTRP_FloofHead_Hat</model>
+    <texture>TTRP_FloofHead</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_FrickBoy_Hat</name>
+    <model>skinned/hair/TTRP_FrickBoy_Hat</model>
+    <texture>TTRP_FrickBoy</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Greaser_Hat</name>
+    <model>skinned/hair/TTRP_Greaser_Hat</model>
+    <texture>TTRP_Greaser</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Keanu_Hat</name>
+    <model>skinned/hair/TTRP_Keanu_Hat</model>
+    <texture>TTRP_Keanu</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Malik_Hat</name>
+    <model>skinned/hair/TTRP_Malik_Hat</model>
+    <texture>TTRP_Malik</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Pony_Hat</name>
+    <model>skinned/hair/TTRP_Pony_Hat</model>
+    <texture>TTRP_Pony</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Proper_Hat</name>
+    <model>skinned/hair/TTRP_Proper_Hat</model>
+    <texture>TTRP_Proper</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Ruder_Hat</name>
+    <model>skinned/hair/TTRP_Ruder_Hat</model>
+    <texture>TTRP_Ruder</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Sephiroth_Hat</name>
+    <model>skinned/hair/TTRP_Sephiroth_Hat</model>
+    <texture>TTRP_Sephiroth</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_SurferBoy_Hat</name>
+    <model>skinned/hair/TTRP_SurferBoy_Hat</model>
+    <texture>TTRP_SurferBoy</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Tryndamere_Hat</name>
+    <model>skinned/hair/TTRP_Tryndamere_Hat</model>
+    <texture>TTRP_Tryndamere</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Twink_Hat</name>
+    <model>skinned/hair/TTRP_Twink_Hat</model>
+    <texture>TTRP_Twink</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Vladimir_Hat</name>
+    <model>skinned/hair/TTRP_Vladimir_Hat</model>
+    <texture>TTRP_Vladimir</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_GriffithHat</name>
+    <model>skinned/hair/TTRP_GriffithHair</model>
+    <texture>TTRP_Griffith</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Anderson_Hat</name>
+    <model>skinned/hair/TTRP_Anderson_Hat</model>
+    <texture>TTRP_Anderson</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BedheadHat</name>
+    <model>skinned/hair/TTRP_BedheadHat</model>
+    <texture>TTRP_Bedhead</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_AstarionHat</name>
+    <model>skinned/hair/TTRP_AstarionHat</model>
+    <texture>TTRP_Astarion</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_AlanHat</name>
+    <model>skinned/hair/TTRP_AlanHat</model>
+    <texture>TTRP_Alan</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BeauHat</name>
+    <model>skinned/hair/TTRP_BeauHat</model>
+    <texture>TTRP_Beau</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BillyHat</name>
+    <model>skinned/hair/TTRP_BillyHat</model>
+    <texture>TTRP_Billy</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_BroccoliTopHat</name>
+    <model>skinned/hair/TTRP_BroccoliTopHat</model>
+    <texture>TTRP_BroccoliTop</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_CandyKingHat</name>
+    <model>skinned/hair/TTRP_CandyKingHat</model>
+    <texture>TTRP_CandyKing</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_CenterpartHat</name>
+    <model>skinned/hair/TTRP_CenterpartHat</model>
+    <texture>TTRP_Centerpart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Charming_Hat</name>
+    <model>skinned/hair/TTRP_Charming_Hat</model>
+    <texture>TTRP_Centerpart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Clark_Hat</name>
+    <model>skinned/hair/TTRP_Clark_Hat</model>
+    <texture>TTRP_Clark</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Dante_Hat</name>
+    <model>skinned/hair/TTRP_Dante_Hat</model>
+    <texture>TTRP_Dante</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Dixon_Hat</name>
+    <model>skinned/hair/TTRP_Dixon_Hat</model>
+    <texture>TTRP_Dixon</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Halftied_Hat</name>
+    <model>skinned/hair/TTRP_Halftied_Hat</model>
+    <texture>TTRP_Halftied</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Harry_Hat</name>
+    <model>skinned/hair/TTRP_Harry_Hat</model>
+    <texture>TTRP_Harry</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_JeanDeArc_Hat</name>
+    <model>skinned/hair/TTRP_JeanDeArc_Hat</model>
+    <texture>TTRP_JeanDeArc</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_JohnnyTest_Hat</name>
+    <model>skinned/hair/TTRP_JohnnyTest_Hat</model>
+    <texture>TTRP_JohnnyTest</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_LeftPart_Hat</name>
+    <model>skinned/hair/TTRP_LeftPart_Hat</model>
+    <texture>TTRP_LeftPart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_LeftPartingUndercut_Hat</name>
+    <model>skinned/hair/TTRP_LeftPartingUndercut_Hat</model>
+    <texture>TTRP_LeftPartingUndercut</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Longleftpart_Hat</name>
+    <model>skinned/hair/TTRP_Longleftpart_Hat</model>
+    <texture>TTRP_Longleftpart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Marcus_Hat</name>
+    <model>skinned/hair/TTRP_Marcus_Hat</model>
+    <texture>TTRP_Marcus</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_MessyCenterPart_Hat</name>
+    <model>skinned/hair/TTRP_MessyCenterPart_Hat</model>
+    <texture>TTRP_MessyCenterPart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_MessyCoiffe_Hat</name>
+    <model>skinned/hair/TTRP_MessyCoiffe_Hat</model>
+    <texture>TTRP_MessyCoiffe</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Pomp_Hat</name>
+    <model>skinned/hair/TTRP_Pomp_Hat</model>
+    <texture>TTRP_Pomp</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Pryce_Hat</name>
+    <model>skinned/hair/TTRP_Pryce_Hat</model>
+    <texture>TTRP_Pryce</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_PulledBun_Hat</name>
+    <model>skinned/hair/TTRP_PulledBun_Hat</model>
+    <texture>TTRP_PulledBun</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_PulledTail_Hat</name>
+    <model>skinned/hair/TTRP_PulledTail_Hat</model>
+    <texture>TTRP_PulledTail</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Sam_Hat</name>
+    <model>skinned/hair/TTRP_Sam_Hat</model>
+    <texture>TTRP_Sam</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_ShortDishevelled_Hat</name>
+    <model>skinned/hair/TTRP_ShortDishevelled_Hat</model>
+    <texture>TTRP_ShortDishevelled</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Skatercut_Hat</name>
+    <model>skinned/hair/TTRP_Skatercut_Hat</model>
+    <texture>TTRP_Skatercut</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Slickback_Hat</name>
+    <model>skinned/hair/TTRP_Slickback_Hat</model>
+    <texture>TTRP_Slickback</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_SlickedBusiness_Hat</name>
+    <model>skinned/hair/TTRP_SlickedBusiness_Hat</model>
+    <texture>TTRP_SlickedBusiness</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_TheBrandon_Hat</name>
+    <model>skinned/hair/TTRP_TheBrandon_Hat</model>
+    <texture>TTRP_TheBrandon</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_TheGeoff_Hat</name>
+    <model>skinned/hair/TTRP_TheGeoff_Hat</model>
+    <texture>TTRP_TheGeoff</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Trevor_Hat</name>
+    <model>skinned/hair/TTRP_Trevor_Hat</model>
+    <texture>TTRP_Trevor</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_TuckedCenterPart_Hat</name>
+    <model>skinned/hair/TTRP_TuckedCenterPart_Hat</model>
+    <texture>TTRP_TuckedCenterPart</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Victor_Hat</name>
+    <model>skinned/hair/TTRP_Victor_Hat</model>
+    <texture>TTRP_Victor</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Graham_Hat</name>
+    <model>skinned/hair/TTRP_Victor_Hat</model>
+    <texture>TTRP_Graham</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Elliot</name>
+    <model>skinned/hair/TTRP_GrahamCracker_Hat</model>
+    <texture>TTRP_Elliot</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_GrahamCracker_Hat</name>
+    <model>skinned/hair/TTRP_GrahamCracker_Hat</model>
+    <texture>TTRP_GrahamCracker2</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Curlytiedbun_Hat</name>
+    <model>skinned/hair/TTRP_Curlytiedbun_Hat</model>
+    <texture>TTRP_Curlytiedbun</texture>
+    <noChoose>true</noChoose>
+  </male>
+  <male>
+    <name>M_TTRP_Spikyshort_Hat</name>
+    <model>skinned/hair/TTRP_Spikyshort_Hat</model>
+    <texture>TTRP_Spikyshort</texture>
+    <noChoose>true</noChoose>
+  </male>
+</hairStyles>

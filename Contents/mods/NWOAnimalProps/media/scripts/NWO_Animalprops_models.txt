@@ -1,0 +1,629 @@
+module NWOAnimalProps {
+
+model NWO_Barn_Owl
+{
+    mesh = WorldItems/BarnOwl,
+    texture = WorldItems/Barnowl,
+    scale = 0.005,
+}
+
+model NWO_Barn_Owl_Baby
+{
+    mesh = WorldItems/BarnOwlBaby,
+    texture = WorldItems/Owlbaby,
+    scale = 0.005,
+}
+
+model NWO_Bighorn
+{
+    mesh = WorldItems/Bighorn,
+    texture = WorldItems/BigHorn,
+    scale = 0.006,
+}
+
+model NWO_Bighorn_Baby_Fbx
+{
+    mesh = WorldItems/BighornBaby,fbx,
+    texture = WorldItems/BighornBaby,
+    scale = 0.006,
+}
+
+model NWO_Bighorn_Fema
+{
+    mesh = WorldItems/BighornFema,
+    texture = WorldItems/BigHornFemale,
+    scale = 0.006,
+}
+
+model NWO_Bisonbaby
+{
+    mesh = WorldItems/Bisonbaby,
+    texture = WorldItems/Bisonbaby,
+    scale = 0.005,
+}
+
+model NWO_Bison_Female
+{
+    mesh = WorldItems/BisonFemale,
+    texture = WorldItems/Bison,
+    scale = 0.0067,
+}
+
+model NWO_Bisonmale
+{
+    mesh = WorldItems/Bisonmale,
+    texture = WorldItems/Bison,
+    scale = 0.0067,
+}
+
+model NWO_Bob_Cat
+{
+    mesh = WorldItems/BobCat,
+    texture = WorldItems/BobCat,
+    scale = 0.006,
+}
+
+model NWO_Bob_Cat_Baby
+{
+    mesh = WorldItems/BobCatBaby,
+    texture = WorldItems/BobCatBaby,
+    scale = 0.004,
+}
+
+model NWO_Burr
+{
+    mesh = WorldItems/burr,
+    texture = WorldItems/burr,
+    scale = 0.006,
+}
+
+model NWO_Cali_Condor
+{
+    mesh = WorldItems/CaliCondor,
+    texture = WorldItems/CaliCor,
+    scale = 0.008,
+}
+
+model NWO_Chicken
+{
+    mesh = WorldItems/Chicken,
+    texture = WorldItems/Chicken,
+    scale = 0.003,
+}
+
+model NWO_Chickenbaby
+{
+    mesh = WorldItems/Chickenbaby,
+    texture = WorldItems/Chickenbaby,
+    scale = 0.004,
+}
+
+model NWO_Chickenm_Ale
+{
+    mesh = WorldItems/ChickenmALE,
+    texture = WorldItems/Chicken,
+    scale = 0.003,
+}
+
+model NWO_Cougar
+{
+    mesh = WorldItems/Cougar,
+    texture = WorldItems/Cougar,
+    scale = 0.008,
+}
+
+model NWO_Cougar2
+{
+    mesh = WorldItems/Cougar,
+    texture = WorldItems/Cougar3,
+    scale = 0.008,
+}
+
+model NWO_Cougar_Baby
+{
+    mesh = WorldItems/CougarBaby,
+    texture = WorldItems/CougarBaby,
+    scale = 0.005,
+}
+
+model NWO_Coyote
+{
+    mesh = WorldItems/Coyote,
+    texture = WorldItems/Coyote,
+    scale = 0.005,
+}
+
+model NWO_Coyote2
+{
+    mesh = WorldItems/Coyote,
+    texture = WorldItems/Coyote2,
+    scale = 0.005,
+}
+
+model NWO_Coyote3
+{
+    mesh = WorldItems/Coyote,
+    texture = WorldItems/Coyote3,
+    scale = 0.005,
+}
+
+model NWO_Coyote4
+{
+    mesh = WorldItems/Coyote,
+    texture = WorldItems/Coyote4,
+    scale = 0.005,
+}
+
+model NWO_Coyote5
+{
+    mesh = WorldItems/Coyote,
+    texture = WorldItems/Coyote5,
+    scale = 0.005,
+}
+
+model NWO_Coyote_Baby
+{
+    mesh = WorldItems/CoyoteBaby,
+    texture = WorldItems/CoyoteBaby,
+    scale = 0.006,
+}
+
+model NWO_Coyote_Baby2
+{
+    mesh = WorldItems/CoyoteBaby,
+    texture = WorldItems/CoyoteBaby2,
+    scale = 0.006,
+}
+
+model NWO_Coyote_Baby3
+{
+    mesh = WorldItems/CoyoteBaby,
+    texture = WorldItems/CoyoteBaby3,
+    scale = 0.006,
+}
+
+model NWO_Coyote_Baby4
+{
+    mesh = WorldItems/CoyoteBaby,
+    texture = WorldItems/CoyoteBaby4,
+    scale = 0.006,
+}
+
+model NWO_Coyote_Baby5
+{
+    mesh = WorldItems/CoyoteBaby,
+    texture = WorldItems/CoyoteBaby5,
+    scale = 0.006,
+}
+
+model NWO_Crow
+{
+    mesh = WorldItems/Crow,
+    texture = WorldItems/Crow,
+    scale = 0.005,
+}
+
+model NWO_Deer_Mule_Baby
+{
+    mesh = WorldItems/DeerMuleBaby,
+    texture = WorldItems/deerbaby,
+    scale = 0.005,
+}
+
+model NWO_Deer_Mule_Baby2
+{
+    mesh = WorldItems/DeerMuleBaby,
+    texture = WorldItems/deerbaby2,
+    scale = 0.005,
+}
+
+model NWO_Deer_Mule_Baby3
+{
+    mesh = WorldItems/DeerMuleBaby,
+    texture = WorldItems/deerbaby3,
+    scale = 0.005,
+}
+
+model NWO_Deer_Mule_Female
+{
+    mesh = WorldItems/DeerMuleFemale,
+    texture = WorldItems/deerfemale,
+    scale = 0.006,
+}
+
+model NWO_Deer_Mule_Female2
+{
+    mesh = WorldItems/DeerMuleFemale,
+    texture = WorldItems/deerfemale2,
+    scale = 0.006,
+}
+
+model NWO_Deer_Mulemale
+{
+    mesh = WorldItems/DeerMulemale,
+    texture = WorldItems/deermale,
+    scale = 0.006,
+}
+
+model NWO_Deer_Mulemale2
+{
+    mesh = WorldItems/DeerMulemale,
+    texture = WorldItems/deermale2,
+    scale = 0.006,
+}
+
+model NWO_Emu_Fe_Male
+{
+    mesh = WorldItems/EmuFeMale,
+    texture = WorldItems/EmuFemale,
+    scale = 0.007,
+}
+
+model NWO_Emu_Male
+{
+    mesh = WorldItems/EmuMale,
+    texture = WorldItems/EmuMale,
+    scale = 0.007,
+}
+
+model NWO_Emu_Baby
+{
+    mesh = WorldItems/Chickenbaby,
+    texture = WorldItems/Emubaby,
+    scale = 0.005,
+}
+
+
+model NWO_Groundsquirrel
+{
+    mesh = WorldItems/Groundsquirrel,
+    texture = WorldItems/groundsquirrel,
+    scale = 0.005,
+}
+
+model NWO_Javelina
+{
+    mesh = WorldItems/Javelina,
+    texture = WorldItems/Javelina,
+    scale = 0.009,
+}
+
+model NWO_Javelina_Baby
+{
+    mesh = WorldItems/JavelinaBaby,
+    texture = WorldItems/JavelinaBaby,
+    scale = 0.009,
+}
+
+model NWO_Javelina_Female
+{
+    mesh = WorldItems/JavelinaFemale,
+    texture = WorldItems/Javelina,
+    scale = 0.009,
+}
+
+model NWO_Marmot
+{
+    mesh = WorldItems/Marmot,
+    texture = WorldItems/Marmot,
+    scale = 0.008,
+}
+
+model NWO_Marmot2
+{
+    mesh = WorldItems/Marmot2,
+    texture = WorldItems/Marmot,
+    scale = 0.008,
+}
+
+model NWO_Marmotbaby
+{
+    mesh = WorldItems/Marmotbaby,
+    texture = WorldItems/MarmotBaby,
+    scale = 0.008,
+}
+
+model NWO_Nubianibex
+{
+    mesh = WorldItems/Nubianibex,
+    texture = WorldItems/Ibex,
+    scale = 0.006,
+}
+
+model NWO_Nubianibex_Baby
+{
+    mesh = WorldItems/NubianibexBaby,
+    texture = WorldItems/IbexBaby,
+    scale = 0.006,
+}
+
+model NWO_Nubianibex_Female
+{
+    mesh = WorldItems/NubianibexFemale,
+    texture = WorldItems/IbexFemale,
+    scale = 0.006,
+}
+
+model NWO_Ostrich_Female
+{
+    mesh = WorldItems/OstrichFemale,
+    texture = WorldItems/Ostrichfemale,
+    scale = 0.004,
+}
+
+model NWO_Ostrichmale
+{
+    mesh = WorldItems/Ostrichmale,
+    texture = WorldItems/Ostrichmale,
+    scale = 0.004,
+}
+
+model NWO_Ostrich_Baby
+{
+    mesh = WorldItems/Chickenbaby,
+    texture = WorldItems/Ostrichbaby,
+    scale = 0.005,
+}
+
+model NWO_Porcupine
+{
+    mesh = WorldItems/Porcupine,
+    texture = WorldItems/Porcupine,
+    scale = 0.007,
+}
+
+model NWO_Pronghornbaby
+{
+    mesh = WorldItems/Pronghornbaby,
+    texture = WorldItems/pronghornbaby,
+    scale = 0.0052,
+}
+
+model NWO_Pronghornfemale
+{
+    mesh = WorldItems/Pronghornfemale,
+    texture = WorldItems/pronghornfemale,
+    scale = 0.0047,
+}
+
+model NWO_Pronghornmale
+{
+    mesh = WorldItems/Pronghornmale,
+    texture = WorldItems/pronghornmale,
+    scale = 0.0055,
+}
+
+model NWO_Quialbaby
+{
+    mesh = WorldItems/Quialbaby,
+    texture = WorldItems/QuialBaby,
+    scale = 0.005,
+}
+
+model NWO_Quialfemale
+{
+    mesh = WorldItems/Quialfemale,
+    texture = WorldItems/Quial,
+    scale = 0.0054,
+}
+
+model NWO_Quial_Male
+{
+    mesh = WorldItems/QuialMale,
+    texture = WorldItems/Quial,
+    scale = 0.005,
+}
+
+model NWO_Wolf_Angry
+{
+    mesh = WorldItems/WolfAngry,
+    texture = WorldItems/Wolf,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Angry2
+{
+    mesh = WorldItems/WolfAngry,
+    texture = WorldItems/Wolf2,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Angry3
+{
+    mesh = WorldItems/WolfAngry,
+    texture = WorldItems/Wolf3,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Angry4
+{
+    mesh = WorldItems/WolfAngry,
+    texture = WorldItems/Wolf4,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sit
+{
+    mesh = WorldItems/WolfSit,
+    texture = WorldItems/Wolf,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sit2
+{
+    mesh = WorldItems/WolfSit,
+    texture = WorldItems/Wolf2,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sit3
+{
+    mesh = WorldItems/WolfSit,
+    texture = WorldItems/Wolf3,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sit4
+{
+    mesh = WorldItems/WolfSit,
+    texture = WorldItems/Wolf4,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sleeping
+{
+    mesh = WorldItems/WolfSleeping,
+    texture = WorldItems/Wolf,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sleeping2
+{
+    mesh = WorldItems/WolfSleeping,
+    texture = WorldItems/Wolf2,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sleeping3
+{
+    mesh = WorldItems/WolfSleeping,
+    texture = WorldItems/Wolf3,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Sleeping4
+{
+    mesh = WorldItems/WolfSleeping,
+    texture = WorldItems/Wolf4,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Standing
+{
+    mesh = WorldItems/WolfStanding,
+    texture = WorldItems/Wolf,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Standing2
+{
+    mesh = WorldItems/WolfStanding,
+    texture = WorldItems/Wolf2,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Standing3
+{
+    mesh = WorldItems/WolfStanding,
+    texture = WorldItems/Wolf3,
+    scale = 0.0098,
+}
+
+model NWO_Wolf_Standing4
+{
+    mesh = WorldItems/WolfStanding,
+    texture = WorldItems/Wolf4,
+    scale = 0.0098,
+}
+
+model NWO_Wolfbaby
+{
+    mesh = WorldItems/Wolfbaby,
+    texture = WorldItems/Wolfbaby1,
+    scale = 0.005,
+}
+
+model NWO_Wolfbaby2
+{
+    mesh = WorldItems/Wolfbaby,
+    texture = WorldItems/Wolfbaby2,
+    scale = 0.005,
+}
+
+model NWO_Wolfbaby3
+{
+    mesh = WorldItems/Wolfbaby,
+    texture = WorldItems/Wolfbaby3,
+    scale = 0.005,
+}
+
+model NWO_Wolfbaby4
+{
+    mesh = WorldItems/Wolfbaby,
+    texture = WorldItems/Wolfbaby4,
+    scale = 0.005,
+}
+
+model NWO_Wolfbaby5
+{
+    mesh = WorldItems/Wolfbaby,
+    texture = WorldItems/Wolfbaby5,
+    scale = 0.005,
+}
+
+model NWO_JackRabbit
+{
+    mesh = WorldItems/JackRabbit,
+    texture = WorldItems/JackRabbit,
+    scale = 0.002,
+}
+
+model NWO_Rattlesnake
+{
+    mesh = WorldItems/Rattlesnake,
+    texture = WorldItems/Rattlesnake,
+    scale = 0.005,
+}
+
+model NWO_Tarantula
+{
+    mesh = WorldItems/Tarantula,
+    texture = WorldItems/Tarantula,
+    scale = 0.01,
+}
+
+model NWO_Mouse
+{
+    mesh = WorldItems/Mouse,
+    texture = WorldItems/Mouse,
+    scale = 0.002,
+}
+
+model NWO_DesertIguana
+{
+    mesh = WorldItems/DesertIguana,
+    texture = WorldItems/DesertIguana,
+    scale = 0.005,
+}
+
+model NWO_Gecko
+{
+    mesh = WorldItems/Gecko,
+    texture = WorldItems/Gecko,
+    scale = 0.0045,
+}
+
+model NWO_Scorpion
+{
+    mesh = WorldItems/Scorpion,
+    texture = WorldItems/Scorpion,
+    scale = 0.05,
+}
+
+model NWO_OstrichEgg
+{
+    mesh = WorldItems/OstrichEgg,
+    texture = WorldItems/OstrichEgg,
+    scale = 0.05,
+}
+
+model NWO_EmuEgg
+{
+    mesh = WorldItems/OstrichEgg,
+    texture = WorldItems/EmuEgg,
+    scale = 0.045,
+}
+
+
+
+}

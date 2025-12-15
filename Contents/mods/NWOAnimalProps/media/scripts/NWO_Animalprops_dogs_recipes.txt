@@ -1,0 +1,788 @@
+module NWOAnimalProps {
+
+recipe Standing
+{
+	NWO_Australien_lay/NWO_Australien_sit,
+	Result: NWO_Australien_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Australien_Idle/NWO_Australien_sit,
+	Result: NWO_Australien_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Australien_Idle/NWO_Australien_lay,
+	Result: NWO_Australien_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Australien_lay2/NWO_Australien_sit2,
+	Result: NWO_Australien_Idle2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Australien_Idle2/NWO_Australien_sit2,
+	Result: NWO_Australien_lay2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Australien_Idle2/NWO_Australien_lay2,
+	Result: NWO_Australien_sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Bernard_lay/NWO_Bernard_sit,
+	Result: NWO_Bernard_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Bernard_Idle/NWO_Bernard_sit,
+	Result: NWO_Bernard_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Bernard_Idle/NWO_Bernard_lay,
+	Result: NWO_Bernard_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Bernese_lay/NWO_Bernese_sit,
+	Result: NWO_Bernese_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Bernese_Idle/NWO_Bernese_sit,
+	Result: NWO_Bernese_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Bernese_Idle/NWO_Bernese_lay,
+	Result: NWO_Bernese_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Bloodhound_lay/NWO_Bloodhound_sit,
+	Result: NWO_Bloodhound_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Bloodhound_Idle/NWO_Bloodhound_sit,
+	Result: NWO_Bloodhound_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Bloodhound_Idle/NWO_Bloodhound_lay,
+	Result: NWO_Bloodhound_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_BorderCollie_lay/NWO_BorderCollie_sit,
+	Result: NWO_BorderCollie_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_BorderCollie_Idle/NWO_BorderCollie_sit,
+	Result: NWO_BorderCollie_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_BorderCollie_Idle/NWO_BorderCollie_lay,
+	Result: NWO_BorderCollie_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Boxer_lay/NWO_Boxer_sit,
+	Result: NWO_Boxer_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Boxer_Idle/NWO_Boxer_sit,
+	Result: NWO_Boxer_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Boxer_Idle/NWO_Boxer_lay,
+	Result: NWO_Boxer_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dalmatiner_lay/NWO_Dalmatiner_sit,
+	Result: NWO_Dalmatiner_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dalmatiner_Idle/NWO_Dalmatiner_sit,
+	Result: NWO_Dalmatiner_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dalmatiner_Idle/NWO_Dalmatiner_lay,
+	Result: NWO_Dalmatiner_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dane_lay/NWO_Dane_sit,
+	Result: NWO_Dane_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dane_Idle/NWO_Dane_sit,
+	Result: NWO_Dane_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dane_Idle/NWO_Dane_lay,
+	Result: NWO_Dane_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dane_lay2/NWO_Dane_sit2,
+	Result: NWO_Dane_Idle2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dane_Idle2/NWO_Dane_sit2,
+	Result: NWO_Dane_lay2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dane_Idle2/NWO_Dane_lay2,
+	Result: NWO_Dane_sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dane_lay3/NWO_Dane_sit3,
+	Result: NWO_Dane_Idle3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dane_Idle3/NWO_Dane_sit3,
+	Result: NWO_Dane_lay3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dane_Idle3/NWO_Dane_lay3,
+	Result: NWO_Dane_sit3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dobermann_lay/NWO_Dobermann_sit,
+	Result: NWO_Dobermann_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dobermann_Idle/NWO_Dobermann_sit,
+	Result: NWO_Dobermann_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dobermann_Idle/NWO_Dobermann_lay,
+	Result: NWO_Dobermann_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_DogoArgentina_lay/NWO_DogoArgentina_sit,
+	Result: NWO_DogoArgentina_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_DogoArgentina_Idle/NWO_DogoArgentina_sit,
+	Result: NWO_DogoArgentina_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_DogoArgentina_Idle/NWO_DogoArgentina_lay,
+	Result: NWO_DogoArgentina_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Dogue_lay/NWO_Dogue_sit,
+	Result: NWO_Dogue_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Dogue_Idle/NWO_Dogue_sit,
+	Result: NWO_Dogue_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Dogue_Idle/NWO_Dogue_lay,
+	Result: NWO_Dogue_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_EnglishPointer_lay/NWO_EnglishPointer_sit,
+	Result: NWO_EnglishPointer_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_EnglishPointer_Idle/NWO_EnglishPointer_sit,
+	Result: NWO_EnglishPointer_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_EnglishPointer_Idle/NWO_EnglishPointer_lay,
+	Result: NWO_EnglishPointer_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_GermanPointer_lay/NWO_GermanPointer_sit,
+	Result: NWO_GermanPointer_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_GermanPointer_Idle/NWO_GermanPointer_sit,
+	Result: NWO_GermanPointer_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_GermanPointer_Idle/NWO_GermanPointer_lay,
+	Result: NWO_GermanPointer_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_GermanShepherd_lay/NWO_GermanShepherd_sit,
+	Result: NWO_GermanShepherd_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_GermanShepherd_Idle/NWO_GermanShepherd_sit,
+	Result: NWO_GermanShepherd_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_GermanShepherd_Idle/NWO_GermanShepherd_lay,
+	Result: NWO_GermanShepherd_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Golden_lay/NWO_Golden_sit,
+	Result: NWO_Golden_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Golden_Idle/NWO_Golden_sit,
+	Result: NWO_Golden_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Golden_Idle/NWO_Golden_lay,
+	Result: NWO_Golden_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Golden_lay2/NWO_Golden_sit2,
+	Result: NWO_Golden_Idle2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Golden_Idle2/NWO_Golden_sit2,
+	Result: NWO_Golden_lay2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Golden_Idle2/NWO_Golden_lay2,
+	Result: NWO_Golden_sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Great_lay/NWO_Great_sit,
+	Result: NWO_Great_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Great_Idle/NWO_Great_sit,
+	Result: NWO_Great_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Great_Idle/NWO_Great_lay,
+	Result: NWO_Great_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Husky_lay/NWO_Husky_sit,
+	Result: NWO_Husky_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Husky_Idle/NWO_Husky_sit,
+	Result: NWO_Husky_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Husky_Idle/NWO_Husky_lay,
+	Result: NWO_Husky_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Husky_lay2/NWO_Husky_sit2,
+	Result: NWO_Husky_Idle2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Husky_Idle2/NWO_Husky_sit2,
+	Result: NWO_Husky_lay2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Husky_Idle2/NWO_Husky_lay2,
+	Result: NWO_Husky_sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Husky_lay3/NWO_Husky_sit3,
+	Result: NWO_Husky_Idle3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Husky_Idle3/NWO_Husky_sit3,
+	Result: NWO_Husky_lay3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Husky_Idle3/NWO_Husky_lay3,
+	Result: NWO_Husky_sit3,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Labrador_lay/NWO_Labrador_sit,
+	Result: NWO_Labrador_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Labrador_Idle/NWO_Labrador_sit,
+	Result: NWO_Labrador_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Labrador_Idle/NWO_Labrador_lay,
+	Result: NWO_Labrador_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Mastiff_lay/NWO_Mastiff_sit,
+	Result: NWO_Mastiff_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Mastiff_Idle/NWO_Mastiff_sit,
+	Result: NWO_Mastiff_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Mastiff_Idle/NWO_Mastiff_lay,
+	Result: NWO_Mastiff_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Pitbull_lay/NWO_Pitbull_sit,
+	Result: NWO_Pitbull_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Pitbull_Idle/NWO_Pitbull_sit,
+	Result: NWO_Pitbull_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Pitbull_Idle/NWO_Pitbull_lay,
+	Result: NWO_Pitbull_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Pitbull_lay2/NWO_Pitbull_sit2,
+	Result: NWO_Pitbull_Idle2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Pitbull_Idle2/NWO_Pitbull_sit2,
+	Result: NWO_Pitbull_lay2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Pitbull_Idle2/NWO_Pitbull_lay2,
+	Result: NWO_Pitbull_sit2,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Rhodesian_lay/NWO_Rhodesian_sit,
+	Result: NWO_Rhodesian_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Rhodesian_Idle/NWO_Rhodesian_sit,
+	Result: NWO_Rhodesian_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Rhodesian_Idle/NWO_Rhodesian_lay,
+	Result: NWO_Rhodesian_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Standing
+{
+	NWO_Rottweiler_lay/NWO_Rottweiler_sit,
+	Result: NWO_Rottweiler_Idle,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sleeping
+{
+	NWO_Rottweiler_Idle/NWO_Rottweiler_sit,
+	Result: NWO_Rottweiler_lay,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+recipe Sitting
+{
+	NWO_Rottweiler_Idle/NWO_Rottweiler_lay,
+	Result: NWO_Rottweiler_sit,
+	Time:5.0,
+	CanBeDoneFromFloor         : True,
+	OnCreate:HorseRecipe.OnCreate.KeepName,
+}
+
+
+
+}

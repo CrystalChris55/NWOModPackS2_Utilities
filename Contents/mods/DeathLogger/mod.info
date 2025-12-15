@@ -1,0 +1,4 @@
+name=Death Logger
+id=DeathLogger
+description=Logs player deaths (name, username, time, and coordinates) into Zomboid/logs/deathlogger.txt.
+poster=poster.png

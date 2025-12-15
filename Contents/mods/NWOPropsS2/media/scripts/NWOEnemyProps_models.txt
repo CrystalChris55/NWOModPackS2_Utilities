@@ -1,0 +1,283 @@
+module NWOPropsS2 {
+
+    imports
+    {
+        Base
+    }
+    
+model NWOGrunt01Fight
+{
+    mesh = WorldItems/Grunt1Fight,
+    texture = WorldItems/NWO_ZombieSkin_01,
+    scale = 0.003,
+}
+
+model NWOGrunt01FightAlt
+{
+    mesh = WorldItems/Grunt1FightAlt,
+    texture = WorldItems/NWO_ZombieSkin_01,
+    scale = 0.003,
+}
+
+model NWOGrunt01Idle
+{
+    mesh = WorldItems/Grunt1Idle,
+    texture = WorldItems/NWO_ZombieSkin_01,
+    scale = 0.003,
+}
+
+model NWOGrunt02Fight
+{
+    mesh = WorldItems/Grunt2Fight,
+    texture = WorldItems/NWO_ZombieSkin_02,
+    scale = 0.003,
+}
+
+model NWOGrunt02FightAlt
+{
+    mesh = WorldItems/Grunt2FightAlt,
+    texture = WorldItems/NWO_ZombieSkin_02,
+    scale = 0.003,
+}
+
+model NWOGrunt02Idle
+{
+    mesh = WorldItems/Grunt2Idle,
+    texture = WorldItems/NWO_ZombieSkin_02,
+    scale = 0.003,
+}
+
+model NWOGrunt03Fight
+{
+    mesh = WorldItems/Grunt3Fight,
+    texture = WorldItems/NWO_ZombieSkin_03,
+    scale = 0.003,
+}
+
+model NWOGrunt03FightAlt
+{
+    mesh = WorldItems/Grunt3FightAlt,
+    texture = WorldItems/NWO_ZombieSkin_03,
+    scale = 0.003,
+}
+
+model NWOGrunt04Attack
+{
+    mesh = WorldItems/Grunt4Attack,
+    texture = WorldItems/NWO_ZombieSkin_04,
+    scale = 0.015,
+}
+
+model NWOGrunt04Idle
+{
+    mesh = WorldItems/Grunt4Idle,
+    texture = WorldItems/NWO_ZombieSkin_04,
+    scale = 0.0035,
+}
+
+model NWOGrunt10FAttack
+{
+    mesh = WorldItems/Grunt10FAttack,
+    texture = WorldItems/NWO_ZombieSkin_10,
+    scale = 0.003,
+}
+
+model NWOGrunt10FIdlefbx
+{
+    mesh = WorldItems/Grunt10FIdlefbx,
+    texture = WorldItems/NWO_ZombieSkin_10,
+    scale = 0.003,
+}
+
+model NWOGrunt10MAttack
+{
+    mesh = WorldItems/Grunt10MAttack,
+    texture = WorldItems/NWO_ZombieSkin_10,
+    scale = 0.003,
+}
+
+model NWOGrunt10MIdlefbx
+{
+    mesh = WorldItems/Grunt10MIdlefbx,
+    texture = WorldItems/NWO_ZombieSkin_10,
+    scale = 0.003,
+}
+
+model NWOGrunt14FAttack
+{
+    mesh = WorldItems/Grunt14FAttack,
+    texture = WorldItems/NWO_ZombieSkin_14,
+    scale = 0.003,
+}
+
+model NWOGrunt14FIdle
+{
+    mesh = WorldItems/Grunt14FIdle,
+    texture = WorldItems/NWO_ZombieSkin_14,
+    scale = 0.003,
+}
+
+model NWOGrunt14MAttack
+{
+    mesh = WorldItems/Grunt14MAttack,
+    texture = WorldItems/NWO_ZombieSkin_14,
+    scale = 0.003,
+}
+
+model NWOGrunt14MIdle
+{
+    mesh = WorldItems/Grunt14MIdle,
+    texture = WorldItems/NWO_ZombieSkin_14,
+    scale = 0.003,
+}
+
+model NWOGrunt15Attack
+{
+    mesh = WorldItems/Grunt15Attack,
+    texture = WorldItems/NWO_ZombieSkin_11,
+    scale = 0.003,
+}
+
+model NWOGrunt15Idle
+{
+    mesh = WorldItems/Grunt15Idle,
+    texture = WorldItems/NWO_ZombieSkin_11,
+    scale = 0.003,
+}
+
+model NWOGrunt16Attack
+{
+    mesh = WorldItems/Grunt16Attack,
+    texture = WorldItems/NWO_ZombieSkin_12,
+    scale = 0.003,
+}
+
+model NWOGrunt16Idle
+{
+    mesh = WorldItems/Grunt16Idle,
+    texture = WorldItems/NWO_ZombieSkin_12,
+    scale = 0.003,
+}
+
+model NWOGrunt17Attack
+{
+    mesh = WorldItems/Grunt17Attack,
+    texture = WorldItems/NWO_ZombieSkin_16,
+    scale = 0.003,
+}
+
+model NWOGrunt17Idle
+{
+    mesh = WorldItems/Grunt17Idle,
+    texture = WorldItems/NWO_ZombieSkin_16,
+    scale = 0.003,
+}
+
+model NWOGrunt18Idle
+{
+    mesh = WorldItems/Grunt18Idle,
+    texture = WorldItems/NWO_ZombieSkin_17,
+    scale = 0.003,
+}
+
+model NWOGrunt19Attack
+{
+    mesh = WorldItems/Grunt19Attack,
+    texture = WorldItems/NWO_ZombieSkin_18,
+    scale = 0.003,
+}
+
+model NWOGrunt19Idle
+{
+    mesh = WorldItems/Grunt19Idle,
+    texture = WorldItems/NWO_ZombieSkin_18,
+    scale = 0.003,
+}
+
+model NWOGrunt20Attack
+{
+    mesh = WorldItems/Grunt20Attack,
+    texture = WorldItems/NWO_ZombieSkin_19,
+    scale = 0.003,
+}
+
+model NWOGrunt20Idle
+{
+    mesh = WorldItems/Grunt20Idle,
+    texture = WorldItems/NWO_ZombieSkin_19,
+    scale = 0.003,
+}
+
+model NWOGrunt05Attack
+{
+    mesh = WorldItems/Grunt5Attack,
+    texture = WorldItems/NWO_ZombieSkin_05,
+    scale = 0.003,
+}
+
+model NWOGrunt05AttackAlt
+{
+    mesh = WorldItems/Grunt5AttackAlt,
+    texture = WorldItems/NWO_ZombieSkin_05,
+    scale = 0.003,
+}
+
+model NWOGrunt05Idle
+{
+    mesh = WorldItems/Grunt5Idle,
+    texture = WorldItems/NWO_ZombieSkin_05,
+    scale = 0.003,
+}
+
+model NWOGrunt06Idle
+{
+    mesh = WorldItems/Grunt6Idle,
+    texture = WorldItems/NWO_ZombieSkin_06,
+    scale = 0.003,
+}
+
+model NWOGrunt07Idle
+{
+    mesh = WorldItems/Grunt7Idle,
+    texture = WorldItems/NWO_ZombieSkin_07,
+    scale = 0.003,
+}
+
+model NWOGrunt08Attack
+{
+    mesh = WorldItems/Grunt8Attack,
+    texture = WorldItems/NWO_ZombieSkin_08,
+    scale = 0.003,
+}
+
+model NWOGrunt08AttackAlt
+{
+    mesh = WorldItems/Grunt8AttackAlt,
+    texture = WorldItems/NWO_ZombieSkin_08,
+    scale = 0.003,
+}
+
+model NWOGrunt08Idle
+{
+    mesh = WorldItems/Grunt8Idle,
+    texture = WorldItems/NWO_ZombieSkin_08,
+    scale = 0.003,
+}
+
+model NWOGrunt09Attack
+{
+    mesh = WorldItems/Grunt9Attack,
+    texture = WorldItems/NWO_ZombieSkin_09,
+    scale = 0.003,
+}
+
+model NWOGrunt09Idle
+{
+    mesh = WorldItems/Grunt9Idle,
+    texture = WorldItems/NWO_ZombieSkin_09,
+    scale = 0.003,
+}
+
+
+
+}

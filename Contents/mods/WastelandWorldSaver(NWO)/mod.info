@@ -1,0 +1,4 @@
+name=Wasteland World Saver
+id=WastelandWorldSaver(NWO)
+description=Stop the world from being picked clean.
+require=WastelandLib(NWO)

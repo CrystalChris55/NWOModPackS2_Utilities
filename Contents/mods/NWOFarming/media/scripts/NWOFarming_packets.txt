@@ -1,0 +1,274 @@
+ module NWOFarming {
+    imports { Base }
+
+    item NWOMaizeSeedsPacket {
+        DisplayCategory 	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Maize Seeds Packet,
+        Icon				=		NWO_Packet_maize,
+        Weight				=		0.05,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		NWOPacket_Ground,
+    }
+
+     item NWOAgaveSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Agave Seeds Packet,
+        Icon              =       NWO_Packet_Agave,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOAloaSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Aloe Seeds Packet,
+        Icon              =       NWO_Packet_Aloa,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOAshcapSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Ashcap Seeds Packet,
+        Icon              =       NWO_Packet_Ashcap,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOBananaYuccaSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Banana Yucca Seeds Packet,
+        Icon              =       NWO_Packet_BananaYucca,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOBarrelCactusSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Barrel Cactus Seeds Packet,
+        Icon              =       NWO_Packet_BarrelCactus,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOCarrotsSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Carrots Seeds Packet,
+        Icon              =       NWO_Packet_carrots,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOCinderberrySeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Cinderberry Seeds Packet,
+        Icon              =       NWO_Packet_Cinderberry,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOGourdSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Pumpkin Seeds Packet,
+        Icon              =       NWO_Packet_Gourd,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOGritrootSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Gritroot Seeds Packet,
+        Icon              =       NWO_Packet_Gritroot,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOMesquiteSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Honey Mesquite Seeds Packet,
+        Icon              =       NWO_Packet_Honey,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOJalapenoSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Jalapeno Seeds Packet,
+        Icon              =       NWO_Packet_Jalapeno,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOMelonSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Melon Seeds Packet,
+        Icon              =       NWO_Packet_Melon,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPepperSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Pepper Seeds Packet,
+        Icon              =       NWO_Packet_Pepper,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPeyoteSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Peyote Seeds Packet,
+        Icon              =       NWO_Packet_Peyote,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPintoSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Pinto Seeds Packet,
+        Icon              =       NWO_Packet_Pinto,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPinyonSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Pinyon Seeds Packet,
+        Icon              =       NWO_Packet_Pinyon,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPomatoSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Tomato Seeds Packet,
+        Icon              =       NWO_Packet_Pomato,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPoppySeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Poppy Seeds Packet,
+        Icon              =       NWO_Packet_Poppy,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOPricklyPearSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Prickly Pear Seeds Packet,
+        Icon              =       NWO_Packet_PricklyPear,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOSiltberrySeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Siltberry Seeds Packet,
+        Icon              =       NWO_Packet_Siltberry,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOSugarbeetSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Sugarbeet Seeds Packet,
+        Icon              =       NWO_Packet_Sugarbeet,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOSunblisterSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Sunblister Seeds Packet,
+        Icon              =       NWO_Packet_Sunblister,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOSunflowerSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Sunflower Seeds Packet,
+        Icon              =       NWO_Packet_sunflower,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOThornstalkSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Thornstalk Seeds Packet,
+        Icon              =       NWO_Packet_Thornstalk,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOTobaccoSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       Coyote Tobacco Seeds Packet,
+        Icon              =       NWO_Packet_Tobacco,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+    item NWOWhiteHorseNettleSeedsPacket {
+        DisplayCategory   =       Gardening,
+        Type              =       Normal,
+        DisplayName       =       White Horse Nettle Seeds Packet,
+        Icon              =       NWO_Packet_WhiteHorseNettle,
+        Weight            =       0.05,
+        SurvivalGear      =       TRUE,
+        WorldStaticModel  =       NWOPacket_Ground,
+    }
+
+ }

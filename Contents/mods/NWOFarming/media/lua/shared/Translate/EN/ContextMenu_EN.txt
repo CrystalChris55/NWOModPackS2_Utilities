@@ -1,0 +1,8 @@
+ContextMenu_EN = {
+ContextMenu_SunblisterCataplasm = "Sunblister Poultice",
+ContextMenu_AshcapCataplasm = "Ashcap Poultice",
+ContextMenu_BarrelCactusCataplasm = "Barrel Cactus Poultice",
+ContextMenu_TriHerbalCataplasm = "Tri-Herbal Poultice",
+ContextMenu_AloeCream = "Aloe Vera Cream",
+ContextMenu_GritrootCataplasm = "Gritroot Poultice",
+}

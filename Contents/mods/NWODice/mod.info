@@ -1,0 +1,8 @@
+name=NWODice
+poster=poster.png
+id=NWODice
+description=<TEXT> <LEFT> Don't forget to write the description for the mod here!
+author=Arendameth
+modversion=1.0.0
+icon=icon.png
+require=ProfessionFramework,WastelandRpChat(NWO)

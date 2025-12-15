@@ -1,0 +1,62 @@
+module NWOFarming {
+    imports { Base }
+    
+	item NWOThornstalkwearable
+    {
+    	DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Thornstalk,
+		ClothingItem = Thornstalk_wear,
+		BodyLocation = Mask,
+		Icon = NWO_Thornstalk,
+		CanHaveHoles = false,
+        Insulation = 0.0,
+        WindResistance = 0.0,
+        Weight = 0.0,
+		WorldStaticModel = Thornstalk_Ground
+    }
+
+    recipe Make Thornstalk wearable
+    {
+    NWOThornstalk,
+
+    Result:NWOThornstalkwearable,
+    Time:10,
+	}
+
+	item NWO_CowboyHat
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Cowboy Hat,
+		ClothingItem = NWO_CowBoyHat,
+		ClothingItemExtra = NWO_CowBoyHat_Off,
+        ClothingItemExtraOption = WearOff,
+        clothingExtraSubmenu = WearOn,
+		BodyLocation = Hat,
+		IconsForTexture = HatCowboyBrown,
+		CanHaveHoles = false,
+		ChanceToFall = 0,
+		Insulation = 0.10,
+		Weight = 0.2,
+	}
+
+	item NWO_CowboyHat_Off
+	{
+	    DisplayCategory = Accessory,
+		Type = Clothing,
+		DisplayName = Cowboy Hat,
+		ClothingItem = NWO_CowBoyHat_Off,
+		ClothingItemExtra = NWO_CowboyHat,
+        ClothingItemExtraOption = WearOn,
+        clothingExtraSubmenu = WearOff,
+		BodyLocation = Hat,
+		IconsForTexture = HatCowboyBrown,
+		CanHaveHoles = false,
+		ChanceToFall = 0,
+		Insulation = 0.10,
+		Weight = 0.2,
+	}
+
+	
+}

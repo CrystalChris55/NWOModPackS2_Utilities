@@ -1,0 +1,77 @@
+module DLM
+{
+    imports
+    {
+   	 Base,
+    }
+
+	   item 1Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	1$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 2Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	2$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 5Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	5$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 10Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	10$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 20Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	20$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 50Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	50$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+
+	   item 100Dollar
+    {
+        DisplayCategory = Junk,
+        Weight	=	0.01,
+        Type	=	Normal,
+        DisplayName	=	100$ Bill,
+        Icon	=	Money,
+        WorldStaticModel = Money,
+    }
+}

@@ -1,0 +1,73 @@
+module NWOFarming {
+    imports { Base }
+
+     item NWOBarrelCactusPoultice
+    {
+        DisplayCategory = FirstAid,
+        Weight	=	0.2,
+        Type	=	Normal,
+        DisplayName	=	Barrel Cactus Poultice,
+        Icon	=	MashedHerbs,
+        Tooltip = Tooltip_BarrelCactusPoultice,
+        WorldStaticModel = Poultice_Ground,
+    }
+
+    item NWOAshCapPoultice
+    {
+        DisplayCategory = FirstAid,
+        Weight	=	0.2,
+        Type	=	Normal,
+        DisplayName	=	Ash Cap Poultice,
+        Icon	=	MashedHerbs,
+        Tooltip = Tooltip_AshCapPoultice,
+        WorldStaticModel = Poultice_Ground,
+    }
+
+
+    item NWOSunblisterPoultice
+    {
+        DisplayCategory = FirstAid,
+        Weight	=	0.2,
+        Type	=	Normal,
+        DisplayName	=	Sunblister Poultice,
+        Icon	=	MashedHerbs,
+        Tooltip = Tooltip_SunblisterPoultice,
+        WorldStaticModel = Poultice_Ground,
+    }
+
+    item NWOMixPoultice
+    {
+        DisplayCategory = FirstAid,
+        Weight	=	0.2,
+        Type	=	Normal,
+        DisplayName	=	Tri-Herbal Poultice,
+        Icon	=	MashedHerbs,
+        Tooltip = Tooltip_MixPoultice,
+        WorldStaticModel = Poultice_Ground,
+    }
+
+    item NWOAloaCream
+	{
+	    DisplayCategory = FirstAid,
+        Type    =    Drainable,
+		DisplayName			=		Aloe Vera Cream,
+		Icon				=		NWO_Aloacream,
+		Weight				=		0.1,
+        UseDelta    =    0.1,
+        Tooltip = Tooltip_NWOAloaCream,
+        StaticModel = Aloacream_Ground,
+        WorldStaticModel = Aloacream_Ground,
+	}
+
+    item NWOGritrootPoultice
+    {
+        DisplayCategory = FirstAid,
+        Weight	=	0.2,
+        Type	=	Normal,
+        DisplayName	=	Gritroot Poultice,
+        Icon	=	MashedHerbs,
+        Tooltip = Tooltip_NWOGritrootPoultice,
+        WorldStaticModel = Poultice_Ground,
+    }
+
+}

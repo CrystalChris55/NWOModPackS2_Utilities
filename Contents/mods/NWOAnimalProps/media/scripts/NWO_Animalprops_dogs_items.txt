@@ -1,0 +1,989 @@
+module NWOAnimalProps {
+
+item NWO_Australien_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Australian,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Australien,
+	CanHaveHoles = false,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_idle,
+	StaticModel = NWO_Australien_idle,
+}
+
+item NWO_Australien_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Australien,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_lay,
+}
+
+item NWO_Australien_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Australien,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_sit,
+}
+
+item NWO_Australien_Idle2
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Australian2,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Australien,
+	CanHaveHoles = false,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_idle2,
+	StaticModel = NWO_Australien_idle2,
+}
+
+item NWO_Australien_lay2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Australien,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_lay2,
+}
+
+item NWO_Australien_sit2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Australien,
+	Icon = NWO_Australien,
+	WorldStaticModel = NWO_Australien_sit2,
+}
+
+item NWO_Bernard_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Bernard,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Bernard,
+	CanHaveHoles = false,
+	Icon = NWO_Bernard,
+	WorldStaticModel = NWO_Bernard_idle,
+	StaticModel = NWO_Bernard_idle,
+}
+
+item NWO_Bernard_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bernard,
+	Icon = NWO_Bernard,
+	WorldStaticModel = NWO_Bernard_lay,
+}
+
+item NWO_Bernard_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bernard,
+	Icon = NWO_Bernard,
+	WorldStaticModel = NWO_Bernard_sit,
+}
+
+item NWO_Bernese_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Bernese,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Bernese,
+	CanHaveHoles = false,
+	Icon = NWO_Bernese,
+	WorldStaticModel = NWO_Bernese_idle,
+	StaticModel = NWO_Bernese_idle,
+}
+
+item NWO_Bernese_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bernese,
+	Icon = NWO_Bernese,
+	WorldStaticModel = NWO_Bernese_lay,
+}
+
+item NWO_Bernese_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bernese,
+	Icon = NWO_Bernese,
+	WorldStaticModel = NWO_Bernese_sit,
+}
+
+item NWO_Bloodhound_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Bloodhound,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Bloodhound,
+	CanHaveHoles = false,
+	Icon = NWO_Bloodhound,
+	WorldStaticModel = NWO_Bloodhound_idle,
+	StaticModel = NWO_Bloodhound_idle,
+}
+
+item NWO_Bloodhound_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bloodhound,
+	Icon = NWO_Bloodhound,
+	WorldStaticModel = NWO_Bloodhound_lay,
+}
+
+item NWO_Bloodhound_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Bloodhound,
+	Icon = NWO_Bloodhound,
+	WorldStaticModel = NWO_Bloodhound_sit,
+}
+
+item NWO_BorderCollie_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_BorderCollie,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Border Collie,
+	CanHaveHoles = false,
+	Icon = NWO_Collie,
+	WorldStaticModel = NWO_BorderCollie_idle,
+	StaticModel = NWO_BorderCollie_idle,
+}
+
+item NWO_BorderCollie_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Border Collie,
+	Icon = NWO_Collie,
+	WorldStaticModel = NWO_BorderCollie_lay,
+}
+
+item NWO_BorderCollie_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Border Collie,
+	Icon = NWO_Collie,
+	WorldStaticModel = NWO_BorderCollie_sit,
+}
+
+item NWO_Boxer_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Boxer,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Boxer,
+	CanHaveHoles = false,
+	Icon = NWO_Boxer,
+	WorldStaticModel = NWO_Boxer_idle,
+	StaticModel = NWO_Boxer_idle,
+}
+
+item NWO_Boxer_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Boxer,
+	Icon = NWO_Boxer,
+	WorldStaticModel = NWO_Boxer_lay,
+}
+
+item NWO_Boxer_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Boxer,
+	Icon = NWO_Boxer,
+	WorldStaticModel = NWO_Boxer_sit,
+}
+
+item NWO_Dalmatiner_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dalmatiner,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dalmatiner,
+	CanHaveHoles = false,
+	Icon = NWO_Dalmatiner,
+	WorldStaticModel = NWO_Dalmatiner_idle,
+	StaticModel = NWO_Dalmatiner_idle,
+}
+
+item NWO_Dalmatiner_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dalmatiner,
+	Icon = NWO_Dalmatiner,
+	WorldStaticModel = NWO_Dalmatiner_lay,
+}
+
+item NWO_Dalmatiner_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dalmatiner,
+	Icon = NWO_Dalmatiner,
+	WorldStaticModel = NWO_Dalmatiner_sit,
+}
+
+item NWO_Dane_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dane,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dane,
+	CanHaveHoles = false,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_idle,
+	StaticModel = NWO_Dane_idle,
+}
+
+item NWO_Dane_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_lay,
+}
+
+item NWO_Dane_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_sit,
+}
+
+item NWO_Dane_Idle2
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dane2,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dane,
+	CanHaveHoles = false,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_idle2,
+	StaticModel = NWO_Dane_idle2,
+}
+
+item NWO_Dane_lay2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_lay2,
+}
+
+item NWO_Dane_sit2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_sit2,
+}
+
+item NWO_Dane_Idle3
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dane3,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dane,
+	CanHaveHoles = false,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_idle3,
+	StaticModel = NWO_Dane_idle3,
+}
+
+item NWO_Dane_lay3
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_lay3,
+}
+
+item NWO_Dane_sit3
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dane,
+	Icon = NWO_Dane,
+	WorldStaticModel = NWO_Dane_sit3,
+}
+
+item NWO_Dobermann_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dobermann,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dobermann,
+	CanHaveHoles = false,
+	Icon = NWO_Dobermann,
+	WorldStaticModel = NWO_Dobermann_idle,
+	StaticModel = NWO_Dobermann_idle,
+}
+
+item NWO_Dobermann_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dobermann,
+	Icon = NWO_Dobermann,
+	WorldStaticModel = NWO_Dobermann_lay,
+}
+
+item NWO_Dobermann_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dobermann,
+	Icon = NWO_Dobermann,
+	WorldStaticModel = NWO_Dobermann_sit,
+}
+
+item NWO_DogoArgentina_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dogo,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dogo Argentina,
+	CanHaveHoles = false,
+	Icon = NWO_Dogo,
+	WorldStaticModel = NWO_DogoArgentina_idle,
+	StaticModel = NWO_DogoArgentina_idle,
+}
+
+item NWO_DogoArgentina_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dogo Argentina,
+	Icon = NWO_Dogo,
+	WorldStaticModel = NWO_DogoArgentina_lay,
+}
+
+item NWO_DogoArgentina_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dogo Argentina,
+	Icon = NWO_Dogo,
+	WorldStaticModel = NWO_DogoArgentina_sit,
+}
+
+item NWO_Dogue_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Dogue,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Dogue,
+	CanHaveHoles = false,
+	Icon = NWO_Dogue,
+	WorldStaticModel = NWO_Dogue_idle,
+	StaticModel = NWO_Dogue_idle,
+}
+
+item NWO_Dogue_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dogue,
+	Icon = NWO_Dogue,
+	WorldStaticModel = NWO_Dogue_lay,
+}
+
+item NWO_Dogue_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Dogue,
+	Icon = NWO_Dogue,
+	WorldStaticModel = NWO_Dogue_sit,
+}
+
+item NWO_EnglishPointer_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_EnglishPointer,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = English Pointer,
+	CanHaveHoles = false,
+	Icon = NWO_English,
+	WorldStaticModel = NWO_EnglishPointer_idle,
+	StaticModel = NWO_EnglishPointer_idle,
+}
+
+item NWO_EnglishPointer_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = English Pointer,
+	Icon = NWO_English,
+	WorldStaticModel = NWO_EnglishPointer_lay,
+}
+
+item NWO_EnglishPointer_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = English Pointer,
+	Icon = NWO_English,
+	WorldStaticModel = NWO_EnglishPointer_sit,
+}
+
+item NWO_GermanPointer_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_GermanPointer,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = German Pointer,
+	CanHaveHoles = false,
+	Icon = NWO_GermanPointer,
+	WorldStaticModel = NWO_GermanPointer_idle,
+	StaticModel = NWO_GermanPointer_idle,
+}
+
+item NWO_GermanPointer_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = German Pointer,
+	Icon = NWO_GermanPointer,
+	WorldStaticModel = NWO_GermanPointer_lay,
+}
+
+item NWO_GermanPointer_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = German Pointer,
+	Icon = NWO_GermanPointer,
+	WorldStaticModel = NWO_GermanPointer_sit,
+}
+
+item NWO_GermanShepherd_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_German,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = German Shepherd,
+	CanHaveHoles = false,
+	Icon = NWO_German,
+	WorldStaticModel = NWO_GermanShepherd_idle,
+	StaticModel = NWO_GermanShepherd_idle,
+}
+
+item NWO_GermanShepherd_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = German Shepherd,
+	Icon = NWO_German,
+	WorldStaticModel = NWO_GermanShepherd_lay,
+}
+
+item NWO_GermanShepherd_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = German Shepherd,
+	Icon = NWO_German,
+	WorldStaticModel = NWO_GermanShepherd_sit,
+}
+
+item NWO_Golden_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Golden,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Golden,
+	CanHaveHoles = false,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_idle,
+	StaticModel = NWO_Golden_idle,
+}
+
+item NWO_Golden_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Golden,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_lay,
+}
+
+item NWO_Golden_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Golden,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_sit,
+}
+
+item NWO_Golden_Idle2
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Golden2,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Golden,
+	CanHaveHoles = false,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_idle2,
+	StaticModel = NWO_Golden_idle2,
+}
+
+item NWO_Golden_lay2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Golden,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_lay2,
+}
+
+item NWO_Golden_sit2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Golden,
+	Icon = NWO_Golden,
+	WorldStaticModel = NWO_Golden_sit2,
+}
+
+item NWO_Great_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Great,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Great Pyrenees,
+	CanHaveHoles = false,
+	Icon = NWO_Great,
+	WorldStaticModel = NWO_Great_idle,
+	StaticModel = NWO_Great_idle,
+}
+
+item NWO_Great_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Great Pyrenees,
+	Icon = NWO_Great,
+	WorldStaticModel = NWO_Great_lay,
+}
+
+item NWO_Great_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Great Pyrenees,
+	Icon = NWO_Great,
+	WorldStaticModel = NWO_Great_sit,
+}
+
+item NWO_Husky_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Husky,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Husky,
+	CanHaveHoles = false,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_idle,
+	StaticModel = NWO_Husky_idle,
+}
+
+item NWO_Husky_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_lay,
+}
+
+item NWO_Husky_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_sit,
+}
+
+item NWO_Husky_Idle2
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Husky2,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Husky,
+	CanHaveHoles = false,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_idle2,
+	StaticModel = NWO_Husky_idle2,
+}
+
+item NWO_Husky_lay2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_lay2,
+}
+
+item NWO_Husky_sit2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_sit2,
+}
+
+item NWO_Husky_Idle3
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Husky3,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Husky,
+	CanHaveHoles = false,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_idle3,
+	StaticModel = NWO_Husky_idle3,
+}
+
+item NWO_Husky_lay3
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_lay3,
+}
+
+item NWO_Husky_sit3
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Husky,
+	Icon = NWO_Husky,
+	WorldStaticModel = NWO_Husky_sit3,
+}
+
+item NWO_Labrador_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Labrador,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Labrador,
+	CanHaveHoles = false,
+	Icon = NWO_Labrador,
+	WorldStaticModel = NWO_Labrador_idle,
+	StaticModel = NWO_Labrador_idle,
+}
+
+item NWO_Labrador_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Labrador,
+	Icon = NWO_Labrador,
+	WorldStaticModel = NWO_Labrador_lay,
+}
+
+item NWO_Labrador_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Labrador,
+	Icon = NWO_Labrador,
+	WorldStaticModel = NWO_Labrador_sit,
+}
+
+item NWO_Mastiff_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Mastiff,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Mastiff,
+	CanHaveHoles = false,
+	Icon = NWO_Mastiff,
+	WorldStaticModel = NWO_Mastiff_idle,
+	StaticModel = NWO_Mastiff_idle,
+}
+
+item NWO_Mastiff_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Mastiff,
+	Icon = NWO_Mastiff,
+	WorldStaticModel = NWO_Mastiff_lay,
+}
+
+item NWO_Mastiff_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Mastiff,
+	Icon = NWO_Mastiff,
+	WorldStaticModel = NWO_Mastiff_sit,
+}
+
+item NWO_Pitbull_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Pitbull,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Pitbull,
+	CanHaveHoles = false,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_idle,
+	StaticModel = NWO_Pitbull_idle,
+}
+
+item NWO_Pitbull_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Pitbull,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_lay,
+}
+
+item NWO_Pitbull_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Pitbull,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_sit,
+}
+
+item NWO_Pitbull_Idle2
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Pitbull2,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Pitbull,
+	CanHaveHoles = false,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_idle2,
+	StaticModel = NWO_Pitbull_idle2,
+}
+
+item NWO_Pitbull_lay2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Pitbull,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_lay2,
+}
+
+item NWO_Pitbull_sit2
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Pitbull,
+	Icon = NWO_Pitbull,
+	WorldStaticModel = NWO_Pitbull_sit2,
+}
+
+item NWO_Rhodesian_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Rhodesian,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Rhodesian Ridgeback,
+	CanHaveHoles = false,
+	Icon = NWO_Rhodesian,
+	WorldStaticModel = NWO_Rhodesian_idle,
+	StaticModel = NWO_Rhodesian_idle,
+}
+
+item NWO_Rhodesian_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Rhodesian Ridgeback,
+	Icon = NWO_Rhodesian,
+	WorldStaticModel = NWO_Rhodesian_lay,
+}
+
+item NWO_Rhodesian_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Rhodesian Ridgeback,
+	Icon = NWO_Rhodesian,
+	WorldStaticModel = NWO_Rhodesian_sit,
+}
+
+item NWO_Rottweiler_Idle
+{
+	Type = Clothing,
+	DisplayCategory = NWODogs,
+	ClothingItem = NWO_Rottweiler,
+	BodyLocation = Animal,
+	Weight = 3,
+	DisplayName = Rottweiler,
+	CanHaveHoles = false,
+	Icon = NWO_Rottweiler,
+	WorldStaticModel = NWO_Rottweiler_idle,
+	StaticModel = NWO_Rottweiler_idle,
+}
+
+item NWO_Rottweiler_lay
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Rottweiler,
+	Icon = NWO_Rottweiler,
+	WorldStaticModel = NWO_Rottweiler_lay,
+}
+
+item NWO_Rottweiler_sit
+{
+	DisplayCategory = NWODogs,
+	Weight = 3,
+	Type = Normal,
+	DisplayName = Rottweiler,
+	Icon = NWO_Rottweiler,
+	WorldStaticModel = NWO_Rottweiler_sit,
+}
+
+}

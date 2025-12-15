@@ -1,0 +1,15 @@
+module NWOPropsS2
+{
+
+ item FortMap
+    {
+    	DisplayCategory 	= 	Cartography,
+        Type                	=       Map,
+        DisplayName            	=       Jersey QZ Map,
+        Icon                	=       Map,
+        Weight                	=       0.1,
+        Map                 	=       FortMap,
+        Tooltip                 -       Tooltip_FORTMap,
+    	WorldStaticModel = Map,
+    }
+}

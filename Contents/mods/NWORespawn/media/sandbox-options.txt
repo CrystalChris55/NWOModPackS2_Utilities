@@ -1,0 +1,193 @@
+VERSION = 1,
+
+option Respawn.AllowSpawnpoint
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_AllowSpawnpoint,
+}
+
+option Respawn.AllowSpawnpointRegion
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_AllowSpawnpointRegion,
+}
+
+option Respawn.AllowFixedSpawnRegion
+{
+	type = boolean,
+	default = false,
+	page = Respawn,
+	translation = Respawn_AllowFixedSpawnRegion,
+}
+
+option Respawn.AllowSafehouseSpawnRegion
+{
+	type = boolean,
+	default = false,
+	page = Respawn,
+	translation = Respawn_AllowSafehouseSpawnRegion,
+}
+
+option Respawn.AllowOtherRegions
+{
+	type = boolean,
+	default = false,
+	page = Respawn,
+	translation = Respawn_AllowOtherRegions,
+}
+
+option Respawn.KeepInventory
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepInventory,
+}
+
+option Respawn.KeepLevels
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepLevels,
+}
+
+option Respawn.KeepBooks
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepBooks,
+}
+
+option Respawn.KeepRecipes
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepRecipes,
+}
+
+option Respawn.KeepFavoriteRecipes
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepFavoriteRecipes,
+}
+
+option Respawn.KeepVHS
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepVHS,
+}
+
+option Respawn.KeepNutrition
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepNutrition,
+}
+
+option Respawn.KeepFitness
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepFitness,
+}
+
+option Respawn.KeepStats
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepStats,
+}
+
+option Respawn.KeepKills
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepKills,
+}
+
+option Respawn.KeepWounds
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_KeepWounds,
+}
+
+option Respawn.KeepHoursSurvived
+{
+	type = boolean,
+	default = false,
+	page = Respawn,
+	translation = Respawn_KeepHoursSurvived,
+}
+
+option Respawn.KeepModData
+{
+	type = boolean,
+	default = false,
+	page = Respawn,
+	translation = Respawn_KeepModData,
+}
+
+option Respawn.DropHeavyItems
+{
+	type = boolean,
+	default = true,
+	page = Respawn,
+	translation = Respawn_DropHeavyItems,
+}
+
+option Respawn.SpawnpointTimer
+{
+	type = integer,
+	default = 1000,
+	min = 0,
+	max = 999999999,
+	page = Respawn,
+	translation = Respawn_SpawnpointTimer,
+}
+
+option Respawn.RespawnCooldown
+{
+	type = integer,
+	default = -1,
+	min = -1,
+	max = 999999999,
+	page = Respawn,
+	translation = Respawn_RespawnCooldown,
+}
+
+option Respawn.HealthOnRespawn
+{
+	type = integer,
+	default = 50,
+	min = 1,
+	max = 100,
+	page = Respawn,
+	translation = Respawn_HealthOnRespawn,
+}
+
+option Respawn.ExperiencePercentage
+{
+	type = integer,
+	default = 100,
+	min = 0,
+	max = 100,
+	page = Respawn,
+	translation = Respawn_ExperiencePercentage,
+}

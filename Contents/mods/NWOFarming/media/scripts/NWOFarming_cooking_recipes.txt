@@ -1,0 +1,22 @@
+module NWOFarming {
+    imports { Base, SapphCooking }
+
+   recipe Place Pinto Beans in Saucepan
+    {
+        NWOPintobeans=10,
+        destroy WaterSaucepan,
+        Result      : WaterSaucepanPinto,
+        Time        : 50.0,
+        Category    : Cooking,
+        OnGiveXP    : Recipe.OnGiveXP.None,
+    }
+
+    recipe Make Mildew Cure Out of Vinegar
+    {
+        GardeningSprayEmpty,
+        Vinegar,
+        Result:GardeningSprayVinegar,
+        Time:40.0,
+        Category:Farming,
+    }
+}

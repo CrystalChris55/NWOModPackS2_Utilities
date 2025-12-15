@@ -1,0 +1,428 @@
+module NWOFarming {
+    imports { Base }
+
+    item NWOSugarBeet
+	{
+	    DisplayCategory = Food,
+		Type				=		Food,
+		DisplayName			=		Sugar Beet,
+		Icon				=		NWO_SugarBeet,
+		Weight				=		0.1,
+		HungerChange 		=		-10,
+		DaysFresh 			=		15,
+		DaysTotallyRotten 	=	 	20,
+		EvolvedRecipe = SapphCooking.FoccaciaPan:8;SapphCooking.PanPaellaEvolved:8;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.RisottoEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.WokCacioePepe:6;SapphCooking.LettuceWrapEvolved:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:8;SapphCooking.HR2:8;SapphCooking.HR3:8;SapphCooking.HR4:8;SapphCooking.SpaguettiEvolved:8;SapphCooking.InstantNoodles:8;SapphCooking.FryingPanwithFriedRice:8;SapphCooking.SpringrollEvolved:8;SapphCooking.PoutineEvolved:8;SapphCooking.CevicheEvolved:8;SapphCooking.SausageEvolved:8;SapphCooking.DumplingsEvolved:8;SapphCooking.StockEvolved:8;SapphCooking.HotdogSandwich:8;SapphCooking.HotdogEvolved:8;SapphCooking.SushiEvolved:8;SapphCooking.YakisobaEvolved:8;SapphCooking.RatatouilleEvolved:8;SapphCooking.LasagnaEvolved:8;SapphCooking.SkewersInsect:8;SapphCooking.SkewersVegetable:8;SapphCooking.SkewersMeat:8;Pizza:10;Burger:10;Omelette:10;Stir fry Griddle Pan:10;Stir fry:10;Stew:10;Pie:10;Soup:10;Sandwich:10;Sandwich Baguette:10;Salad:10;Roasted Vegetables:10;RicePot:10;RicePan:10;PastaPot:10;PastaPan:10;Soup:3;Stew:3;Stir fry Griddle Pan:3;Stir fry:3;Burger:3;Salad:3;Roasted Vegetables:3,
+		FoodType    =   Vegetables,
+        Carbohydrates = 0.15,
+        Proteins = 0,
+        Lipids = 0,
+        Calories = 1,
+        StaticModel = SugarBeet_Ground,
+        WorldStaticModel = SugarBeet_Ground,
+	}
+
+    item NWOAgave
+	{
+	    DisplayCategory = Food,
+		Type				=		Food,
+		DisplayName			=		Agave Pina,
+		Icon				=		NWO_Agave,
+		Weight				=		0.1,
+		FoodType    =   Fruits,
+        StaticModel = Agave_Ground,
+        WorldStaticModel = Agave_Ground,
+	}
+
+
+	item NWOAgaveSyrup
+	{
+		DisplayName = Agave Syrup,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.2,
+		Icon = NWO_AgaveSyrup,
+		CantBeFrozen = TRUE,
+		EvolvedRecipe = EvolvedRecipe =  SapphCooking.MRE_1:2;SapphCooking.MRE_2:2;SapphCooking.MRE_3:2;SapphCooking.MRE_4:2;SapphCooking.MRE_5:2;SapphCooking.MRE_6:2;SapphCooking.MRE_7:2;SapphCooking.MRE_8:2;SapphCooking.MRE_9:2;SapphCooking.MRE_10:2;SapphCooking.MRE_11:2;SapphCooking.MRE_12:2;SapphCooking.PanPaellaEvolved:2;SapphCooking.CrabRangoonEvolved:2;SapphCooking.FunnelCakeEvolved:2;SapphCooking.PierogiEvolved:2;SapphCooking.BRicePan:2;SapphCooking.ABRicePan:2;SapphCooking.HotDrinkMetal:2;SapphCooking.WokCacioePepe:2;SapphCooking.HomemadeSauceEvolved:2;SapphCooking.MacaronPink:2;SapphCooking.MacaronRed:2;SapphCooking.MacaronBlue:2;SapphCooking.MacaronGreen:2;SapphCooking.MacaronYellow:2;SapphCooking.MacaronPurple:2;SapphCooking.Cake_Chocolate:2;SapphCooking.Cake_Carrot:2;SapphCooking.Cake_BlackForest:2;SapphCooking.Cake_RedVelvet:2;SapphCooking.Cake_Strawberry:2;SapphCooking.ChurrosEvolved:2;SapphCooking.ChurrosChocolateEvolved:2;SapphCooking.BagelPlainEvolved:2;SapphCooking.EclairEvolved:2;SapphCooking.EclairChocolateEvolved:2;SapphCooking.EclairWhiteChocolateEvolved:2;SapphCooking.DoughnutsEvolved:2;SapphCooking.DoughnutsChocolateEvolved:2;SapphCooking.CornCob:2;SapphCooking.CrepesEvolved:2;SapphCooking.FlatbreadEvolved:2;SapphCooking.FrenchToastEvolved:2;SapphCooking.BowlSorbet:2;SapphCooking.WokRoastVeg:2;SapphCooking.BlenderShake:2;SapphCooking.HR1:2;SapphCooking.HR2:2;SapphCooking.HR3:2;SapphCooking.HR4:2;SapphCooking.CocktailMix:2;SapphCooking.SpaguettiEvolved:2;SapphCooking.SpringrollEvolved:2;SapphCooking.ArrozLecheEvolved:2;SapphCooking.PoutineEvolved:2;SapphCooking.ShavedIceEvolved:2;SapphCooking.SausageEvolved:2;SapphCooking.CoffeeThermosEvolved:2;SapphCooking.HotdogSandwich:2;SapphCooking.HotdogEvolved:2;SapphCooking.SushiEvolved:2;SapphCooking.YakisobaEvolved:2;Beverage:2;Beverage2:2;Cake:6;Sandwich:2;Sandwich Baguette:2;FruitSalad:2;HotDrink:2;HotDrinkRed:2;HotDrinkWhite:2;HotDrinkSpiffo:2;HotDrinkTea:2;Pancakes:2;Waffles:2;ConeIcecream:2;PieSweet:6;Toast:2;Oatmeal:2;SapphCooking.SkewersInsect:2;SapphCooking.SkewersMeat:2;SapphCooking.SkewersVegetable:2;SapphCooking.SapphCrackers:2;SapphCooking.SapphCrackers2:2;Pancakes:3;Waffles:3;ConeIcecream:3;Oatmeal:3;Beverage:3,
+		Packaged = TRUE,
+		Spice = true,
+		HungerChange = -55,
+		UnhappyChange = -20,
+		Calories = 2100,
+		Carbohydrates = 270,
+		Lipids = 0,
+		Proteins = 0,
+		WorldStaticModel = MapleSyrup_Ground,
+		FoodType = NoExplicit,
+	}
+
+    item NWOAloa
+	{
+	    DisplayCategory = Food,
+		Type				=		Food,
+		DisplayName			=		Aloe Vera,
+		Icon				=		NWO_AloaVera,
+		Weight				=		0.1,
+		HungerChange 		=		-3,
+		DaysFresh 			=		3,
+		DaysTotallyRotten 	=	 	7,
+		ThirstChange	=	-1,
+		FoodType    =   Vegetables,
+        Carbohydrates = 0.15,
+        Proteins = 0,
+        Lipids = 0,
+        Calories = 1,
+        Tooltip = Tooltip_NWOAloa,
+        StaticModel = Aloa_Ground,
+        WorldStaticModel = Aloa_Ground,
+	}
+
+
+    item NWOAshcap
+	{
+		DisplayName = Ashcap,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_Ashcap,
+		EvolvedRecipe = SapphCooking.FoccaciaPan:8;SapphCooking.PanPaellaEvolved:8;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.RisottoEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.WokCacioePepe:6;SapphCooking.LettuceWrapEvolved:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:8;SapphCooking.HR2:8;SapphCooking.HR3:8;SapphCooking.HR4:8;SapphCooking.SpaguettiEvolved:8;SapphCooking.InstantNoodles:8;SapphCooking.FryingPanwithFriedRice:8;SapphCooking.SpringrollEvolved:8;SapphCooking.PoutineEvolved:8;SapphCooking.CevicheEvolved:8;SapphCooking.SausageEvolved:8;SapphCooking.DumplingsEvolved:8;SapphCooking.StockEvolved:8;SapphCooking.HotdogSandwich:8;SapphCooking.HotdogEvolved:8;SapphCooking.SushiEvolved:8;SapphCooking.YakisobaEvolved:8;SapphCooking.RatatouilleEvolved:8;SapphCooking.LasagnaEvolved:8;SapphCooking.SkewersInsect:8;SapphCooking.SkewersVegetable:8;SapphCooking.SkewersMeat:8;Pizza:10;Burger:10;Omelette:10;Stir fry Griddle Pan:10;Stir fry:10;Stew:10;Pie:10;Soup:10;Sandwich:10;Sandwich Baguette:10;Salad:10;Roasted Vegetables:10;RicePot:10;RicePan:10;PastaPot:10;PastaPan:10;Soup:13;Stew:13;Stir fry Griddle Pan:13;Stir fry:13;Burger:13;Salad:13;Roasted Vegetables:13,
+		FoodType = Mushroom,
+		DaysFresh = 10,
+		DaysTotallyRotten = 15,
+		HungerChange = -15,
+		ThirstChange = -2,
+		Calories = 30,
+		Carbohydrates = 2.12,
+		Lipids = 0.24,
+		Proteins = 2.04,
+		WorldStaticModel = MushroomGeneric1,
+	}
+
+	item NWOBarrelCactus
+	{
+		DisplayName = Barrel Cactus,
+		DisplayCategory = FirstAid,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_BarrelCactus,
+		Spice = true,
+		FluReduction = 5,
+		Tooltip = Tooltip_NWOHerb,
+		HungerChange = -1,
+		Calories = 0.1,
+		Carbohydrates = 0,
+		Lipids = 0,
+		Proteins = 0,
+		WorldStaticModel = BarrelCactus_Ground,
+		Tags = HerbalTea,	
+		FoodType = Herb,
+	}
+
+	item NWOSunblister
+	{
+		DisplayName = Sunblister,
+		DisplayCategory = FirstAid,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_Sunblister,
+		Spice = true,
+		FluReduction = 25,
+		Tooltip = Tooltip_NWOHerb,
+		HungerChange = -1,
+		Calories = 0.1,
+		Carbohydrates = 0,
+		Lipids = 0,
+		Proteins = 0,
+		WorldStaticModel = Sunblister_Ground,
+		EvolvedRecipe = HotDrink:1;HotDrinkRed:1;HotDrinkWhite:1;HotDrinkSpiffo:1;HotDrinkTea:1,
+		Tags = HerbalTea,	
+		FoodType = Herb,
+	}
+
+	item NWOGritroot
+	{
+		DisplayName = Gritroot,
+		DisplayCategory = FirstAid,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_Gritroot,
+		EvolvedRecipe = Beverage:1;Beverage2:1;HotDrink:1;HotDrinkRed:1;HotDrinkWhite:1;HotDrinkSpiffo:1;HotDrinkTea:1,
+		Spice = true,
+		FoodType = NoExplicit,
+		EnduranceChange = 2,
+		ReduceFoodSickness = 40,
+		Tooltip = Tooltip_NWOGritroot,
+		HungerChange = -1,
+		Calories = 0.1,
+		Carbohydrates = 0,
+		Lipids = 0,
+		Proteins = 0,
+		WorldStaticModel = Ginseng,
+		Tags = HerbalTea,
+	}
+
+	item NWOHorsenettle
+	{
+		DisplayName = White Horsenettle,
+		DisplayCategory = FirstAid,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_Horsenettle,
+		EvolvedRecipe = Salad:2;HotDrink:2;HotDrinkRed:2;HotDrinkWhite:2;HotDrinkSpiffo:2;HotDrinkTea:2,
+		Spice = true,
+		FoodType = NoExplicit,
+		HungerChange = -2,
+		Calories = 27,
+		Carbohydrates = 7,
+		Lipids = 0,
+		Proteins = 1,
+		WorldStaticModel = Horsenettle_Ground,
+	}
+
+	item NWOCinderberry
+	{
+		DisplayName = Cinderberry,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.2,
+		Icon = NWO_Cinderberry,
+		EvolvedRecipe = SapphCooking.FoccaciaPan:8;SapphCooking.PanPaellaEvolved:8;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.RisottoEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.WokCacioePepe:6;SapphCooking.LettuceWrapEvolved:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:8;SapphCooking.HR2:8;SapphCooking.HR3:8;SapphCooking.HR4:8;SapphCooking.SpaguettiEvolved:8;SapphCooking.InstantNoodles:8;SapphCooking.FryingPanwithFriedRice:8;SapphCooking.SpringrollEvolved:8;SapphCooking.PoutineEvolved:8;SapphCooking.CevicheEvolved:8;SapphCooking.SausageEvolved:8;SapphCooking.DumplingsEvolved:8;SapphCooking.StockEvolved:8;SapphCooking.HotdogSandwich:8;SapphCooking.HotdogEvolved:8;SapphCooking.SushiEvolved:8;SapphCooking.YakisobaEvolved:8;SapphCooking.RatatouilleEvolved:8;SapphCooking.LasagnaEvolved:8;SapphCooking.SkewersInsect:8;SapphCooking.SkewersVegetable:8;SapphCooking.SkewersMeat:8;Pizza:10;Burger:10;Omelette:10;Stir fry Griddle Pan:10;Stir fry:10;Stew:10;Pie:10;Soup:10;Sandwich:10;Sandwich Baguette:10;Salad:10;Roasted Vegetables:10;RicePot:10;RicePan:10;PastaPot:10;PastaPan:10;Cake:12;FruitSalad:8;Pancakes:8;Waffles:8;Muffin:8;ConeIcecream:4;PieSweet:12;Oatmeal:4,
+		FoodType = Fruits,
+		DaysFresh = 15,
+		DaysTotallyRotten = 20,
+		HungerChange = -12,
+		ThirstChange = -5,
+		Calories = 58,
+		Carbohydrates = 14.31,
+		Lipids = 0.38,
+		Proteins = 1.36,
+		CustomEatSound = EatingFruit,
+		StaticModel = RoundFood_Peach,
+		WorldStaticModel = Peach_Ground,
+	}
+
+		item NWOPricklyPear
+	{
+		DisplayName = Prickly Pear,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.2,
+		Icon = NWO_PricklyPear,
+		EvolvedRecipe = SapphCooking.FoccaciaPan:8;SapphCooking.PanPaellaEvolved:8;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.RisottoEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.WokCacioePepe:6;SapphCooking.LettuceWrapEvolved:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:8;SapphCooking.HR2:8;SapphCooking.HR3:8;SapphCooking.HR4:8;SapphCooking.SpaguettiEvolved:8;SapphCooking.InstantNoodles:8;SapphCooking.FryingPanwithFriedRice:8;SapphCooking.SpringrollEvolved:8;SapphCooking.PoutineEvolved:8;SapphCooking.CevicheEvolved:8;SapphCooking.SausageEvolved:8;SapphCooking.DumplingsEvolved:8;SapphCooking.StockEvolved:8;SapphCooking.HotdogSandwich:8;SapphCooking.HotdogEvolved:8;SapphCooking.SushiEvolved:8;SapphCooking.YakisobaEvolved:8;SapphCooking.RatatouilleEvolved:8;SapphCooking.LasagnaEvolved:8;SapphCooking.SkewersInsect:8;SapphCooking.SkewersVegetable:8;SapphCooking.SkewersMeat:8;Pizza:10;Burger:10;Omelette:10;Stir fry Griddle Pan:10;Stir fry:10;Stew:10;Pie:10;Soup:10;Sandwich:10;Sandwich Baguette:10;Salad:10;Roasted Vegetables:10;RicePot:10;RicePan:10;PastaPot:10;PastaPan:10;Cake:12;FruitSalad:8;Pancakes:8;Waffles:8;Muffin:8;ConeIcecream:4;PieSweet:12;Oatmeal:4,
+		FoodType = Fruits,
+		DaysFresh = 15,
+		DaysTotallyRotten = 20,
+		HungerChange = -12,
+		ThirstChange = -15,
+		Calories = 58,
+		Carbohydrates = 14.31,
+		Lipids = 0.38,
+		Proteins = 1.36,
+		CustomEatSound = EatingFruit,
+		StaticModel = Pricklypear_Ground,
+		WorldStaticModel = Pricklypear_Ground,
+	}
+
+	item NWOBananaYucca
+	{
+		DisplayName = Banana Yucca,
+		DisplayCategory = Food,
+		Type = Normal,
+		Weight = 0.2,
+		Icon = NWO_BananaYucca,
+		Tooltip = Tooltip_BananaYucca,
+		StaticModel = BananaYucca_Ground,
+		WorldStaticModel = BananaYucca_Ground,
+	}
+
+	item NWOMesquitePods
+	{
+		DisplayName = Honey Mesquite Peas,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.6,
+		Icon = NWO_Honeypods,
+		EvolvedRecipe = EvolvedRecipe = SapphCooking.MRE_1:5;SapphCooking.MRE_2:5;SapphCooking.MRE_3:5;SapphCooking.MRE_4:5;SapphCooking.MRE_5:5;SapphCooking.MRE_6:5;SapphCooking.MRE_7:5;SapphCooking.MRE_8:5;SapphCooking.MRE_9:5;SapphCooking.MRE_10:5;SapphCooking.MRE_11:5;SapphCooking.MRE_12:5;SapphCooking.PanPaellaEvolved:8;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.PastelEvolved:8;SapphCooking.CheeseSteakEvolved:8;SapphCooking.SaucepanStewEvolved:10;SapphCooking.WokCacioePepe:10;SapphCooking.CoxinhaEvolved:8;SapphCooking.LettuceWrapEvolved:10;SapphCooking.HomemadeSauceEvolved:2;SapphCooking.StuffedPepperEvolved:10;SapphCooking.BlenderPuree:10;SapphCooking.LasagnaEvolved:10;SapphCooking.DumplingsEvolved:10;SapphCooking.FlatbreadEvolved:10;SapphCooking.WokRoastVeg:10;SapphCooking.HR1:10;SapphCooking.HR2:10;SapphCooking.HR3:10;SapphCooking.HR4:10;SapphCooking.FryingPanwithFriedRice:10;SapphCooking.SpringrollEvolved:10;SapphCooking.PoutineEvolved:10;SapphCooking.YakisobaEvolved:10;SapphCooking.HotdogEvolved:10;SapphCooking.HotdogSandwich:10;Sandwich:10;Burger:10;Salad:10;Sandwich Baguette:10;Taco:10;Burrito:10;Salad:5,
+		FoodType = Vegetables,
+		Packaged = TRUE,
+		DaysFresh = 3,
+		DaysTotallyRotten = 5,
+		HungerChange = -20,
+		ThirstChange = -5,
+		Calories = 119,
+		Carbohydrates = 20.45,
+		Lipids = 0.85,
+		Proteins = 7.95,
+		WorldStaticModel = Honeypod_Ground,
+	}
+
+	item NWOPintobeans
+	{
+	    DisplayCategory = Food,
+		Type				=		Food,
+		DisplayName			=		Pinto Beans,
+		Icon				=		NWO_PintoPods,
+		Tooltip = Tooltip_NWOPintobeans,
+		Weight				=		0.1,
+		FoodType    =   Fruits,
+        WorldStaticModel = Pintobeans_Ground,
+	}
+
+	item NWOPinyonNuts
+	{
+		DisplayName = Pinyonnuts,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.2,
+		Icon = NWO_PinyonNuts,
+		CantBeFrozen = TRUE,
+		EvolvedRecipe = EvolvedRecipe =  SapphCooking.MRE_1:2;SapphCooking.MRE_2:2;SapphCooking.MRE_3:2;SapphCooking.MRE_4:2;SapphCooking.MRE_5:2;SapphCooking.MRE_6:2;SapphCooking.MRE_7:2;SapphCooking.MRE_8:2;SapphCooking.MRE_9:2;SapphCooking.MRE_10:2;SapphCooking.MRE_11:2;SapphCooking.MRE_12:2;SapphCooking.PanPaellaEvolved:2;SapphCooking.FunnelCakeEvolved:2;SapphCooking.PierogiEvolved:2;SapphCooking.HotDrinkMetal:2;SapphCooking.HomemadeSauceEvolved:2;SapphCooking.MacaronPink:2;SapphCooking.MacaronRed:2;SapphCooking.MacaronBlue:2;SapphCooking.MacaronGreen:2;SapphCooking.MacaronYellow:2;SapphCooking.MacaronPurple:2;SapphCooking.Cake_Chocolate:2;SapphCooking.Cake_Carrot:2;SapphCooking.Cake_BlackForest:2;SapphCooking.Cake_RedVelvet:2;SapphCooking.Cake_Strawberry:2;SapphCooking.ChurrosEvolved:2;SapphCooking.ChurrosChocolateEvolved:2;SapphCooking.BagelPlainEvolved:2;SapphCooking.EclairEvolved:2;SapphCooking.EclairChocolateEvolved:2;SapphCooking.EclairWhiteChocolateEvolved:2;SapphCooking.DoughnutsEvolved:2;SapphCooking.DoughnutsChocolateEvolved:2;SapphCooking.CornCob:4;SapphCooking.CrepesEvolved:6;SapphCooking.FlatbreadEvolved:6;SapphCooking.FrenchToastEvolved:6;SapphCooking.BowlSorbet:6;SapphCooking.WokRoastVeg:6;SapphCooking.BlenderShake:6;SapphCooking.CocktailMix:6;SapphCooking.InstantNoodles:6;SapphCooking.SpringrollEvolved:6;SapphCooking.ArrozLecheEvolved:6;SapphCooking.ShavedIceEvolved:6;SapphCooking.SausageEvolved:6;SapphCooking.DumplingsEvolved:6;SapphCooking.HotdogSandwich:6;SapphCooking.HotdogEvolved:6;SapphCooking.SushiEvolved:6;SapphCooking.YakisobaEvolved:6;SapphCooking.SkewersInsect:4;SapphCooking.SkewersMeat:4;SapphCooking.SkewersVegetable:4;SapphCooking.SapphCrackers:4;SapphCooking.SapphCrackers2:3,
+		FoodType = Nut,
+		HungerChange = -10,
+		Calories = 161,
+		Carbohydrates = 4.57,
+		Lipids = 13.96,
+		Proteins = 7.31,
+		WorldStaticModel = Peanuts,
+	}
+
+	item NWOSiltberry
+	{
+		DisplayName = Siltberries,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_Siltberry,
+		EvolvedRecipe = EvolvedRecipe = SapphCooking.PierogiEvolved:8;SapphCooking.FruitSaladTray:8;SapphCooking.FruitSaladTakeout:8;SapphCooking.MacaronPink:2;SapphCooking.MacaronRed:2;SapphCooking.MacaronBlue:2;SapphCooking.MacaronGreen:2;SapphCooking.MacaronYellow:2;SapphCooking.MacaronPurple:2;SapphCooking.Cake_Chocolate:2;SapphCooking.Cake_Carrot:2;SapphCooking.Cake_BlackForest:2;SapphCooking.Cake_RedVelvet:2;SapphCooking.Cake_Strawberry:2;SapphCooking.BagelPlainEvolved:2;SapphCooking.EclairEvolved:2;SapphCooking.EclairChocolateEvolved:2;SapphCooking.EclairWhiteChocolateEvolved:2;SapphCooking.DoughnutsEvolved:2;SapphCooking.DoughnutsChocolateEvolved:2;SapphCooking.BlenderPuree:8;SapphCooking.BlenderJuice:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.FrenchToastEvolved:8;SapphCooking.BowlSorbet:8;SapphCooking.BlenderShake:8;SapphCooking.Mochi:8;SapphCooking.CocktailMix:8;SapphCooking.SpringrollEvolved:8;SapphCooking.ShavedIceEvolved:8;SapphCooking.ArrozLecheEvolved:5;Cake:10;FruitSalad:10;Pancakes:10;Waffles:10;Muffin:10;ConeIcecream:5;PieSweet:10;Oatmeal:5,
+		FoodType = Berry,
+		HerbalistType = Berry,
+		DaysFresh = 6,
+		DaysTotallyRotten = 10,
+		HungerChange = -10,
+		ThirstChange = -1,
+		Calories = 23,
+		Carbohydrates = 5,
+		Lipids = 0,
+		Proteins = 4,
+		CustomEatSound = EatingFruit,
+		WorldStaticModel = BerryGeneric1,
+	}
+
+	item NWOSunflowerSeedsRoasted
+	{
+		DisplayName = Roasted Sunflower Seeds,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.1,
+		Icon = SunflowerSeeds,
+		EvolvedRecipe = EvolvedRecipe = SapphCooking.FoccaciaPan:6;SapphCooking.PanPaellaEvolved:6;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:6;SapphCooking.CalzoneEvolved:6;SapphCooking.PierogiEvolved:5;SapphCooking.BRicePan:6;SapphCooking.ABRicePan:6;SapphCooking.SaladTray:6;SapphCooking.SaladTakeout:6;SapphCooking.RisottoEvolved:8;SapphCooking.PastelEvolved:6;SapphCooking.CheeseSteakEvolved:6;SapphCooking.FeijoadaEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.HotDrinkMetal:2;SapphCooking.Stroganoff:6;SapphCooking.WokCacioePepe:6;SapphCooking.CoxinhaEvolved:6;SapphCooking.StuffedPepperEvolved:6;SapphCooking.LettuceWrapEvolved:6;SapphCooking.BlenderPuree:8;SapphCooking.CrepesEvolved:6;SapphCooking.FlatbreadEvolved:6;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:6;SapphCooking.HR2:6;SapphCooking.HR3:6;SapphCooking.HR4:6;SapphCooking.SpaguettiEvolved:6;SapphCooking.InstantNoodles:6;SapphCooking.FryingPanwithFriedRice:6;SapphCooking.SpringrollEvolved:6;SapphCooking.PoutineEvolved:6;SapphCooking.CevicheEvolved:6;SapphCooking.SausageEvolved:6;SapphCooking.DumplingsEvolved:6;SapphCooking.StockEvolved:6;SapphCooking.HotdogSandwich:6;SapphCooking.HotdogEvolved:6;SapphCooking.SushiEvolved:6;SapphCooking.YakisobaEvolved:6;SapphCooking.RatatouilleEvolved:6;SapphCooking.LasagnaEvolved:6;SapphCooking.SkewersInsect:6;SapphCooking.SkewersVegetable:6;SapphCooking.SkewersMeat:6;Pizza:13;Burger:13;Omelette:13;Stir fry Griddle Pan:13;Stir fry:13;Stew:13;Pie:13;Soup:13;Sandwich:13;Sandwich Baguette:13;Salad:13;Roasted Vegetables:13;RicePot:13;RicePan:13;PastaPot:13;PastaPan:13;Salad:1;Bread:5;Muffin:5,
+		Spice = true,
+		FoodType = Seed,
+		CantBeFrozen = TRUE,
+		Packaged = TRUE,
+		HungerChange = -5,
+		Calories = 155,
+		Carbohydrates = 14.12,
+		Lipids = 5.48,
+		Proteins = 4.34,
+		WorldStaticModel = SunflowerSeeds,
+	}
+
+	item NWOPoppies
+	{
+		DisplayName = Desert Poppies,
+		DisplayCategory = NWOFlowers,
+		Type = Normal,
+		Weight = 0.1,
+		Icon = NWO_PoppyFlowers,
+		WorldStaticModel = Poppies_Ground,
+	}
+
+	item NWOPeyota
+	{
+		DisplayName = Peyota Button,
+		DisplayCategory = FirstAid,
+		Type = Food,
+		Weight = 0.1,
+		Icon = NWO_PeyotaButton,
+		Spice = true,
+		FoodType = NoExplicit,
+		HungerChange = -2,
+		Calories = 27,
+		Carbohydrates = 7,
+		Lipids = 0,
+		OnEat = OnEat_PeyotaOneShot,
+		Proteins = 1,
+		WorldStaticModel = SunflowerSeeds,
+	}
+
+	item NWOSunflower
+	{
+		DisplayName = Sunflower Head,
+		DisplayCategory = NWOFlowers,
+		Type = Normal,
+		Weight = 0.1,
+		Icon = NWO_SunflowerHead,
+		WorldStaticModel = SunflowerHead_Ground,
+	}
+
+	item NWOPoppiesPods
+	{
+		DisplayName = Poppy Pods,
+		DisplayCategory = NWODrugs,
+		Type = Food,
+		Weight = 0.1,
+		HungerChange = -1,
+		Calories = 1,
+		PainReduction = 20,
+		FoodType = Herb,
+		Tooltip = Tooltip_NWOPoppyPods,
+		ReduceFoodSickness = -15,
+		Icon = NWO_PoppySeeds,
+		WorldStaticModel = SunflowerSeeds,
+	}
+
+	item NWOCoyoteTobacco
+	{
+		DisplayName = Coyote Tobacco Leaves,
+		DisplayCategory = NWODrugs,
+		Type = Food,
+		Weight = 0.1,
+		PainReduction = 20,
+		Tooltip = Tooltip_NWOCoyoteTobacco,
+		ReduceFoodSickness = -5,
+		Icon = NWO_Tobacco,
+		WorldStaticModel = NWOTobacco_Ground,
+	}
+
+	item NWOThornstalk
+	{
+		DisplayName = Thornstalk,
+		DisplayCategory = NWODrugs,
+		Type = Normal,
+		Weight = 0.1,
+		Icon = NWO_Thornstalk,
+		WorldStaticModel = Thornstalk_Ground,
+	}
+
+	item NWOPepper
+	{
+		DisplayName = Pepper,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.2,
+		Icon = NWO_Pepper,
+		EvolvedRecipe = SapphCooking.FoccaciaPan:8;SapphCooking.PanPaellaEvolved:8;SapphCooking.CrabRangoonEvolved:4;SapphCooking.Saucepan_MacandCheese:8;SapphCooking.CalzoneEvolved:8;SapphCooking.PierogiEvolved:8;SapphCooking.BRicePan:8;SapphCooking.ABRicePan:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8;SapphCooking.RisottoEvolved:8;SapphCooking.PastelEvolved:8;SapphCooking.CheeseSteakEvolved:8;SapphCooking.SaucepanStewEvolved:8;SapphCooking.WokCacioePepe:6;SapphCooking.CoxinhaEvolved:6;SapphCooking.LettuceWrapEvolved:8;SapphCooking.BlenderPuree:8;SapphCooking.CrepesEvolved:8;SapphCooking.FlatbreadEvolved:8;SapphCooking.WokRoastVeg:8;SapphCooking.HR1:8;SapphCooking.HR2:8;SapphCooking.HR3:8;SapphCooking.HR4:8;SapphCooking.SpaguettiEvolved:8;SapphCooking.InstantNoodles:8;SapphCooking.FryingPanwithFriedRice:8;SapphCooking.SpringrollEvolved:8;SapphCooking.PoutineEvolved:8;SapphCooking.CevicheEvolved:8;SapphCooking.SausageEvolved:8;SapphCooking.DumplingsEvolved:8;SapphCooking.StockEvolved:8;SapphCooking.HotdogSandwich:8;SapphCooking.HotdogEvolved:8;SapphCooking.SushiEvolved:8;SapphCooking.YakisobaEvolved:8;SapphCooking.RatatouilleEvolved:8;SapphCooking.LasagnaEvolved:8;SapphCooking.SkewersInsect:8;SapphCooking.SkewersVegetable:8;SapphCooking.SkewersMeat:8;Pizza:10;Burger:10;Omelette:10;Stir fry Griddle Pan:10;Stir fry:10;Stew:10;Pie:10;Soup:10;Sandwich:10;Sandwich Baguette:10;Salad:10;Roasted Vegetables:10;RicePot:10;RicePan:10;PastaPot:10;PastaPan:10,
+		FoodType = Vegetables,
+		DaysFresh = 8,
+		DaysTotallyRotten = 20,
+		HungerChange = -8,
+		ThirstChange = -2,
+		Calories = 30,
+		Carbohydrates = 7,
+		Lipids = 0,
+		Proteins = 1,
+		StaticModel = RoundFood_Red,
+		WorldStaticModel = NWOPepper_Ground,
+	}
+
+}

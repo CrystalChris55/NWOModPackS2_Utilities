@@ -1,0 +1,135 @@
+ module NWOFarming {
+    imports { Base }
+
+    model NWOPacket_Ground {
+        mesh		= WorldItems/SeedPacket,
+        texture		= WorldItems/NWOGenericPacket,
+        scale		= 0.4,
+    }
+
+    model SugarBeet_Ground
+    {
+        mesh = WorldItems/SugarBeet,
+        texture	= WorldItems/SugarBeet,
+        scale = 0.1,
+    }
+
+    model SugarBeet_GroundRotten
+    {
+        mesh = WorldItems/SugarBeet,
+        scale = 0.1,
+    }
+
+    model Agave_Ground
+	{
+		mesh = WorldItems/Agave,
+        texture = WorldItems/Pineapple,
+        scale = 0.003,
+	}
+
+    model Aloa_Ground
+	{
+		mesh = WorldItems/Aloa,
+        texture		= WorldItems/Aloa,
+        scale = 0.00005,
+	}
+
+    model Aloacream_Ground
+	{
+		mesh = WorldItems/Aloacream,
+        texture		= WorldItems/Aloacream,
+        scale = 0.005,
+	}
+
+    model Horsenettle_Ground
+	{
+		mesh = WorldItems/Violets,
+		texture = WorldItems/Horsenettle,
+		scale = 0.6,
+	}
+
+    model Poultice_Ground
+	{
+		mesh = WorldItems/Poultice,
+		texture = WorldItems/Poultice,
+		scale = 0.005,
+	}
+
+    model Pricklypear_Ground
+	{
+		mesh = WorldItems/PricklyPear,
+		texture = WorldItems/PricklyPear,
+		scale = 0.001,
+	}
+
+    model BarrelCactus_Ground
+	{
+		mesh = WorldItems/PricklyPear,
+		texture = WorldItems/BarrelCactus,
+		scale = 0.001,
+	}
+
+    model BananaYucca_Ground
+	{
+		mesh = WorldItems/BananaYucca,
+		texture = WorldItems/BananaYucca,
+		scale = 0.0003,
+	}
+
+    model Pintobeans_Ground
+	{
+		mesh = WorldItems/Peapods,
+		texture = WorldItems/Peapods2,
+		scale = 0.1,
+	}
+
+    model Honeypod_Ground
+	{
+		mesh = WorldItems/Peapods,
+		texture = WorldItems/Peapods,
+		scale = 0.1,
+	}
+
+     model Sunblister_Ground
+	{
+		mesh = WorldItems/Sunblister,
+		texture = WorldItems/Sunblister,
+		scale = 0.1,
+	}
+
+    model Poppies_Ground
+	{
+		mesh = WorldItems/Poppies,
+		texture = WorldItems/Poppies,
+		scale = 0.1,
+	}
+
+    model Thornstalk_Ground
+	{
+		mesh = WorldItems/Thornstalk,
+		texture = WorldItems/Thornstalk,
+		scale = 0.1,
+	}
+
+    model NWOPepper_Ground
+	{
+		mesh = WorldItems/NWOPepper,
+		texture = WorldItems/NWOPepper,
+        0.7
+	}
+
+    model NWOTobacco_Ground
+	{
+		mesh = WorldItems/NWOTobaccoLeaf,
+		texture = WorldItems/NWOTobaccoLeaf,
+		scale = 0.1,
+	}
+
+    model SunflowerHead_Ground
+	{
+		mesh = WorldItems/SunflowerHead,
+		texture = WorldItems/SunflowerHead,
+		scale = 0.1,
+	}
+
+ }

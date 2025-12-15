@@ -1,0 +1,63 @@
+module DLM
+{
+    imports
+    {
+   	 Base,
+    }
+
+    recipe This is a 1$ Bill
+    {
+        1Dollar=1,
+
+        Result:1Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 2$ Bill
+    {
+        2Dollar=1,
+
+        Result:2Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 5$ Bill
+    {
+        5Dollar=1,
+
+        Result:5Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 10$ Bill
+    {
+        10Dollar=1,
+
+        Result:10Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 20$ Bill
+    {
+        20Dollar=1,
+
+        Result:20Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 50$ Bill
+    {
+        50Dollar=1,
+
+        Result:50Dollar,
+        Time:1.0,
+    }	
+
+    recipe This is a 100$ Bill
+    {
+        100Dollar=1,
+
+        Result:100Dollar,
+        Time:1.0,
+    }	
+}

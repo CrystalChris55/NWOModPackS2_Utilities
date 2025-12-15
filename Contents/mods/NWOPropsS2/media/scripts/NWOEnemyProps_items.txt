@@ -1,0 +1,398 @@
+module NWOPropsS2 {
+    imports
+    {
+        Base
+    }
+
+	item NWOGrunt01Fight
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt01 Fight,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt01Fight,
+}
+
+	item NWOGrunt01FightAlt
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt01 Fight Alt,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt01FightAlt,
+}
+
+	item NWOGrunt01Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt01 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt01Idle,
+}
+
+	item NWOGrunt02Fight
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt02 Fight,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt02Fight,
+}
+
+	item NWOGrunt02FightAlt
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt02 Fight Alt,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt02FightAlt,
+}
+
+	item NWOGrunt02Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt02 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt02Idle,
+}
+
+	item NWOGrunt03Fight
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt03 Fight,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt03Fight,
+}
+
+	item NWOGrunt03FightAlt
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt03 Fight Alt,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt03FightAlt,
+}
+
+	item NWOGrunt04Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt04 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt04Attack,
+}
+
+	item NWOGrunt04Idle
+	{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt04 Idle,
+		Weight = 35.0,
+		Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt04Idle,
+	}
+
+	item NWOGrunt10FAttack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt10 FAttack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt10FAttack,
+}
+
+	item NWOGrunt10FIdlefbx
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt10 FIdlefbx,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt10FIdlefbx,
+}
+
+	item NWOGrunt10MAttack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt10 MAttack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt10MAttack,
+}
+
+	item NWOGrunt10MIdlefbx
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt10 MIdlefbx,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt10MIdlefbx,
+}
+
+	item NWOGrunt14FAttack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt14 FAttack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt14FAttack,
+}
+
+	item NWOGrunt14FIdle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt14 FIdle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt14FIdle,
+}
+
+	item NWOGrunt14MAttack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt14 MAttack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt14MAttack,
+}
+
+	item NWOGrunt14MIdle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt14 MIdle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt14MIdle,
+}
+
+	item NWOGrunt15Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt15 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt15Attack,
+}
+
+	item NWOGrunt15Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt15 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt15Idle,
+}
+
+	item NWOGrunt16Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt16 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt16Attack,
+}
+
+	item NWOGrunt16Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt16 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt16Idle,
+}
+
+	item NWOGrunt17Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt17 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt17Attack,
+}
+
+	item NWOGrunt17Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt17 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt17Idle,
+}
+
+	item NWOGrunt18Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt18 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt18Idle,
+}
+
+	item NWOGrunt19Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt19 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt19Attack,
+}
+
+	item NWOGrunt19Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt19 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt19Idle,
+}
+
+	item NWOGrunt20Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt20 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt20Attack,
+}
+
+	item NWOGrunt20Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt20 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt20Idle,
+}
+
+	item NWOGrunt05Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt05 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt05Attack,
+}
+
+	item NWOGrunt05AttackAlt
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt05 Attack Alt,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt05AttackAlt,
+}
+
+	item NWOGrunt05Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt05 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt05Idle,
+}
+
+	item NWOGrunt06Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt06 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt06Idle,
+}
+
+	item NWOGrunt07Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt07 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt07Idle,
+}
+
+	item NWOGrunt08Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt08 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt08Attack,
+}
+
+	item NWOGrunt08AttackAlt
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt08 Attack Alt,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt08AttackAlt,
+}
+
+	item NWOGrunt08Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt08 Idle,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt08Idle,
+}
+
+	item NWOGrunt09Attack
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt09 Attack,
+		Weight = 35.0,
+Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt09Attack,
+}
+
+	item NWOGrunt09Idle
+{
+		DisplayCategory = NWOProps,
+		DisplayName = Grunt09 Idle,
+		Weight = 35.0,
+		Type = Normal,
+		Icon	=	Steak,
+		WorldStaticModel = NWOGrunt09Idle,
+}
+
+
+}

@@ -1,0 +1,613 @@
+module NWOAnimalProps {
+
+model NWO_Australien_idle
+{
+    mesh = WorldItems/NWO_Australien_idle,
+    texture = WorldItems/NWO_Australien,
+    scale = 1,
+}
+
+model NWO_Australien_idle2
+{
+    mesh = WorldItems/NWO_Australien_idle,
+    texture = WorldItems/NWO_Australien2,
+    scale = 1,
+}
+
+model NWO_Australien_lay
+{
+    mesh = WorldItems/NWO_Australien_lay,
+    texture = WorldItems/NWO_Australien,
+    scale = 1,
+}
+
+model NWO_Australien_lay2
+{
+    mesh = WorldItems/NWO_Australien_lay,
+    texture = WorldItems/NWO_Australien2,
+    scale = 1,
+}
+
+model NWO_Australien_sit
+{
+    mesh = WorldItems/NWO_Australien_sit,
+    texture = WorldItems/NWO_Australien,
+    scale = 0.01,
+}
+
+model NWO_Australien_sit2
+{
+    mesh = WorldItems/NWO_Australien_sit,
+    texture = WorldItems/NWO_Australien2,
+    scale = 0.01,
+}
+
+model NWO_Bernard_idle
+{
+    mesh = WorldItems/NWO_Bernard_idle,
+    texture = WorldItems/NWO_Bernard,
+    scale = 1,
+}
+
+model NWO_Bernard_lay
+{
+    mesh = WorldItems/NWO_Bernard_lay,
+    texture = WorldItems/NWO_Bernard,
+    scale = 1,
+}
+
+model NWO_Bernard_sit
+{
+    mesh = WorldItems/NWO_Bernard_sit,
+    texture = WorldItems/NWO_Bernard,
+    scale = 1,
+}
+
+model NWO_Bernese_idle
+{
+    mesh = WorldItems/NWO_Bernese_idle,
+    texture = WorldItems/NWO_Bernese,
+    scale = 1,
+}
+
+model NWO_Bernese_lay
+{
+    mesh = WorldItems/NWO_Bernese_lay,
+    texture = WorldItems/NWO_Bernese,
+    scale = 1,
+}
+
+model NWO_Bernese_sit
+{
+    mesh = WorldItems/NWO_Bernese_sit,
+    texture = WorldItems/NWO_Bernese,
+    scale = 1,
+}
+
+model NWO_Bloodhound_idle
+{
+    mesh = WorldItems/NWO_Bloodhound_idle,
+    texture = WorldItems/NWO_Bloodhound,
+    scale = 1,
+}
+
+model NWO_Bloodhound_lay
+{
+    mesh = WorldItems/NWO_Bloodhound_lay,
+    texture = WorldItems/NWO_Bloodhound,
+    scale = 1,
+}
+
+model NWO_Bloodhound_sit
+{
+    mesh = WorldItems/NWO_Bloodhound_sit,
+    texture = WorldItems/NWO_Bloodhound,
+    scale = 1,
+}
+
+model NWO_BorderCollie_idle
+{
+    mesh = WorldItems/NWO_BorderCollie_idle,
+    texture = WorldItems/NWO_Border,
+    scale = 1,
+}
+
+model NWO_BorderCollie_lay
+{
+    mesh = WorldItems/NWO_BorderCollie_lay,
+    texture = WorldItems/NWO_Border,
+    scale = 1,
+}
+
+model NWO_BorderCollie_sit
+{
+    mesh = WorldItems/NWO_BorderCollie_sit,
+    texture = WorldItems/NWO_Border,
+    scale = 1,
+}
+
+model NWO_Boxer_idle
+{
+    mesh = WorldItems/NWO_Boxer_idle,
+    texture = WorldItems/NWO_Boxer,
+    scale = 1,
+}
+
+model NWO_Boxer_lay
+{
+    mesh = WorldItems/NWO_Boxer_lay,
+    texture = WorldItems/NWO_Boxer,
+    scale = 1,
+}
+
+model NWO_Boxer_sit
+{
+    mesh = WorldItems/NWO_Boxer_sit,
+    texture = WorldItems/NWO_Boxer,
+    scale = 1,
+}
+
+model NWO_Dalmatiner_idle
+{
+    mesh = WorldItems/NWO_Dalmatiner_idle,
+    texture = WorldItems/NWO_Dalmatiner,
+    scale = 1,
+}
+
+model NWO_Dalmatiner_lay
+{
+    mesh = WorldItems/NWO_Dalmatiner_lay,
+    texture = WorldItems/NWO_Dalmatiner,
+    scale = 1,
+}
+
+model NWO_Dalmatiner_sit
+{
+    mesh = WorldItems/NWO_Dalmatiner_sit,
+    texture = WorldItems/NWO_Dalmatiner,
+    scale = 1,
+}
+
+model NWO_Dane_idle
+{
+    mesh = WorldItems/NWO_Dane_idle,
+    texture = WorldItems/NWO_Dane,
+    scale = 1,
+}
+
+model NWO_Dane_idle2
+{
+    mesh = WorldItems/NWO_Dane_idle,
+    texture = WorldItems/NWO_Dane2,
+    scale = 1,
+}
+
+model NWO_Dane_idle3
+{
+    mesh = WorldItems/NWO_Dane_idle,
+    texture = WorldItems/NWO_Dane3,
+    scale = 1,
+}
+
+model NWO_Dane_lay
+{
+    mesh = WorldItems/NWO_Dane_lay,
+    texture = WorldItems/NWO_Dane,
+    scale = 1,
+}
+
+model NWO_Dane_lay2
+{
+    mesh = WorldItems/NWO_Dane_lay,
+    texture = WorldItems/NWO_Dane2,
+    scale = 1,
+}
+
+model NWO_Dane_lay3
+{
+    mesh = WorldItems/NWO_Dane_lay,
+    texture = WorldItems/NWO_Dane3,
+    scale = 1,
+}
+
+model NWO_Dane_sit
+{
+    mesh = WorldItems/NWO_Dane_sit,
+    texture = WorldItems/NWO_Dane,
+    scale = 1,
+}
+
+model NWO_Dane_sit2
+{
+    mesh = WorldItems/NWO_Dane_sit,
+    texture = WorldItems/NWO_Dane2,
+    scale = 1,
+}
+
+model NWO_Dane_sit3
+{
+    mesh = WorldItems/NWO_Dane_sit,
+    texture = WorldItems/NWO_Dane3,
+    scale = 1,
+}
+
+model NWO_Dobermann_idle
+{
+    mesh = WorldItems/NWO_Dobermann_idle,
+    texture = WorldItems/NWO_Doberman,
+    scale = 1,
+}
+
+model NWO_Dobermann_lay
+{
+    mesh = WorldItems/NWO_Dobermann_lay,
+    texture = WorldItems/NWO_Doberman,
+    scale = 1,
+}
+
+model NWO_Dobermann_sit
+{
+    mesh = WorldItems/NWO_Dobermann_sit,
+    texture = WorldItems/NWO_Doberman,
+    scale = 1,
+}
+
+model NWO_DogoArgentina_idle
+{
+    mesh = WorldItems/NWO_DogoArgentina_idle,
+    texture = WorldItems/NWO_DogoArgentina,
+    scale = 1,
+}
+
+model NWO_DogoArgentina_lay
+{
+    mesh = WorldItems/NWO_DogoArgentina_lay,
+    texture = WorldItems/NWO_DogoArgentina,
+    scale = 1,
+}
+
+model NWO_DogoArgentina_sit
+{
+    mesh = WorldItems/NWO_DogoArgentina_sit,
+    texture = WorldItems/NWO_DogoArgentina,
+    scale = 1,
+}
+
+model NWO_Dogue_idle
+{
+    mesh = WorldItems/NWO_Dogue_idle,
+    texture = WorldItems/NWO_Dogue,
+    scale = 1,
+}
+
+model NWO_Dogue_lay
+{
+    mesh = WorldItems/NWO_Dogue_lay,
+    texture = WorldItems/NWO_Dogue,
+    scale = 1,
+}
+
+model NWO_Dogue_sit
+{
+    mesh = WorldItems/NWO_Dogue_sit,
+    texture = WorldItems/NWO_Dogue,
+    scale = 1,
+}
+
+model NWO_EnglishPointer_idle
+{
+    mesh = WorldItems/NWO_EnglishPointer_idle,
+    texture = WorldItems/NWO_Englishpointer,
+    scale = 1,
+}
+
+model NWO_EnglishPointer_lay
+{
+    mesh = WorldItems/NWO_EnglishPointer_lay,
+    texture = WorldItems/NWO_Englishpointer,
+    scale = 1,
+}
+
+model NWO_EnglishPointer_sit
+{
+    mesh = WorldItems/NWO_EnglishPointer_sit,
+    texture = WorldItems/NWO_Englishpointer,
+    scale = 1,
+}
+
+model NWO_GermanPointer_idle
+{
+    mesh = WorldItems/NWO_GermanPointer_idle,
+    texture = WorldItems/NWO_GermanPointer,
+    scale = 1,
+}
+
+model NWO_GermanPointer_lay
+{
+    mesh = WorldItems/NWO_GermanPointer_lay,
+    texture = WorldItems/NWO_GermanPointer,
+    scale = 1,
+}
+
+model NWO_GermanPointer_sit
+{
+    mesh = WorldItems/NWO_GermanPointer_sit,
+    texture = WorldItems/NWO_GermanPointer,
+    scale = 1,
+}
+
+model NWO_GermanShepherd_idle
+{
+    mesh = WorldItems/NWO_GermanShepherd_idle,
+    texture = WorldItems/NWO_GermanShep,
+    scale = 1,
+}
+
+model NWO_GermanShepherd_lay
+{
+    mesh = WorldItems/NWO_GermanShepherd_lay,
+    texture = WorldItems/NWO_GermanShep,
+    scale = 1,
+}
+
+model NWO_GermanShepherd_sit
+{
+    mesh = WorldItems/NWO_GermanShepherd_sit,
+    texture = WorldItems/NWO_GermanShep,
+    scale = 1,
+}
+
+model NWO_Golden_idle
+{
+    mesh = WorldItems/NWO_Golden_idle,
+    texture = WorldItems/NWO_Golden,
+    scale = 1,
+}
+
+model NWO_Golden_idle2
+{
+    mesh = WorldItems/NWO_Golden_idle,
+    texture = WorldItems/NWO_Golden2,
+    scale = 1,
+}
+
+model NWO_Golden_lay
+{
+    mesh = WorldItems/NWO_Golden_lay,
+    texture = WorldItems/NWO_Golden,
+    scale = 1,
+}
+
+model NWO_Golden_lay2
+{
+    mesh = WorldItems/NWO_Golden_lay,
+    texture = WorldItems/NWO_Golden2,
+    scale = 1,
+}
+
+model NWO_Golden_sit
+{
+    mesh = WorldItems/NWO_Golden_sit,
+    texture = WorldItems/NWO_Golden,
+    scale = 0.01,
+}
+
+model NWO_Golden_sit2
+{
+    mesh = WorldItems/NWO_Golden_sit,
+    texture = WorldItems/NWO_Golden2,
+    scale = 0.01,
+}
+
+model NWO_Great_idle
+{
+    mesh = WorldItems/NWO_Great_idle,
+    texture = WorldItems/NWO_Great,
+    scale = 1,
+}
+
+model NWO_Great_lay
+{
+    mesh = WorldItems/NWO_Great_lay,
+    texture = WorldItems/NWO_Great,
+    scale = 1,
+}
+
+model NWO_Great_sit
+{
+    mesh = WorldItems/NWO_Great_sit,
+    texture = WorldItems/NWO_Great,
+    scale = 1,
+}
+
+model NWO_Husky_idle
+{
+    mesh = WorldItems/NWO_Husky_idle,
+    texture = WorldItems/NWO_Husky,
+    scale = 1,
+}
+
+model NWO_Husky_idle2
+{
+    mesh = WorldItems/NWO_Husky_idle,
+    texture = WorldItems/NWO_Husky2,
+    scale = 1,
+}
+
+model NWO_Husky_idle3
+{
+    mesh = WorldItems/NWO_Husky_idle,
+    texture = WorldItems/NWO_Husky3,
+    scale = 1,
+}
+
+model NWO_Husky_lay
+{
+    mesh = WorldItems/NWO_Husky_lay,
+    texture = WorldItems/NWO_Husky,
+    scale = 1,
+}
+
+model NWO_Husky_lay2
+{
+    mesh = WorldItems/NWO_Husky_lay,
+    texture = WorldItems/NWO_Husky2,
+    scale = 1,
+}
+
+model NWO_Husky_lay3
+{
+    mesh = WorldItems/NWO_Husky_lay,
+    texture = WorldItems/NWO_Husky3,
+    scale = 1,
+}
+
+model NWO_Husky_sit
+{
+    mesh = WorldItems/NWO_Husky_sit,
+    texture = WorldItems/NWO_Husky,
+    scale = 1,
+}
+
+model NWO_Husky_sit2
+{
+    mesh = WorldItems/NWO_Husky_sit,
+    texture = WorldItems/NWO_Husky2,
+    scale = 1,
+}
+
+model NWO_Husky_sit3
+{
+    mesh = WorldItems/NWO_Husky_sit,
+    texture = WorldItems/NWO_Husky3,
+    scale = 1,
+}
+
+model NWO_Labrador_idle
+{
+    mesh = WorldItems/NWO_Labrador_idle,
+    texture = WorldItems/NWO_Labrador,
+    scale = 1,
+}
+
+model NWO_Labrador_lay
+{
+    mesh = WorldItems/NWO_Labrador_lay,
+    texture = WorldItems/NWO_Labrador,
+    scale = 1,
+}
+
+model NWO_Labrador_sit
+{
+    mesh = WorldItems/NWO_Labrador_sit,
+    texture = WorldItems/NWO_Labrador,
+    scale = 1,
+}
+
+model NWO_Mastiff_idle
+{
+    mesh = WorldItems/NWO_Mastiff_idle,
+    texture = WorldItems/NWO_Mastiff,
+    scale = 1,
+}
+
+model NWO_Mastiff_lay
+{
+    mesh = WorldItems/NWO_Mastiff_lay,
+    texture = WorldItems/NWO_Mastiff,
+    scale = 1,
+}
+
+model NWO_Mastiff_sit
+{
+    mesh = WorldItems/NWO_Mastiff_sit,
+    texture = WorldItems/NWO_Mastiff,
+    scale = 1,
+}
+
+model NWO_Pitbull_idle
+{
+    mesh = WorldItems/NWO_Pitbull_idle,
+    texture = WorldItems/NWO_Pitbull,
+    scale = 1,
+}
+
+model NWO_Pitbull_idle2
+{
+    mesh = WorldItems/NWO_Pitbull_idle,
+    texture = WorldItems/NWO_Pitbull2,
+    scale = 1,
+}
+
+model NWO_Pitbull_lay
+{
+    mesh = WorldItems/NWO_Pitbull_lay,
+    texture = WorldItems/NWO_Pitbull,
+    scale = 1,
+}
+
+model NWO_Pitbull_lay2
+{
+    mesh = WorldItems/NWO_Pitbull_lay,
+    texture = WorldItems/NWO_Pitbull2,
+    scale = 1,
+}
+
+model NWO_Pitbull_sit
+{
+    mesh = WorldItems/NWO_Pitbull_sit,
+    texture = WorldItems/NWO_Pitbull,
+    scale = 1,
+}
+
+model NWO_Pitbull_sit2
+{
+    mesh = WorldItems/NWO_Pitbull_sit,
+    texture = WorldItems/NWO_Pitbull2,
+    scale = 1,
+}
+
+model NWO_Rhodesian_idle
+{
+    mesh = WorldItems/NWO_Rhodesian_idle,
+    texture = WorldItems/NWO_Rhodesian,
+    scale = 1,
+}
+
+model NWO_Rhodesian_lay
+{
+    mesh = WorldItems/NWO_Rhodesian_lay,
+    texture = WorldItems/NWO_Rhodesian,
+    scale = 1,
+}
+
+model NWO_Rhodesian_sit
+{
+    mesh = WorldItems/NWO_Rhodesian_sit,
+    texture = WorldItems/NWO_Rhodesian,
+    scale = 1,
+}
+
+model NWO_Rottweiler_idle
+{
+    mesh = WorldItems/NWO_Rottweiler_idle,
+    texture = WorldItems/NWO_Rottweiler,
+    scale = 1,
+}
+
+model NWO_Rottweiler_lay
+{
+    mesh = WorldItems/NWO_Rottweiler_lay,
+    texture = WorldItems/NWO_Rottweiler,
+    scale = 1,
+}
+
+model NWO_Rottweiler_sit
+{
+    mesh = WorldItems/NWO_Rottweiler_sit,
+    texture = WorldItems/NWO_Rottweiler,
+    scale = 1,
+}
+
+
+}

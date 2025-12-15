@@ -1,0 +1,138 @@
+module NWOFarming {
+    imports { Base }
+
+    recipe Make Corn Flour
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        Corn=5,
+        SkillRequired 		: Cooking=4,
+
+        Result:Cornflour,   
+        Time:60.0,
+        Category:Cooking,
+        OnGiveXP:Recipe.OnGiveXP.Cooking3,
+    }
+
+    recipe Make Pepper
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOPepper=5,
+        SkillRequired 		: Cooking=4,
+
+        Result:Pepper,   
+        Time:60.0,
+        Category:Cooking,
+        OnGiveXP:Recipe.OnGiveXP.Cooking3,
+    }
+
+    recipe Make Sugar
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOSugarBeet=5,
+        SkillRequired 		: Cooking=4,
+
+        Result:Sugar,   
+        Time:60.0,
+        Category:Cooking,
+        OnGiveXP:Recipe.OnGiveXP.Cooking3,
+    }
+
+    recipe Make Flour
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOThornstalk=5,
+		SkillRequired 		: Cooking=4,
+        Result:Flour,
+        Time:60.0,
+        Category:Cooking,
+        OnGiveXP:Recipe.OnGiveXP.Cooking3,
+    }
+
+    recipe Place Agave in Saucepan
+	{
+		Agave;10,
+		destroy WaterSaucepan,
+        SkillRequired 		: Cooking=6,
+		Result 		: WaterSaucepanAgave,
+		Time 		: 50.0,
+		Category 	: Cooking,
+		OnGiveXP 	: Recipe.OnGiveXP.None,
+	}
+
+    recipe Bottle Agave Syrup
+	{
+		WaterSaucepanAgave,
+        WineEmpty2/WineEmpty/BeerEmpty/WhiskeyEmpty,
+		Result 		: NWOAgaveSyrup,
+		Time 		: 80.0,
+		Category 		: Cooking,
+		OnCanPerform: Recipe.OnCanPerform.CheckCooking,
+		OnGiveXP 		: Recipe.OnGiveXP.None,
+	}
+
+    recipe Make Aloe Vera Cream
+	{
+		NWOAloa=3,
+        [Recipe.GetItemTypes.BakingFat];2,
+        SkillRequired 		: Cooking=4,
+        keep MortarPestle,
+		Result 		: NWOAloaCream,
+		Time 		: 80.0,
+		Category 		: Cooking,
+		OnGiveXP 		: Recipe.OnGiveXP.None,
+	}
+
+    recipe Make Ash Cap Poultice
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOAshcap=5,
+
+        Result:NWOAshCapPoultice,
+        Time:60.0,
+        Category:Health,
+    }
+
+    recipe Make Sunblister Poultice
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOSunblister=5,
+
+        Result:NWOSunblisterPoultice,
+        Time:60.0,
+        Category:Health,
+    }
+
+    recipe Make Barrel Cactus Poultice
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOBarrelCactus=5,
+
+        Result:NWOBarrelCactusPoultice,
+        Time:60.0,
+        Category:Health,
+    }
+
+    recipe Make Gritroot Poultice
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOGritroot=5,
+
+        Result:NWOGritrootPoultice,
+        Time:60.0,
+        Category:Health,
+    }
+
+    recipe Mix Poultices
+    {
+        keep [Recipe.GetItemTypes.MortarPestle],
+        NWOAshCapPoultice,
+        NWOBarrelCactusPoultice,
+        NWOSunblisterPoultice,
+        NWOGritrootPoultice,
+        
+        Result:NWOMixPoultice,
+        Time:60.0,
+        Category:Health,
+    }
+
+}

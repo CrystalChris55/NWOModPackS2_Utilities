@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_FemaleModel>Static\Clothes\TTRP_Valentina_Earring</m_FemaleModel>
+	<m_MaleModel>Static\Clothes\TTRP_Valentina_Earring</m_MaleModel>
+	<m_GUID>NWO-ICE-C00000-000000000001</m_GUID>
+	<m_Static>true</m_Static>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone>Bip01_Head</m_AttachBone>
+	<m_MasksFolder>none</m_MasksFolder>
+	<textureChoices>Clothes/TTRP_Valentina_Earring</textureChoices>
+</clothingItem>

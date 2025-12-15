@@ -1,0 +1,24 @@
+Sandbox_EN = {
+	Sandbox_NWODice_NWODiceOptions = "NWODice Options"
+
+	Sandbox_NWODice_FastCoagulationBleedingReduction = "Fast Coagulation Bleeding Reduction"
+	Sandbox_NWODice_FastCoagulationBleedingReduction_tooltip = "How much bleeding time is reduced per player update when the player has Fast Coagulation trait."
+
+	Sandbox_NWODice_HeavyLifterWeightIncrease = "Heavy Lifter Weight Increase"
+	Sandbox_NWODice_HeavyLifterWeightIncrease_tooltip = "Percentage increase to base carry weight when the player has the Heavy Lifter trait."
+
+	Sandbox_NWODice_DiceCooldown = "Dice Cooldown"
+	Sandbox_NWODice_DiceCooldown_tooltip = "Cooldown in real life miliseconds for dice buttons."
+
+	Sandbox_NWODice_ToggleCooldown = "Toggle Buttons Cooldown"
+	Sandbox_NWODice_ToggleCooldown_tooltip = "Cooldown in real life miliseconds for toggle buttons."
+
+	Sandbox_NWODice_DeathInjuryCooldown = "Death/Injury Cooldown"
+	Sandbox_NWODice_DeathInjuryCooldown_tooltip = "Cooldown in real life miliseconds for death/injury buttons."
+
+	Sandbox_NWODice_ArmourHPCooldown = "Armour/HP Cooldown"
+	Sandbox_NWODice_ArmourHPCooldown_tooltip = "Cooldown in real life miliseconds for armour/hp buttons."
+
+	Sandbox_NWODice_EndTurnCooldown = "End Turn Cooldown"
+	Sandbox_NWODice_EndTurnCooldown_tooltip = "Cooldown in real life miliseconds for end turn button."
+}

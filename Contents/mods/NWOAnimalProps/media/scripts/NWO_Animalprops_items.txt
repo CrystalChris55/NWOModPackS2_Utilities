@@ -1,0 +1,892 @@
+module NWOAnimalProps {
+
+item NWO_Barn_Owl
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Barn Owl,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Barn_Owl,
+}
+
+item NWO_Barn_Owl_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Barn Owl Chick,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Barn_Owl_Baby,
+}
+
+item NWO_Bighorn
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Bighorn Sheep,
+    Icon = NWO_Bighorn,
+    WorldStaticModel = NWO_Bighorn,
+}
+
+item NWO_Bighorn_Baby_Fbx
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Bighorn Lamb,
+    Icon = NWO_Bighorn,
+    WorldStaticModel = NWO_Bighorn_Baby_Fbx,
+}
+
+item NWO_Bighorn_Fema
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Bighorn Ewe,
+    Icon = NWO_Bighorn,
+    WorldStaticModel = NWO_Bighorn_Fema,
+}
+
+item NWO_Bisonbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Bison Calf,
+    Icon = NWO_Bison,
+    WorldStaticModel = NWO_Bisonbaby,
+}
+
+item NWO_Bison_Female
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 20,
+    Type = Normal,
+    DisplayName = Bison Cow,
+    Icon = NWO_Bison,
+    WorldStaticModel = NWO_Bison_Female,
+}
+
+item NWO_Bisonmale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 22,
+    Type = Normal,
+    DisplayName = Bison Bull,
+    Icon = NWO_Bison,
+    WorldStaticModel = NWO_Bisonmale,
+}
+
+item NWO_Bob_Cat
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Bobcat,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Bob_Cat,
+}
+
+item NWO_Bob_Cat_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Bobcat Kitten,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Bob_Cat_Baby,
+}
+
+item NWO_Burr
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 1,
+    Type = Normal,
+    DisplayName = Burro,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Burr,
+}
+
+item NWO_Cali_Condor
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 10,
+    Type = Normal,
+    DisplayName = California Condor,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Cali_Condor,
+}
+
+item NWO_Chicken
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Fayoumi Hen,
+    Icon = NWO_ChickenF,
+    WorldStaticModel = NWO_Chicken,
+}
+
+item NWO_Chickenbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 2,
+    Type = Normal,
+    DisplayName = Fayoumi Chick,
+    Icon = NWO_Chic,
+    WorldStaticModel = NWO_Chickenbaby,
+}
+
+item NWO_Chickenm_Ale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Fayoumi Rooster,
+    Icon = NWO_Chicken,
+    WorldStaticModel = NWO_Chickenm_Ale,
+}
+
+item NWO_Cougar
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 9,
+    Type = Normal,
+    DisplayName = Cougar,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Cougar,
+}
+
+item NWO_Cougar2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 9,
+    Type = Normal,
+    DisplayName = Albino Cougar,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Cougar2,
+}
+
+item NWO_Cougar_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Cougar Kitten,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Cougar_Baby,
+}
+
+item NWO_Coyote
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Coyote,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote,
+}
+
+item NWO_Coyote2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Coyote,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote2,
+}
+
+item NWO_Coyote3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Coyote,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote3,
+}
+
+item NWO_Coyote4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Coyote,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote4,
+}
+
+item NWO_Coyote5
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Coyote,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote5,
+}
+
+item NWO_Coyote_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 4,
+    Type = Normal,
+    DisplayName = Coyote Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote_Baby,
+}
+
+item NWO_Coyote_Baby2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 4,
+    Type = Normal,
+    DisplayName = Coyote Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote_Baby2,
+}
+
+item NWO_Coyote_Baby3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 4,
+    Type = Normal,
+    DisplayName = Coyote Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote_Baby3,
+}
+
+item NWO_Coyote_Baby4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 4,
+    Type = Normal,
+    DisplayName = Coyote Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote_Baby4,
+}
+
+item NWO_Coyote_Baby5
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 4,
+    Type = Normal,
+    DisplayName = Coyote Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Coyote_Baby5,
+}
+
+item NWO_Crow
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Crow,
+    Icon = NWO_Crow,
+    WorldStaticModel = NWO_Crow,
+}
+
+item NWO_Deer_Mule_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Mule Deer Fawn,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mule_Baby,
+}
+
+item NWO_Deer_Mule_Baby2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Albino Mule Deer Fawn,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mule_Baby2,
+}
+
+item NWO_Deer_Mule_Baby3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Mule Deer Fawn,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mule_Baby3,
+}
+
+item NWO_Deer_Mule_Female
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Mule Deer Doe,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mule_Female,
+}
+
+item NWO_Deer_Mule_Female2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Albino Mule Deer Doe,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mule_Female2,
+}
+
+item NWO_Deer_Mulemale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Mule Deer Buck,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mulemale,
+}
+
+item NWO_Deer_Mulemale2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Albino Mule Deer Buck,
+    Icon = NWO_Deer,
+    WorldStaticModel = NWO_Deer_Mulemale2,
+}
+
+item NWO_Emu_Fe_Male
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Emu,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Emu_Fe_Male,
+}
+
+item NWO_Emu_Male
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Emu,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Emu_Male,
+}
+
+item NWO_Emu_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Emu Chick,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Emu_Baby,
+}
+
+item NWO_Groundsquirrel
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Ground Squirrel,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Groundsquirrel,
+}
+
+item NWO_Javelina
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Javelina,
+    Icon = NWO_Boar,
+    WorldStaticModel = NWO_Javelina,
+}
+
+item NWO_Javelina_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Javelina Piglet,
+    Icon = NWO_Boar,
+    WorldStaticModel = NWO_Javelina_Baby,
+}
+
+item NWO_Javelina_Female
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Javelina Sow,
+    Icon = NWO_Boar,
+    WorldStaticModel = NWO_Javelina_Female,
+}
+
+item NWO_Marmot
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Marmot,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Marmot,
+}
+
+item NWO_Marmot2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Standing Marmot,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Marmot2,
+}
+
+item NWO_Marmotbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 3,
+    Type = Normal,
+    DisplayName = Marmot Pup,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Marmotbaby,
+}
+
+item NWO_Nubianibex
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Nubian Ibex,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Nubianibex,
+}
+
+item NWO_Nubianibex_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Nubian Ibex Kid,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Nubianibex_Baby,
+}
+
+item NWO_Nubianibex_Female
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Nubian Ibex Doe,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Nubianibex_Female,
+}
+
+item NWO_Ostrich_Female
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Ostrich,
+    Icon = NWO_Ostrich,
+    WorldStaticModel = NWO_Ostrich_Female,
+}
+
+item NWO_Ostrichmale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Ostrich,
+    Icon = NWO_Ostrich,
+    WorldStaticModel = NWO_Ostrichmale,
+}
+
+item NWO_Ostrich_Baby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Ostrich Chick,
+    Icon = NWO_Ostrich,
+    WorldStaticModel = NWO_Ostrich_Baby,
+}
+
+item NWO_Porcupine
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 6,
+    Type = Normal,
+    DisplayName = Porcupine,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Porcupine,
+}
+
+item NWO_Pronghornbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 7,
+    Type = Normal,
+    DisplayName = Pronghorn Fawn,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Pronghornbaby,
+}
+
+item NWO_Pronghornfemale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 12,
+    Type = Normal,
+    DisplayName = Pronghorn Doe,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Pronghornfemale,
+}
+
+item NWO_Pronghornmale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 13,
+    Type = Normal,
+    DisplayName = Pronghorn Buck,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Pronghornmale,
+}
+
+item NWO_Quialbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 1,
+    Type = Normal,
+    DisplayName = Quail Chick,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Quialbaby,
+}
+
+item NWO_Quialfemale
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 2,
+    Type = Normal,
+    DisplayName = Quail Hen,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Quialfemale,
+}
+
+item NWO_Quial_Male
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 2,
+    Type = Normal,
+    DisplayName = Quail Rooster,
+    Icon = NWO_Animal_General,
+    WorldStaticModel = NWO_Quial_Male,
+}
+
+item NWO_Wolf_Angry
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Angry,
+}
+
+item NWO_Wolf_Angry2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Angry2,
+}
+
+item NWO_Wolf_Angry3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Angry3,
+}
+
+item NWO_Wolf_Angry4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Angry4,
+}
+
+item NWO_Wolf_Sit
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sit,
+}
+
+item NWO_Wolf_Sit2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sit2,
+}
+
+item NWO_Wolf_Sit3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sit3,
+}
+
+item NWO_Wolf_Sit4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sit4,
+}
+
+item NWO_Wolf_Sleeping
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sleeping,
+}
+
+item NWO_Wolf_Sleeping2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sleeping2,
+}
+
+item NWO_Wolf_Sleeping3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sleeping3,
+}
+
+item NWO_Wolf_Sleeping4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 8,
+    Type = Normal,
+    DisplayName = Gray Wolf,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Sleeping4,
+}
+
+
+item NWO_Wolf_Standing
+{
+	Type = Clothing,
+    DisplayCategory = NWOAnimals,
+	ClothingItem = NWO_Wolf,
+	BodyLocation = Animal,
+	Weight    =    5,
+    DisplayName    =    Gray Wolf,
+    CanHaveHoles = false,
+    Icon    =    NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Standing,
+	StaticModel = NWO_Wolf_Standing,
+}
+
+item NWO_Wolf_Standing2
+{
+	Type = Clothing,
+    DisplayCategory = NWOAnimals,
+	ClothingItem = NWO_Wolf2,
+	BodyLocation = Animal,
+	Weight    =    5,
+    DisplayName    =    Gray Wolf,
+    CanHaveHoles = false,
+    Icon    =    NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Standing2,
+	StaticModel = NWO_Wolf_Standing2,
+}
+
+
+item NWO_Wolf_Standing3
+{
+	Type = Clothing,
+    DisplayCategory = NWOAnimals,
+	ClothingItem = NWO_Wolf3,
+	BodyLocation = Animal,
+	Weight    =    5,
+    DisplayName    =    Gray Wolf,
+    CanHaveHoles = false,
+    Icon    =    NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Standing3,
+	StaticModel = NWO_Wolf_Standing3,
+}
+
+
+item NWO_Wolf_Standing4
+{
+	Type = Clothing,
+    DisplayCategory = NWOAnimals,
+	ClothingItem = NWO_Wolf4,
+	BodyLocation = Animal,
+	Weight    =    5,
+    DisplayName    =    Gray Wolf,
+    CanHaveHoles = false,
+    Icon    =    NWO_Wolf,
+    WorldStaticModel = NWO_Wolf_Standing4,
+	StaticModel = NWO_Wolf_Standing4,
+}
+
+item NWO_Wolfbaby
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Gray Wolf Pup,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolfbaby,
+}
+
+item NWO_Wolfbaby2
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Gray Wolf Pup,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolfbaby2,
+}
+
+item NWO_Wolfbaby3
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Gray Wolf Pup,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolfbaby3,
+}
+
+item NWO_Wolfbaby4
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Gray Wolf Pup,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolfbaby4,
+}
+
+item NWO_Wolfbaby5
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Gray Wolf Pup,
+    Icon = NWO_Wolf,
+    WorldStaticModel = NWO_Wolfbaby5,
+}
+
+item NWO_JackRabbit
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 5,
+    Type = Normal,
+    DisplayName = Jackrabbit,
+    Icon = NWO_Jackrabbit,
+    WorldStaticModel = NWO_JackRabbit,
+}
+
+item NWO_Rattlesnake
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 1,
+    Type = Normal,
+    DisplayName = Great Basin Rattlesnake,
+    Icon = NWO_Snake,
+    WorldStaticModel = NWO_Rattlesnake,
+}
+
+item NWO_Tarantula
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 0.1,
+    Type = Normal,
+    DisplayName = Desert Tarantula,
+    Icon = NWO_Tarantula,
+    WorldStaticModel = NWO_Tarantula,
+}
+
+item NWO_Mouse
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 0.1,
+    Type = Normal,
+    DisplayName = Kangaroo Rat,
+    Icon = NWO_Mouse,
+    WorldStaticModel = NWO_Mouse,
+}
+
+item NWO_DesertIguana
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 0.2,
+    Type = Normal,
+    DisplayName = Desert Iguana,
+    Icon = NWO_Iguana,
+    WorldStaticModel = NWO_DesertIguana,
+}
+
+item NWO_Gecko
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 0.2,
+    Type = Normal,
+    DisplayName = Utah Banded Gecko,
+    Icon = NWO_Gecko,
+    WorldStaticModel = NWO_Gecko,
+}
+
+item NWO_Scorpion
+{
+    DisplayCategory = NWOAnimals,
+    Weight = 0.5,
+    Type = Normal,
+    DisplayName = Giant Desert Hairy Scorpion,
+    Icon = NWO_Scorpion,
+    WorldStaticModel = NWO_Scorpion,
+}
+
+}

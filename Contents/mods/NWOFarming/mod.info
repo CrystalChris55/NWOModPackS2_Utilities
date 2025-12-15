@@ -1,0 +1,6 @@
+name=NWOFarming
+id=NWOFarming
+description=NWOFarming
+poster=poster.png
+pack=NWO_FarmingPlants
+tiledef=NWO_Farming 953

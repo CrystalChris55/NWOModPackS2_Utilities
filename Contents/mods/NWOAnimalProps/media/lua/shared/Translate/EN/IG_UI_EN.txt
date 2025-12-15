@@ -1,0 +1,4 @@
+IG_UI_EN = {
+    IGUI_ItemCat_NWOAnimals = "Desert Animals",
+    IGUI_ItemCat_NWODogs = "Dogs",
+}

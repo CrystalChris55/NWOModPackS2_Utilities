@@ -1,0 +1,275 @@
+module NWOFarming {
+    imports { Base }
+
+    item NWOMaizeSeeds {
+        DisplayCategory 	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Maize Seeds,
+        Icon				=		NWO_Seeds_Maize,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+    item NWOAgaveSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Agave Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOAloaSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Aloe Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOAshCapSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Ash Cap Spores,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOBananaYuccaSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Banana Yucca Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOBarrelCactusSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Barrel Cactus Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOWildCarrotSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Wild Carrot Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOCinderberrySeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Cinderberry Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOGourdSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Pumpkin Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOCoyoteTobaccoSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Coyote Tobacco Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOGritrootSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Gritroot Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOWhiteHorsenettleSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		White Horsenettle Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOJalapenoSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Jalapeno Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOMelonSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Melon Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOMesquitePodsSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Honey Mesquite Pods Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOPepperSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Pepper Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOPeyoteSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Peyote Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOPintoBeansSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Pinto Beans Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOPinyonSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Pinyon Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWODesertPoppiesSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Desert Poppies Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOPricklyPearSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Prickly Pear Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOSiltberrySeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Siltberry Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOSugarBeetSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Sugar Beet Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOSunblisterSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Sunblister Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOSunflowerSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Sunflower Seeds,
+        Icon				=		NWO_Seeds_Sunflower,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		SunflowerSeeds,
+    }
+
+item NWOPomatoSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Tomato Seeds,
+        Icon				=		NWO_Seeds_Generic,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+item NWOThornstalkSeeds {
+        DisplayCategory  	= 		Gardening,
+        Type				=		Normal,
+        DisplayName			=		Thornstalk Seeds,
+        Icon				=		NWO_Seeds_Thorn,
+        Weight				=		0.001,
+        SurvivalGear 		= 		TRUE,
+        WorldStaticModel 	= 		Seeds_Ground,
+    }
+
+
+}
