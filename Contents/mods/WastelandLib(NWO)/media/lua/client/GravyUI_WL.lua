@@ -352,10 +352,11 @@ function Node:makeComboBox(target, callback)
     return comboBox
 end
 
---- @param title string
+--- @param initialText string
 --- @param numbersOnly boolean|nil optional, if true the box only works for numbers
-function Node:makeTextBox(title, numbersOnly)
-    local textBox = ISTextEntryBox:new(title, self.left, self.top, self.width, self.height)
+function Node:makeTextBox(initialText, numbersOnly, font)
+    local textBox = ISTextEntryBox:new(initialText, self.left, self.top, self.width, self.height)
+    if font then textBox.font = font end
     textBox.anchorTop = true
     textBox.anchorLeft = true
     textBox:initialise()
@@ -367,8 +368,38 @@ function Node:makeTextBox(title, numbersOnly)
     return textBox
 end
 
-function Node:makeTickBox(target, callback)
-    local checkbox = ISTickBox:new(self.left, self.top, self.width, self.height, "", target, callback)
+--- @param initialText string
+--- @param backgroundColor table|nil optional, if provided, sets the background color of the rich text box
+--- @param borderColor table|nil optional, if provided, sets the border color of the rich text box
+--- @param scrollBars boolean|nil optional, if true, adds scroll bars to the rich text body
+--- @param autoSetHeight boolean|nil optional, if false, the height of the rich text box will not be automatically set based on the content
+function Node:makeRichTextPanel(initialText, backgroundColor, borderColor, scrollBars, autoSetHeight)
+    local richTextPanel = ISRichTextPanel:new(self.left, self.top, self.width, self.height)
+    if backgroundColor then
+        richTextPanel.backgroundColor = backgroundColor
+    end
+    if borderColor then
+        richTextPanel.borderColor = borderColor
+    end
+    if not autoSetHeight then
+        richTextPanel.autosetheight = false
+    end
+    richTextPanel:initialise()
+    richTextPanel:instantiate()
+    richTextPanel.text = initialText
+
+    if self.element then
+        self.element:addChild(richTextPanel)
+    end
+    if scrollBars then
+        richTextPanel:addScrollBars()
+    end
+    richTextPanel:paginate()
+    return richTextPanel
+end
+
+function Node:makeTickBox(target, callback, arg1, arg2)
+    local checkbox = ISTickBox:new(self.left, self.top, self.width, self.height, "", target, callback, arg1, arg2)
     checkbox.anchorTop = true
     checkbox.anchorLeft = true
     checkbox:initialise()
@@ -594,7 +625,48 @@ function Node:makeHorizontalStack(margin)
     return StackPanel:new(self, margin, false)
 end
 
+local ImageElement = {}
+ImageElement.__index = ImageElement
+
+function ImageElement:new(parentNode, texture, width, height, alpha)
+    local o = {
+        parentNode = parentNode,
+        texture = texture,
+        width = width or parentNode.width,
+        height = height or parentNode.height,
+        alpha = alpha or 1.0,
+    }
+    setmetatable(o, self)
+    return o
+end
+
+function Node:makeImage(texture, width, height, alpha)
+    if type(texture) == "string" then
+        texture = getTexture(texture)
+    end
+
+    local image = ImageElement:new(self, texture, width, height, alpha)
+    if not self.element then
+        error("Node does not have an element to add the image to. Pass it in as an argument when creating the Node.")
+    end
+
+    if self.element.imagesToRender == nil then
+        self.element.imagesToRender = {}
+    end
+
+    table.insert(self.element.imagesToRender, image)
+    return image
+end
+
+local function prerenderImages(element)
+    if not element.imagesToRender then return end
+    for _, image in ipairs(element.imagesToRender) do
+        element:drawTextureScaled(image.texture, image.parentNode.left, image.parentNode.top, image.width, image.height, image.alpha, 1.0, 1.0, 1.0)
+    end
+end
+
 GravyUI.Rect = rect
 GravyUI.Vec2 = vec2
 GravyUI.Node = node
 GravyUI.unpack = unpack
+GravyUI.prerender = prerenderImages

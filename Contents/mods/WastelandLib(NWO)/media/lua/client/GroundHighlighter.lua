@@ -87,8 +87,23 @@ function GroundHightlighter:isVisible(x, y, z)
     if self.type == "square" then
         return x >= self.bounds.x1 and x <= self.bounds.x2 and y >= self.bounds.y1 and y <= self.bounds.y2
     end
+    if self.type == "box" then
+        local distFromLeft = x - self.bounds.x1
+        local distFromRight = self.bounds.x2 - x
+        local distFromTop = y - self.bounds.y1
+        local distFromBottom = self.bounds.y2 - y
+        local minDist = math.min(distFromLeft, distFromRight, distFromTop, distFromBottom)
+        return minDist >= 0 and minDist < (self.boxThickness or 1)
+    end
+    if self.type == "ring" then
+        local dx = x - self.center.x
+        local dy = y - self.center.y
+        local dist = math.sqrt(dx * dx + dy * dy)
+        local innerRadius = self.radius - (self.ringThickness or 1) / 2
+        local outerRadius = self.radius + (self.ringThickness or 1) / 2
+        return dist >= innerRadius and dist <= outerRadius
+    end
     if self.type == "circle_edge" then
-        -- should only highlight the edge of the circle
         local dx = x - self.center.x
         local dy = y - self.center.y
         local dist = (dx * dx) + (dy * dy)
@@ -102,55 +117,91 @@ function GroundHightlighter:isVisible(x, y, z)
 end
 
 function GroundHightlighter:tryHighlightWorldSquare(sq, enabled)
-    if enabled and not self:isVisible(sq:getX(), sq:getY()) then
-        return
-    end
-    local color = self:getColor(sq:getX(), sq:getY(), sq:getZ())
+    if not sq then return end
+    
+    local success = pcall(function()
+        if enabled and not self:isVisible(sq:getX(), sq:getY(), sq:getZ()) then
+            return
+        end
+        
+        if enabled and not HighlighterManager:shouldRender(self, sq:getX(), sq:getY(), sq:getZ()) then
+            return
+        end
+        
+        local color = self:getColor(sq:getX(), sq:getY(), sq:getZ())
 
-    local objs = sq:getObjects()
-    for i = 0, objs:size() - 1 do
-        local obj = objs:get(i)
-        if (obj:isFloor() or self.xray or not enabled) and obj:getType() ~= IsoObjectType.tree then
-            obj:setHighlighted(enabled, false)
-            if enabled then
-                obj:setHighlightColor(color.r, color.g, color.b, color.a)
+        local objs = sq:getObjects()
+        for i = 0, objs:size() - 1 do
+            local obj = objs:get(i)
+            if (obj:isFloor() or self.xray or not enabled) and obj:getType() ~= IsoObjectType.tree then
+                obj:setHighlighted(enabled, false)
+                if enabled then
+                    obj:setHighlightColor(color.r, color.g, color.b, color.a)
+                end
             end
         end
-    end
-    objs = sq:getSpecialObjects()
-    for i = 0, objs:size() - 1 do
-        local obj = objs:get(i)
-        if obj:isFloor() or self.xray or not enabled then
-            obj:setHighlighted(enabled, false)
-            if enabled then
-                obj:setHighlightColor(color.r, color.g, color.b, color.a)
+        objs = sq:getSpecialObjects()
+        for i = 0, objs:size() - 1 do
+            local obj = objs:get(i)
+            if obj:isFloor() or self.xray or not enabled then
+                obj:setHighlighted(enabled, false)
+                if enabled then
+                    obj:setHighlightColor(color.r, color.g, color.b, color.a)
+                end
             end
         end
+    end)
+    
+    if not success then
+        return
     end
 end
 
 function GroundHightlighter:setHightlighted(enabled)
-    local cell = getCell()
-    if enabled and self.removeSnow then
-        getSandboxOptions():getOptionByName("EnableSnowOnGround"):setValue(false)
-    elseif not enabled and self.removeSnow then
-        getSandboxOptions():getOptionByName("EnableSnowOnGround"):setValue(true)
-    end
-    for x = self.bounds.x1, self.bounds.x2 do
-        for y = self.bounds.y1, self.bounds.y2 do
-            for z = self.bounds.z1, self.bounds.z2 do
-                local sq = cell:getGridSquare(x, y, z)
-                if sq then
-                    self:tryHighlightWorldSquare(sq, enabled)
+    pcall(function()
+        local cell = getCell()
+        if not cell then return end
+        
+        if enabled and self.removeSnow then
+            pcall(function()
+                getSandboxOptions():getOptionByName("EnableSnowOnGround"):setValue(false)
+            end)
+        elseif not enabled and self.removeSnow then
+            pcall(function()
+                getSandboxOptions():getOptionByName("EnableSnowOnGround"):setValue(true)
+            end)
+        end
+        
+        if enabled and not self.managerId then
+            self.managerId = HighlighterManager:register(self)
+        end
+        
+        for x = self.bounds.x1, self.bounds.x2 do
+            for y = self.bounds.y1, self.bounds.y2 do
+                for z = self.bounds.z1, self.bounds.z2 do
+                    local sq = cell:getGridSquare(x, y, z)
+                    if sq then
+                        self:tryHighlightWorldSquare(sq, enabled)
+                    end
                 end
             end
         end
-    end
+    end)
 end
 
 function GroundHightlighter:remove()
     if self.type ~= "none" then
-        self:setHightlighted(false)
+        pcall(function()
+            self:setHightlighted(false)
+        end)
+        
+        if self.managerId then
+            pcall(function()
+                HighlighterManager:unregister(self)
+            end)
+            self.managerId = nil
+        end
+        
         self.type = "none"
         self.bounds.x1 = 0
         self.bounds.y1 = 0
@@ -258,17 +309,36 @@ function GroundHightlighter:highlightCircleManhattan(x, y, radius, z1, z2)
     self:setHightlighted(true)
 end
 
---- this is broken.. do not use yet
--- function GroundHightlighter:highlightCircleEdge(x, y, radius, z)
---     self:remove()
---     self.type = "circle_edge"
---     self.radius = radius
---     self.center.x = math.floor(x)
---     self.center.y = math.floor(y)
---     self.center.z = z or 0
---     self.bounds.x1 = math.floor(x - radius)
---     self.bounds.y1 = math.floor(y - radius)
---     self.bounds.x2 = math.floor(x + radius)
---     self.bounds.y2 = math.floor(y + radius)
---     self:setHightlighted(true)
--- end
+function GroundHightlighter:highlightBox(x1, y1, x2, y2, z, thickness)
+    self:remove()
+    self.type = "box"
+    self.bounds.x1 = math.floor(x1)
+    self.bounds.y1 = math.floor(y1)
+    self.bounds.x2 = math.floor(x2)
+    self.bounds.y2 = math.floor(y2)
+    self.bounds.z1 = z or 0
+    self.bounds.z2 = z or 0
+    self.center.x = math.floor((x1 + x2) / 2)
+    self.center.y = math.floor((y1 + y2) / 2)
+    self.center.z = z or 0
+    self.boxThickness = thickness or 1
+    self:setHightlighted(true)
+end
+
+function GroundHightlighter:highlightRing(x, y, radius, thickness, z)
+    self:remove()
+    self.type = "ring"
+    self.radius = radius
+    self.ringThickness = thickness or 1
+    self.center.x = math.floor(x)
+    self.center.y = math.floor(y)
+    self.center.z = z or 0
+    local extent = math.ceil(radius + thickness / 2)
+    self.bounds.x1 = math.floor(x - extent)
+    self.bounds.y1 = math.floor(y - extent)
+    self.bounds.x2 = math.floor(x + extent)
+    self.bounds.y2 = math.floor(y + extent)
+    self.bounds.z1 = z or 0
+    self.bounds.z2 = z or 0
+    self:setHightlighted(true)
+end

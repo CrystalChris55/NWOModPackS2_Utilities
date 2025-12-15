@@ -61,5 +61,4 @@ local function addVinegarSprayOption(playerNum, context, worldobjects, test)
     end
 end
 
--- Hook into the context menu event AFTER vanilla farming menu runs
 Events.OnFillWorldObjectContextMenu.Add(addVinegarSprayOption)

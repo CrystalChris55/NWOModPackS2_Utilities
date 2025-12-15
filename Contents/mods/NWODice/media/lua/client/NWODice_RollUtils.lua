@@ -819,9 +819,14 @@ function NWODiceRollUtils.rollNormalDIS(character)
         outcome = "Unscathed"
     end
 
-    local message = character:getDescriptor():getForename() .. " Rolled Normal DIS, " .. baseRoll .. "! " .. outcome
-
-    NWODiceUtils.sendMessage(character, message)
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = 0,
+        totalResult = baseRoll,
+        outcome = outcome
+    }
+    NWODiceUtils.sendRollResult(character, "Normal DIS", result)
 end
 
 function NWODiceRollUtils.rollMediumDIS(character)
@@ -836,24 +841,34 @@ function NWODiceRollUtils.rollMediumDIS(character)
         outcome = "Heavily Injured"
     end
 
-    local message = character:getDescriptor():getForename() .. " Rolled Medium DIS, " .. baseRoll .. "! " .. outcome
-
-    NWODiceUtils.sendMessage(character, message)
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = 0,
+        totalResult = baseRoll,
+        outcome = outcome
+    }
+    NWODiceUtils.sendRollResult(character, "Medium DIS", result)
 end
 
 function NWODiceRollUtils.rollDeathZoneDIS(character)
     local baseRoll = ZombRand(1, 13)
     local outcome = ""
 
-    if baseRoll >= 1 and baseRoll <= 4 then
+    if baseRoll >= 1 and baseRoll <= 6 then
         outcome = "Instant Death"
-    elseif baseRoll >= 5 and baseRoll <= 12 then
+    elseif baseRoll >= 7 and baseRoll <= 12 then
         outcome = "Permanent Injury"
     end
 
-    local message = character:getDescriptor():getForename() .. " Rolled Death Zone DIS, " .. baseRoll .. "! " .. outcome
-
-    NWODiceUtils.sendMessage(character, message)
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = 0,
+        totalResult = baseRoll,
+        outcome = outcome
+    }
+    NWODiceUtils.sendRollResult(character, "Death Zone DIS", result)
 end
 
 function NWODiceRollUtils.rollInjury(character, number)

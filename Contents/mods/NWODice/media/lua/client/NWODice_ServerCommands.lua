@@ -4,7 +4,6 @@ local NWODiceUtils = require("NWODice_Utils")
 function NWODiceServerCommands.SendDiceResult(args)
     local diceType = args.diceType or "Unknown"
     
-    -- Map dice types to RGB colors
     local typeColorMap = {
         ["Initiative"]     = { r = 1, g = 0.5, b = 0 },
         ["Melee Attack"]   = { r = 0, g = 0.75,  b = 0.75 },
@@ -13,20 +12,21 @@ function NWODiceServerCommands.SendDiceResult(args)
         ["Ranged Defense"] = { r = 0, g = 0.75,  b = 0.75 },
         ["Hiding"]         = { r = 0.4, g = 0.4, b = 0.4 },
         ["Perception"]     = { r = 1, g = 1,   b = 0 },
-        ["Skill"]          = { r = 1, g = 1, b = 1 }, -- White
-        ["Robustness"]     = { r = 0.6, g = 0.2, b = 0.2 }, -- Brownish Red
-        ["Resolve"]        = { r = 0.6, g = 0.6, b = 1 }, -- Lavender
-        ["Injury"]         = { r = 1, g = 0.25, b = 0.25 } -- Bright Red
+        ["Skill"]          = { r = 1, g = 1, b = 1 },
+        ["Robustness"]     = { r = 0.6, g = 0.2, b = 0.2 },
+        ["Resolve"]        = { r = 0.6, g = 0.6, b = 1 },
+        ["Injury"]         = { r = 1, g = 0.25, b = 0.25 },
+        ["Normal DIS"]     = { r = 1, g = 0, b = 0 },
+        ["Medium DIS"]     = { r = 1, g = 0, b = 0 },
+        ["Death Zone DIS"] = { r = 1, g = 0, b = 0 }
     }
     
-    local color = typeColorMap[diceType] or { r = 1, g = 1, b = 1 } -- Default: white
+    local color = typeColorMap[diceType] or { r = 1, g = 1, b = 1 }
     local messageArgs = { color = color }
     local message = args.message
     
-    -- Add dice roll to chat
     NWODiceUtils.addLineInChat(message, messageArgs)
     
-    -- LOG THE DICE ROLL
     local player = getPlayer()
     if player and args.result then
         local x = math.floor(player:getX())
@@ -35,7 +35,6 @@ function NWODiceServerCommands.SendDiceResult(args)
         
         local modifiers = args.result.modifiers or 0
         
-        -- Create detailed log entry
         local logEntry = "[" .. player:getUsername() .. "][" .. 
                         player:getDescriptor():getForename() .. "][" .. 
                         player:getDescriptor():getSurname() .. "][DiceRoll][" .. 
@@ -45,7 +44,6 @@ function NWODiceServerCommands.SendDiceResult(args)
                         ", Modifiers: " .. modifiers .. 
                         ", Total: " .. (args.result.totalResult or "Unknown")
         
-        -- Add additional info if present
         if args.result.isCritical then
             logEntry = logEntry .. ", Critical: true"
         end
@@ -55,12 +53,13 @@ function NWODiceServerCommands.SendDiceResult(args)
         if args.result.injury then
             logEntry = logEntry .. ", Injury: " .. args.result.injury
         end
+        if args.result.outcome then
+            logEntry = logEntry .. ", Outcome: " .. args.result.outcome
+        end
         
-        -- Send to log system
         ISLogSystem.sendLog(player, "DiceRolls", logEntry)
     end
     
-    -- Handle Initiative tracking
     if diceType == "Initiative" then
         local instance = ISNWODicePanelUI.instance
         if instance then

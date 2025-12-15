@@ -88,9 +88,7 @@ Events.OnClientCommand.Add(function (module, command, player, args)
         return
     end
 
-    if command == "reboot" then
-        PzWebStats.RequestReboot("", "medium")
-    elseif command == "simpleRepair" then
+    if  command == "simpleRepair" then
         WAT_simpleRepair(args.vehicle)
     elseif command == "moveHordeToPosition" then
         WAT_moveHordeToPosition(args.x, args.y, args.z, args.d)

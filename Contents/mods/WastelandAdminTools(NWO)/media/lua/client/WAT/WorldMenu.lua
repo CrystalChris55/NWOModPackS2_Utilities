@@ -66,15 +66,12 @@ function WAT_WorldMenu.doMenu(playerIdx, context, worldobjects, test)  -- Added 
     else
         submenu:addOption("Show Coords" , nil, WAT_WorldMenu.toggleCoords)
     end
-
+    submenu:addOption("Tile Editor", TileEditorMain, TileEditorMain.display)
     submenu:addOption("Events Helper", WAT_EventsHelper, WAT_EventsHelper.display)
     submenu:addOption("Copy/Paste", WAT_CopyPaste, WAT_CopyPaste.display)
 
     if isAdmin() then
         submenu:addOption("Clear Copy Paste Saves", WAT_CopyPaste, WAT_CopyPaste.clearSaves)
-        submenu:addOption("Reboot Server", nil, function()
-            sendClientCommand(getPlayer(), "WAT", "reboot", {})
-        end)
     end
 
     local vehicle = IsoObjectPicker.Instance:PickVehicle(getMouseXScaled(), getMouseYScaled())

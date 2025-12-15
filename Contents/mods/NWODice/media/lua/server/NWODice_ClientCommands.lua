@@ -31,12 +31,10 @@ function NWODiceClientCommands.SendDiceResult(args)
     local message = character:getDescriptor():getForename() .. " Rolled " .. args.diceType .. ", " .. baseAndMod ..
         " = " .. args.result.totalResult .. "!"
 
-    -- Add Critical Hit (if present)
     if args.result.isCritical then
         message = message .. " Critical Hit!"
     end
 
-    -- Add Damage (if present)
     if args.result.damage then
         message = message .. " Dealt " .. args.result.damage .. " damage"
     end
@@ -45,14 +43,16 @@ function NWODiceClientCommands.SendDiceResult(args)
         message = message .. " " .. args.result.injury
     end
 
+    if args.result.outcome then
+        message = message .. " " .. args.result.outcome
+    end
+
     args.message = message
 
-    -- Attach username for Initiative rolls
     if args.diceType == "Initiative" then
         args.username = character:getDescriptor():getForename()
     end
 
-    -- Send to nearby players
     local nearbyPlayers = getPlayersWithinRadius(character, 50)
     for _, p in ipairs(nearbyPlayers) do
         sendServerCommand(p, "NWODice", "SendDiceResult", args)
