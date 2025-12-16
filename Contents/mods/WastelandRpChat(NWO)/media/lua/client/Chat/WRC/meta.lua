@@ -989,6 +989,10 @@ function WRC.Meta.CreateAdminContext(context, myPlayer, players)
     table.sort(usernames, function (a,b) return a[1] < b[1] end)
     table.sort(languages, function (a,b) return a[1] < b[1] end)
 
+    adminContext:addOption("Language Manager", adminContext, function(args)
+        NWOAT_LanguageMenu:new()
+    end)
+
     -- add lang to player
     local addLangOption = adminContext:addOption("Add Language", nil, nil)
     local addLangContext = adminContext:getNew(adminContext)
