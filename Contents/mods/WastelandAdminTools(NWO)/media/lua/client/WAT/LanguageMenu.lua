@@ -57,7 +57,10 @@ local function getSortedPlayerNames()
     end
 
     table.sort(result, function(a, b)
-        return a == getPlayer() or a:getName() > b:getName() -- local player is always first
+        local descriptor_a = a:getDescriptor()
+        local descriptor_b = b:getDescriptor()
+
+        return descriptor_a:getForename() .. " " .. descriptor_a:getSurname() < descriptor_b:getForename() .. " " .. descriptor_b:getSurname()
     end)
 
     return result
@@ -126,6 +129,8 @@ function NWOAT_LanguageMenu:new()
     -- Actions
     self.container:addChild(self.add_language)
     self.container:addChild(self.remove_language)
+
+    self:onPlayerSelected(getPlayer())
 end
 
 local function get_languages()
@@ -161,7 +166,7 @@ function NWOAT_LanguageMenu:onPlayerSelected(playerObj)
     end
 
     self.__player = playerObj
-    NWOAT_LanguageMenu:populateLanguages()
+    self:populateLanguages()
 end
 
 function NWOAT_LanguageMenu:onPlayerUnselected()
