@@ -1,0 +1,5 @@
+UI_EN = {
+    UI_NWO_EngineKeeper = "NWO Engine Keeper",
+    UI_NWO_EngineKeeper_EnginePartThreshold = "Engine Part Threshold",
+    UI_NWO_EngineKeeper_EnginePartThreshold_tooltip = "Minimum condition percentage required to remove engine parts from vehicles (0-100)",
+}

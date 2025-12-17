@@ -1,0 +1,11 @@
+VERSION = 1,
+
+option NWO_EngineKeeper.EnginePartThreshold
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 20,
+    page = NWO_EngineKeeper,
+    translation = NWO_EngineKeeper_EnginePartThreshold,
+}

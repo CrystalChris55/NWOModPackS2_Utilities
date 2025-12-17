@@ -1,0 +1,5 @@
+Sandbox_EN = {
+    Sandbox_NWO_EngineKeeper = "NWO Engine Keeper",
+    Sandbox_NWO_EngineKeeper_EnginePartThreshold = "Engine Part Threshold",
+    Sandbox_NWO_EngineKeeper_EnginePartThreshold_help = "Prevent players from removing engine parts when condition is at or above this percentage. Set to 0 to allow removal from any engine, 100 to protect all engines. Default: 20",
+}
