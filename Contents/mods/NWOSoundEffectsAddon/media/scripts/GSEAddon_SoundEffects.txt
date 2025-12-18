@@ -1324,5 +1324,26 @@ sound GSE_AmbienceMusic_Fade
 	maxInstancesPerEmitter = 1,
 	clip { file = media/sound/GSE_AmbienceMusic_Fade.ogg, volume = 0.20, }
 }
+
+sound GSE_AmbienceMusic_Heartbreak
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_Heartbreak.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_TensionRising
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_TensionRising.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_Warchants
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_Warchants.ogg, volume = 0.20, }
+}
 }
 

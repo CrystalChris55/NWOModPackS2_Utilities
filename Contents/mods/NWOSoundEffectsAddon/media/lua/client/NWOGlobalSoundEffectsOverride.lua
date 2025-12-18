@@ -69,6 +69,8 @@ GSE_SoundCategories = {
         "GSE_AmbienceMusic_Hope2",
         "GSE_AmbienceMusic_Quiet",
         "GSE_AmbienceMusic_Romance",
+        "GSE_AmbienceMusic_HeartBreak",
+        "GSE_AmbienceMusic_TensionRising",
         "GSE_AmbienceMusic_Sad",
         "GSE_AmbienceMusic_Sad2",
         "GSE_AmbienceMusic_Sad3",
@@ -130,6 +132,7 @@ GSE_SoundCategories = {
         "GSE_BattleMusic_RatKingPT2-WhereIsYourGod",
         "GSE_BattleMusic_RatKingPT1",
         "GSE_BattleMusic_TriumphantNextChapter",
+        "GSE_BattleMusic_Warchants",
     },
     ["Infected"] = {
     },

@@ -1,0 +1,75 @@
+module Base
+{
+    recipe Derive Ichor
+    {
+        CorpseMale,
+
+        Result:Ground_Ichor,
+        Time:1200.0,
+        OnCreate:Recipe.OnCreate.Ground_Ichor,
+        Category:General,
+    }
+
+    recipe Derive Ichor With Lacerator
+    {
+        CorpseMale,
+        keep Tool_01,
+
+        Result:Ground_Ichor,
+        Time:500.0,
+        OnCreate:Recipe.OnCreate.Ground_Ichor,
+        Category:General,
+    }
+
+    recipe Derive Ichor With Phlebotomy Knife
+    {
+        CorpseMale,
+        keep Tool_02,
+
+        Result:Ground_Ichor,
+        Time:300.0,
+        OnCreate:Recipe.OnCreate.Ground_Ichor,
+        Category:General,
+    }
+
+    recipe Derive Ichor With Bloodwell Pump
+    {
+        CorpseMale,
+        keep Tool_03,
+
+        Result:Ground_Ichor,
+        Time:60.0,
+        OnCreate:Recipe.OnCreate.Ground_Ichor,
+        Category:General,
+    }
+
+    recipe Combine Ichor
+    {
+        Ground_Ichor = 10,
+
+        Result:Ichor_Pot_Accessory,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.Ichor_Pot_Accessory,
+        Category:General,
+    }
+
+    recipe Combine Ichor Pots
+    {
+        Ichor_Pot_Accessory = 20,
+
+        Result:Ground_Ichor_Pot_Large,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.Ground_Ichor_Pot_Large,
+        Category:General,
+    }
+
+    recipe Combine Ichor Pots Into Necklace
+    {
+        Ichor_Pot_Accessory = 3,
+
+        Result:Ichor_Pot_Accessory_3,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.Ichor_Pot_Accessory_3,
+        Category:General,
+    }
+}

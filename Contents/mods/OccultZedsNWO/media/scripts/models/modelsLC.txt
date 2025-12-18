@@ -1,0 +1,77 @@
+module Base {
+    
+
+	model Ground_Goo_Model
+	{
+		mesh = WorldItems/Ground_Goo,
+		texture = WorldItems/Ground_Goo_Tex,
+		scale = 1,
+	}
+	
+		model Ground_Tool_01_Model
+	{
+		mesh = WorldItems/Ground_Tool_01,
+		texture = WorldItems/Ground_Tool_01_Tex,
+		scale = 1,
+	}
+	
+		model Ground_Tool_02_Model
+	{
+		mesh = WorldItems/Ground_Tool_02,
+		texture = WorldItems/Ground_Tool_02_Tex,
+		scale = 1,
+	}
+			model Ground_Tool_03_Model
+	{
+		mesh = WorldItems/Ground_Tool_03,
+		texture = WorldItems/Ground_Tool_03_Tex,
+		scale = 1,
+	}
+
+		model Ground_Ichor_Model
+	{
+		mesh = WorldItems/Ground_Ichor,
+		texture = WorldItems/Ground_Ichor_Tex,
+		scale = 1,
+	}
+	
+			model Ground_Ichor_Pot_Model
+	{
+		mesh = WorldItems/Ground_Ichor_Pot,
+		texture = WorldItems/Ground_Ichor_Pot_Tex,
+		scale = 1,
+	}
+	
+				model Ground_Ichor_Pot_3_Model
+	{
+		mesh = WorldItems/Ground_Ichor_Pot_3,
+		texture = WorldItems/Ground_Ichor_Pot_Tex,
+		scale = 1,
+	}
+	
+
+			model Ground_Ichor_Pot_Large_Model
+	{
+		mesh = WorldItems/Ground_Ichor_Pot_Large,
+		texture = WorldItems/Ground_Ichor_Pot_Tex,
+		scale = 1,
+	}
+			model Ground_Relic_01_Model
+	{
+		mesh = WorldItems/Ground_Relic_01,
+		texture = WorldItems/Ground_Relic_01_Tex,
+		scale = 1,
+	}
+	
+				model Ground_Relic_02_Model
+	{
+		mesh = WorldItems/Ground_Relic_02,
+		texture = WorldItems/Ground_Relic_02_Tex,
+		scale = 1,
+	}
+}
+
+
+
+
+

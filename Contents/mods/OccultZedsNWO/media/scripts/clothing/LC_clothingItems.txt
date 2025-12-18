@@ -1,0 +1,587 @@
+module Base
+{
+    item LC01
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC01_2
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01_2XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC01_3
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01_3XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC01_4
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01_4XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC01_5
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01_5XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC01_6
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tendrilspawn,
+        ClothingItem = LC01_6XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC02
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Nephthysquid,
+        ClothingItem = LC02XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC03
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Inversius,
+        ClothingItem = LC03XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC04
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Mawlord,
+        ClothingItem = LC04XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC05
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Archspine,
+        ClothingItem = LC05XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC06
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Oculomorph,
+        ClothingItem = LC06XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC07
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Solmorph,
+        ClothingItem = LC07XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC08
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Pedicephalos,
+        ClothingItem = LC08XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC09
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Sewamorph,
+        ClothingItem = LC09XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC10
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Nodulon,
+        ClothingItem = LC10XML,
+        BodyLocation = MaskFull,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC10_2
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Nodulon,
+        ClothingItem = LC10_2XML,
+        BodyLocation = MaskFull,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC10_3
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Nodulon,
+        ClothingItem = LC10_3XML,
+        BodyLocation = MaskFull,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC10_4
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Nodulon,
+        ClothingItem = LC10_4XML,
+        BodyLocation = MaskFull,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC11
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Monocepheus,
+        ClothingItem = LC11XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC11_2
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Monocepheus,
+        ClothingItem = LC11_2XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC11_3
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Monocepheus,
+        ClothingItem = LC11_3XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC12
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Bipedonox,
+        ClothingItem = LC12XML,
+        BodyLocation = BodyCostume,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC13
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Pithoros,
+        ClothingItem = LC13XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC13_2
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Pithoros,
+        ClothingItem = LC13_2XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC13_3
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Pithoros,
+        ClothingItem = LC13_3XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC14
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Dentivortex,
+        ClothingItem = LC14XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC14_2
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Dentivortex,
+        ClothingItem = LC14_2XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC15
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = The Cube,
+        ClothingItem = LC15XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC16
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = The Thing,
+        ClothingItem = LC16XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC17
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Vermisomorph,
+        ClothingItem = LC17XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC18
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Mascidam,
+        ClothingItem = LC18XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC19
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Dentum,
+        ClothingItem = LC19XML,
+        BodyLocation = Hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item Ichor_Pot_Accessory
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        DisplayName = Ichor Pot,
+        ClothingItem = IchorPotAccXML,
+        BodyLocation = Necklace,
+        Icon = Ichor_Pot,
+        Weight = 0.1,
+        Cosmetic = TRUE,
+        WorldStaticModel = Ground_Ichor_Pot_Model,
+    }
+
+    item Ichor_Pot_Accessory_3
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        DisplayName = 3 Ichor Pots,
+        ClothingItem = IchorPotAcc3XML,
+        BodyLocation = Necklace,
+        Icon = Ichor_Pot,
+        Weight = 0.1,
+        Cosmetic = TRUE,
+        WorldStaticModel = Ground_Ichor_Pot_3_Model,
+    }
+
+    item Pustule_Accessory
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        DisplayName = Disgusting Tumours,
+        ClothingItem = PustulesXML,
+        BodyLocation = Necklace,
+        Icon = Tumor,
+        Weight = 0.1,
+        Cosmetic = TRUE,
+        WorldStaticModel = Ground_Goo_Model,
+    }
+	
+	    item LC20F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Picismalus,
+        ClothingItem = LC20FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC21F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Picifis,
+        ClothingItem = LC21FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC22F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Tuskus,
+        ClothingItem = LC22FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC23F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Frogman,
+        ClothingItem = LC23FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC24F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Slhurg,
+        ClothingItem = LC24FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item LC25F
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        DisplayName = Arafhis,
+        ClothingItem = LC25FXML,
+        BodyLocation = base:hat,
+        Icon = Ichor,
+        BloodLocation = Head,
+        ChanceToFall = 0,
+        WorldStaticModel = Ground_Goo_Model,
+        Weight = 90,
+    }
+
+    item Coral_Face_Accessory
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        DisplayName = Coral Face,
+        ClothingItem = CoralFaceAccXML,
+        BodyLocation = base:necklace,
+        Icon = Ichor_Pot,
+        Weight = 0.1,
+        Cosmetic = TRUE,
+        WorldStaticModel = Ground_Ichor_Pot_Model,
+    }
+
+}
