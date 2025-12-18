@@ -794,13 +794,13 @@ function WRC.Meta.CreateActionsContext(context, myPlayer, players)
         tradingOption.notAvailable = true
     end
 
-if WRC.Meta.HasPrivate(true) then
+    if WRC.Meta.HasPrivate(true) then
         actionsContext:addOption("Close Private Chat", nil, WRC.Commands.StopPrivateChat)
     else
         local privateablePlayers = WRC.GetAllPlayersInRange(5, 0)
         if #privateablePlayers == 1 then
             local forename = privateablePlayers[1]:getDescriptor():getForename()
-            local username = privateablePlayers[1]:getUsername() -- Keep username for internal functionality
+            local username = privateablePlayers[1]:getUsername()
             actionsContext:addOption("Invite Private: " .. forename, username, WRC.Meta.InvitePrivate)
         end
     end

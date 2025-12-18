@@ -459,7 +459,9 @@ function WRC.Handlers.AddLineInChat(chatMessage, tabID)
             doInGeneral = true
         end
 
-        if WRC.Meta.IsFocusedOn(parsedMessage.playerUsername) or (currentTabId == WRC.FocusTabId and isMe) then
+        local chattingPlayer = getPlayerFromUsername(parsedMessage.playerUsername)
+        local forename = chattingPlayer and chattingPlayer:getDescriptor():getForename() or nil
+        if (forename and WRC.Meta.IsFocusedOn(forename)) or (currentTabId == WRC.FocusTabId and isMe) then
             doInFocus = true
         end
     end

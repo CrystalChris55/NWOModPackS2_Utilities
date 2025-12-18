@@ -315,7 +315,16 @@ function WRC.Commands.Focus(args)
         WL_Utils.addInfoToChat(msg)
         return
     end
-    if getPlayerFromForename(forename) == nil then
+    -- Check if player with this forename exists
+    local found = false
+    for i = 0, getOnlinePlayers():size() - 1 do
+        local player = getOnlinePlayers():get(i)
+        if player:getDescriptor():getForename() == forename then
+            found = true
+            break
+        end
+    end
+    if not found then
         WL_Utils.addErrorToChat("Player not found. Use /focus forename")
         return
     end
@@ -1000,10 +1009,8 @@ function WRC.TabHandlers.UsernameNotSelf(text)
     local players = {}
     for i=0, playersArr:size()-1 do
         local player = playersArr:get(i)
-        -- 10 squares away
-        -- not invisible
         if WRC.CanSeePlayer(player) then
-            table.insert(players, player:getUsername())
+            table.insert(players, player:getDescriptor():getForename())
         end
     end
     table.sort(players)
