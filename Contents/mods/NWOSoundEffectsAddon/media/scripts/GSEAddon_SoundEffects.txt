@@ -1345,5 +1345,82 @@ sound GSE_BattleMusic_Warchants
 	maxInstancesPerEmitter = 1,
 	clip { file = media/sound/GSE_BattleMusic_Warchants.ogg, volume = 0.20, }
 }
+sound GSE_AmbienceMusic_PianoHorror
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_PianoHorror.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_MysteriousIntrigue
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_MysteriousIntrigue.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_HorrorRising
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_HorrorRising.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_Somber
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_Somber.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_P-is-For-piano
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_P-is-For-piano.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_CrystalLight
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_CrystalLight.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_TriumphRising
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_TriumphRising.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_VictoryRising
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_VictoryRising.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_HorrorCombat
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_HorrorCombat.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_HorrorCombat2
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_HorrorCombat2.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_CombatSkills
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_CombatSkills.ogg, volume = 0.20, }
+}
+
 }
 

@@ -1,5 +1,5 @@
 module NWOFarming {
-    imports { Base, SapphCooking }
+    imports { Base, SapphCooking, }
 
    recipe Place Pinto Beans in Saucepan
     {

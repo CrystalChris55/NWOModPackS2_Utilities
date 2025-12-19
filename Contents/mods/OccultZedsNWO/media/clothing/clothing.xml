@@ -870,5 +870,19 @@
 			<itemGUID>a48dfca9-b394-45d8-bfcb-32841164bb92</itemGUID>
 		</m_items>
 </m_MaleOutfits>
+
+<m_MaleOutfits>
+<m_Name>Grunt25</m_Name>                                <!-- The Name of the zombie outfit, it will appear like this in the debug list of Zombie manager -->
+		<m_Guid>a38518d0-d82b-42bd-84a1-92d3d7c1f9e1</m_Guid>               <!-- The outfit needs a new GUID. Get a new GUID. -->
+		<m_Top>false</m_Top>
+		<m_Pants>false</m_Pants>
+		<m_AllowPantsHue>false</m_AllowPantsHue>                            <!-- No pants hue change to the textures -->
+		<m_AllowTopTint>false</m_AllowTopTint>                              <!-- No top tint to the textures -->
+		<m_AllowTShirtDecal>false</m_AllowTShirtDecal>                      <!-- No decal allowed on shirt -->
+
+		<m_items> <!-- Hat -->
+			<itemGUID>a6906a30-3915-41fe-b416-52466f554c28</itemGUID>
+		</m_items>
+</m_MaleOutfits>
 	
 </outfitManager>

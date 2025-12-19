@@ -95,6 +95,12 @@ GSE_SoundCategories = {
         "GSE_AmbienceMusic_TunnelMusic",
         "GSE_AmbienceMusic_SinisterChittering",
         "GSE_AmbienceMusic_Fade",
+        "GSE_AmbienceMusic_PianoHorror",
+        "GSE_AmbienceMusic_MysteriousIntrigue",
+        "GSE_AmbienceMusic_HorrorRising",
+        "GSE_AmbienceMusic_Somber",
+        "GSE_AmbienceMusic_P-is-For-piano",
+        "GSE_AmbientMusic_CrystalLight",
 
     },
     ["Animals"] = {
@@ -133,6 +139,11 @@ GSE_SoundCategories = {
         "GSE_BattleMusic_RatKingPT1",
         "GSE_BattleMusic_TriumphantNextChapter",
         "GSE_BattleMusic_Warchants",
+        "GSE_BattleMusic_TriumphRising",
+        "GSE_BattleMusic_VictoryRising",
+        "GSE_BattleMusic_HorrorCombat",
+        "GSE_BattleMusic_HorrorCombat2",
+        "GSE_BattleMusic_CombatSkills",
     },
     ["Infected"] = {
     },
