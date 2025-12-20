@@ -5,6 +5,7 @@ end
 require "BTSE_Farming_Server"
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name                = "Melon",
     seedItemType        = "NWOFarming.NWOMelonSeeds",
     seedsPerPlot        = 4,
@@ -43,6 +44,7 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name                = "BananaYucca",
     seedItemType        = "NWOFarming.NWOBananaYuccaSeeds",
     seedsPerPlot        = 4,
@@ -81,6 +83,7 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name                = "PeyotaCactus",
     seedItemType        = "NWOFarming.NWOPeyoteSeeds",
     seedsPerPlot        = 4,
@@ -119,6 +122,7 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name                = "Pumpkin",
     seedItemType        = "NWOFarming.NWOGourdSeeds",
     seedsPerPlot        = 4,
@@ -155,13 +159,14 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name                = "Corn",
     seedItemType        = "NWOFarming.NWOMaizeSeeds",
     seedsPerPlot        = 4,
     seedsPerVegetable   = 3,
     harvestItemType     = "Base.Corn",
 
-    normalHarvestMin    = 1,
+    normalHarvestMin    = 2,
     normalHarvestMax    = 4,
     abundantHarvestMin  = 5,
     abundantHarvestMax  = 5,
@@ -191,15 +196,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "Cinderberry",
     seedItemType = "NWOFarming.NWOCinderberrySeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOCinderberry",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -222,15 +228,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "Carrots",
     seedItemType = "farming.CarrotBagSeed",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "Base.Carrot",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -253,15 +260,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "CoyoteTobaccoPlant",
     seedItemType = "NWOFarming.NWOCoyoteTobaccoSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOCoyoteTobacco",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -284,15 +292,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "AgavePlant",
     seedItemType = "NWOFarming.NWOAgaveSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOAgave",
-    normalHarvestMin = 1,
+    normalHarvestMin = 2,
     normalHarvestMax = 3,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -315,15 +324,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "AloaPlant",
     seedItemType = "NWOFarming.NWOAloaSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOAloa",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -346,15 +356,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "AshCapPlant",
     seedItemType = "NWOFarming.NWOAshCapSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOAshcap",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -377,15 +388,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "BarrelCactusPlant",
     seedItemType = "NWOFarming.NWOBarrelCactusSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOBarrelCactus",
     normalHarvestMin = 2,
-    normalHarvestMax = 5,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMax = 6,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -408,15 +420,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "DesertPoppiesPlant",
     seedItemType = "NWOFarming.NWODesertPoppiesSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWODesertPoppies",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -439,15 +452,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "GritrootPlant",
     seedItemType = "NWOFarming.NWOGritrootSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOGritroot",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -470,15 +484,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "HorsenettlePlant",
     seedItemType = "NWOFarming.NWOWhiteHorsenettleSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOHorsenettle",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -501,15 +516,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "SiltberryPlant",
     seedItemType = "NWOFarming.NWOSiltberrySeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOSiltberry",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -532,15 +548,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "PintoBeansPlant",
     seedItemType = "NWOFarming.NWOPintoBeansSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOPintobeans",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -564,15 +581,16 @@ BTSE.Farming:addNewCrop({
 
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "PepperPlant",
     seedItemType = "NWOFarming.NWOPepperSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOPepper",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -595,15 +613,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "JalapenoPlant",
     seedItemType = "NWOFarming.NWOJalapenoSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "Base.PepperJalapeno",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 6,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -626,15 +645,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "MesquitoPodsPlant",
     seedItemType = "NWOFarming.NWOMesquitePodsSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOMesquitePods",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -657,15 +677,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "PinyonPlant",
     seedItemType = "NWOFarming.NWOPinyonSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOPinyonNuts",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -688,6 +709,7 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "PricklyPearPlant",
     seedItemType = "NWOFarming.NWOPricklyPearSeeds",
     seedsPerPlot = 4,
@@ -695,8 +717,8 @@ BTSE.Farming:addNewCrop({
     harvestItemType = "NWOFarming.NWOPricklyPear",
     normalHarvestMin = 3,
     normalHarvestMax = 6,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -719,15 +741,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "ThornstalkPlant",
     seedItemType = "NWOFarming.NWOThornstalkSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOThornstalk",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -751,15 +774,16 @@ BTSE.Farming:addNewCrop({
 
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "SunblisterPlant",
     seedItemType = "NWOFarming.NWOSunblisterSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOSunblister",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -782,15 +806,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "SunflowerPlant",
     seedItemType = "NWOFarming.NWOSunflowerSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOSunflower",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -813,15 +838,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "SugarBeetPlant",
     seedItemType = "NWOFarming.NWOSugarBeetSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "NWOFarming.NWOSugarBeet",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,
@@ -844,15 +870,16 @@ BTSE.Farming:addNewCrop({
 })
 
 BTSE.Farming:addNewCrop({
+    group               = "IGUI_NWO_Farming",
     name = "Tomato",
     seedItemType = "NWOFarming.NWOPomatoSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "Base.farming.Tomato",
-    normalHarvestMin = 1,
-    normalHarvestMax = 4,
-    abundantHarvestMin = 5,
-    abundantHarvestMax = 5,
+    normalHarvestMin = 2,
+    normalHarvestMax = 5,
+    abundantHarvestMin = 7,
+    abundantHarvestMax = 7,
     wateroptimum = 40,
     watermaximum = 99,
     growTimeHours = 96,

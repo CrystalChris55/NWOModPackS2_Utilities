@@ -1,4 +1,5 @@
 IGUI_EN = {
     IGUI_ItemCat_NWOFlowers = "Flowers",
     IGUI_ItemCat_NWODrugs = "Drugs",
+    IGUI_NWO_Farming = "NWO Seeds",
 }

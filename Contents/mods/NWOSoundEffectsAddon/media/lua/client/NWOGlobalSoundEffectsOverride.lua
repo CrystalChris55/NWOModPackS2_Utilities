@@ -101,6 +101,9 @@ GSE_SoundCategories = {
         "GSE_AmbienceMusic_Somber",
         "GSE_AmbienceMusic_P-is-For-piano",
         "GSE_AmbientMusic_CrystalLight",
+        "GSE_AmbientMusic_BeginningOfTheEnd",
+        "GSE_Ambientmusic_Adulthood",
+        "GSE_AmbientMusic_TheFleshSurrounds",
 
     },
     ["Animals"] = {
@@ -144,6 +147,8 @@ GSE_SoundCategories = {
         "GSE_BattleMusic_HorrorCombat",
         "GSE_BattleMusic_HorrorCombat2",
         "GSE_BattleMusic_CombatSkills",
+        "GSE_BattleMusic_TheKilling",
+        "GSE_BattleMusic_NoTurningBack",
     },
     ["Infected"] = {
     },

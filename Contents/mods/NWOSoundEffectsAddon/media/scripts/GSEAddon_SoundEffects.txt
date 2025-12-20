@@ -1422,5 +1422,39 @@ sound GSE_BattleMusic_CombatSkills
 	clip { file = media/sound/GSE_BattleMusic_CombatSkills.ogg, volume = 0.20, }
 }
 
+sound GSE_AmbientMusic_BeginningOfTheEnd
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_BeginningOfTheEnd.ogg, volume = 0.20, }
+}
+sound GSE_Ambientmusic_Adulthood
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_Ambientmusic_Adulthood.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_TheKilling
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_TheKilling.ogg, volume = 0.20, }
+}
+
+sound GSE_BattleMusic_NoTurningBack
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_NoTurningBack.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_TheFleshSurrounds
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_TheFleshSurrounds.ogg, volume = 0.20, }
+}
+
 }
 
