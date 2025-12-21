@@ -3,3 +3,5 @@ id=OccultZombieBaseNWO
 authors=Mystery
 poster=poster.png
 description= na
+pack=LC_PackFile
+tiledef=LC_tiledefinitions 9543
