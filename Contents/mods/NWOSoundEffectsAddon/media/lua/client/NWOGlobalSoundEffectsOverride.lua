@@ -104,6 +104,13 @@ GSE_SoundCategories = {
         "GSE_AmbientMusic_BeginningOfTheEnd",
         "GSE_Ambientmusic_Adulthood",
         "GSE_AmbientMusic_TheFleshSurrounds",
+        "GSE_AmbientMusic_BootsThroughTheUndergrowth",
+        "GSE_AmbientMusic_Doomlord",
+        "GSE_AmbientMusic_Meat",
+        "GSE_AmbientMusic_RHNegative",
+        "GSE_AmbientMusic_SlateColoredStorm",
+        "GSE_AmbientMusic_Sand",
+        "GSE_AmbientMusic_AWayOut",
 
     },
     ["Animals"] = {
@@ -149,6 +156,7 @@ GSE_SoundCategories = {
         "GSE_BattleMusic_CombatSkills",
         "GSE_BattleMusic_TheKilling",
         "GSE_BattleMusic_NoTurningBack",
+        "GSE_BattleMusic_Claustrophobia",
     },
     ["Infected"] = {
     },

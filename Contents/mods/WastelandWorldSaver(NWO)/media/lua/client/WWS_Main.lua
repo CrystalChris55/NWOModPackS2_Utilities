@@ -8,6 +8,8 @@ WWS_Main = WWS_Main or {
 local knownSafeZones = {
     {2872, 962, 3536, 1194},
     {3021, 1259, 3141, 1349},
+    {3537, 1079, 3600, 1152},
+    {3600, 1152, 3709, 1190},
 }
 
 -- Function to check if coordinates are within any safe zone

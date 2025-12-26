@@ -1455,6 +1455,61 @@ sound GSE_AmbientMusic_TheFleshSurrounds
 	maxInstancesPerEmitter = 1,
 	clip { file = media/sound/GSE_AmbientMusic_TheFleshSurrounds.ogg, volume = 0.20, }
 }
+sound GSE_BattleMusic_Claustrophobia
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_BattleMusic_Claustrophobia.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_BootsThroughTheUndergrowth
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_BootsThroughTheUndergrowth.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_Doomlord
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_Doomlord.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_Meat
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_Meat.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_RHNegative
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_RHNegative.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_SlateColoredStorm
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_SlateColoredStorm.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_Sand
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_Sand.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_AWayOut
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_AWayOut.ogg, volume = 0.20, }
+}
 
 }
 
