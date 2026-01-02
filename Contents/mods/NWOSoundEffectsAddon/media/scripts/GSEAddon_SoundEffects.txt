@@ -1511,5 +1511,18 @@ sound GSE_AmbientMusic_AWayOut
 	clip { file = media/sound/GSE_AmbientMusic_AWayOut.ogg, volume = 0.20, }
 }
 
+sound GSE_AmbientMusic_BoundUniverse
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_BoundUniverse.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_FollowingADream
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_FollowingADream.ogg, volume = 0.20, }
+}
 }
 

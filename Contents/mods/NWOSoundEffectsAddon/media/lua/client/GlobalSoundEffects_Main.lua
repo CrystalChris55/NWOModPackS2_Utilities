@@ -5,6 +5,9 @@ local GlobalSoundEffects = {
     soundEmitter = FMODSoundEmitter.new(),
     currentSound = nil,
     originalSoundVolume = getSoundManager():getSoundVolume(),
+    isLooping = false,
+    loopingSoundName = nil,
+    loopingArgs = nil,
 };
 
 function GlobalSoundEffects.init()
@@ -28,8 +31,18 @@ end
 
 function GlobalSoundEffects.update()
     GlobalSoundEffects.soundEmitter:tick()
-    if not GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
-        GlobalSoundEffects.restoreVolume();
+    
+    -- Check if looping is enabled and sound has finished
+    if GlobalSoundEffects.isLooping and GlobalSoundEffects.loopingSoundName and GlobalSoundEffects.loopingArgs then
+        if not GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
+            -- Restart the looping sound
+            GlobalSoundEffects.currentSound = GlobalSoundEffects.soundEmitter:playSoundImpl(GlobalSoundEffects.loopingSoundName, false, nil);
+        end
+    else
+        -- If not looping, restore volume when sound finishes
+        if not GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
+            GlobalSoundEffects.restoreVolume();
+        end
     end
 end
 
@@ -47,6 +60,10 @@ function GlobalSoundEffects.stop()
         GlobalSoundEffects.soundEmitter:stopSoundLocal(GlobalSoundEffects.currentSound);
         GlobalSoundEffects.currentSound = nil;
     end
+    -- Clear looping state
+    GlobalSoundEffects.isLooping = false;
+    GlobalSoundEffects.loopingSoundName = nil;
+    GlobalSoundEffects.loopingArgs = nil;
 end
 
 function GlobalSoundEffects.setVolume(value)
@@ -70,7 +87,7 @@ function GlobalSoundEffects.ReceiveAudio(args)
     if not playerObj then return; end
 
     if playerObj:getAccessLevel() == "Admin" or isDebugEnabled() then
-        print('[Global Sound Effects] ' .. tostring(args.audioSFX) .. "  volume:" .. tostring(args.volume) .. " soundGlobal:" .. tostring(args.soundGlobal) .. " x:" .. args.x .. " y:" .. args.y .. " z:" .. args.z .. " radius:" .. args.radius);
+        print('[Global Sound Effects] ' .. tostring(args.audioSFX) .. "  volume:" .. tostring(args.volume) .. " soundGlobal:" .. tostring(args.soundGlobal) .. " looping:" .. tostring(args.looping) .. " x:" .. args.x .. " y:" .. args.y .. " z:" .. args.z .. " radius:" .. args.radius);
     end
 
     if tostring(args.audioSFX) == "GSE_stop" then
@@ -80,6 +97,17 @@ function GlobalSoundEffects.ReceiveAudio(args)
         if args.soundGlobal then
             GlobalSoundEffects.playSound(args.audioSFX)
             GlobalSoundEffects.setVolume(args.volume)
+            
+            -- Set looping state
+            if args.looping then
+                GlobalSoundEffects.isLooping = true;
+                GlobalSoundEffects.loopingSoundName = args.audioSFX;
+                GlobalSoundEffects.loopingArgs = args;
+            else
+                GlobalSoundEffects.isLooping = false;
+                GlobalSoundEffects.loopingSoundName = nil;
+                GlobalSoundEffects.loopingArgs = nil;
+            end
         else
             -- calculate the distance between the player and the sound source
             local playerX, playerY = playerObj:getX(), playerObj:getY();
@@ -89,6 +117,17 @@ function GlobalSoundEffects.ReceiveAudio(args)
             if distance <= args.radius then
                 GlobalSoundEffects.playSound(args.audioSFX)
                 GlobalSoundEffects.setVolume(args.volume)
+                
+                -- Set looping state
+                if args.looping then
+                    GlobalSoundEffects.isLooping = true;
+                    GlobalSoundEffects.loopingSoundName = args.audioSFX;
+                    GlobalSoundEffects.loopingArgs = args;
+                else
+                    GlobalSoundEffects.isLooping = false;
+                    GlobalSoundEffects.loopingSoundName = nil;
+                    GlobalSoundEffects.loopingArgs = nil;
+                end
             end
         end
     end

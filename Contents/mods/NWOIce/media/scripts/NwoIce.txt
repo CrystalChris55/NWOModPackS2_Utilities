@@ -536,5 +536,48 @@ item NWOWaistHotPants
 		WindResistance = 0.10,
 		WorldStaticModel = ShortShorts_Ground,
 	}
+	item Armour_ShoulderPad_R
+		{
+			DisplayName = Tanned Leather Shoulder Pad Right,
+			DisplayCategory = FrockinLeather,
+			Type = Clothing,
+			Icon = TL_Armguards,
+			BiteDefense = 60,
+			BodyLocation = ShoulderpadRight,
+			ClothingItem = Armour_ShoulderPad_R,
+			Weight = 0.8,
+			RunSpeedModifier = 0.98,
+			ScratchDefense = 80,
+			ConditionLowerChanceOneIn = 3,
+			ConditionMax = 5,
+			CanHaveHoles = false,
+			WorldStaticModel = Shoulderpad_ArticulatedSpike_R,
+			FabricType = Leather,
+			Tooltip  = Tooltip_item_AltLook,
+			ClothingItemExtra =  Armour_ShoulderPad_L,
+			ClothingItemExtraOption = OtherSide,
+	}
+	
+	item Armour_ShoulderPad_L
+		{
+			DisplayName = Tanned Leather Shoulder Pad Left,
+			DisplayCategory = FrockinLeather,
+			Type = Clothing,
+			Icon = TL_Armguards,
+			BiteDefense = 60,
+			BodyLocation = ShoulderpadLeft,
+			ClothingItem = Armour_ShoulderPad_L,
+			Weight = 0.8,
+			RunSpeedModifier = 0.98,
+			ScratchDefense = 80,
+			ConditionLowerChanceOneIn = 3,
+			ConditionMax = 5,
+			CanHaveHoles = false,
+			WorldStaticModel = Shoulderpad_ArticulatedSpike_R,
+			FabricType = Leather,
+			Tooltip  = Tooltip_item_AltLook,
+			ClothingItemExtra =  Armour_ShoulderPad_R,
+			ClothingItemExtraOption = OtherSide,
+	}
 
 }

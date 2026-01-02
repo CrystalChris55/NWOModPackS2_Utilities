@@ -136,8 +136,20 @@
         <path>media/clothing/clothingItems/NWOHotPants.xml</path>
         <guid>NWO-ICE-C00000-000000000030</guid>
     </files>
+
     <files>
         <path>media/clothing/clothingItems/NWOWaistHotPants.xml</path>
         <guid>NWO-ICE-C00000-000000000031</guid>
     </files>
+
+    <files>
+        <path>media/clothing/clothingItems/Armour_ShoulderPad_L.xml</path>
+        <guid>NWO-ICE-C00000-000000000032</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/Armour_ShoulderPad_R.xml</path>
+        <guid>NWO-ICE-C00000-000000000033</guid>
+    </files>
+
 </fileGuidTable>

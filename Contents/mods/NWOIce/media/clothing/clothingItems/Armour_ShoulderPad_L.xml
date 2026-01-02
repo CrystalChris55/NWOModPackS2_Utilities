@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>Skinned\Clothes\Bob_ArticShoulder_L</m_MaleModel>
+	<m_FemaleModel>Skinned\Clothes\Kate_ArticShoulder_L</m_FemaleModel>
+	<m_AltMaleModel>Skinned\Clothes\Bob_ArticShoulder_L_ALT</m_AltMaleModel>
+	<m_AltFemaleModel>Skinned\Clothes\Kate_ArticShoulder_L_ALT</m_AltFemaleModel>
+	<m_GUID>NWO-ICE-C00000-000000000032</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_MasksFolder>none</m_MasksFolder>
+	<textureChoices>clothes\Leather\ShoulderPad_LeatherTanned</textureChoices>
+	<textureChoices>clothes\Leather\ShoulderPad_LeatherTanned_1</textureChoices>
+</clothingItem>

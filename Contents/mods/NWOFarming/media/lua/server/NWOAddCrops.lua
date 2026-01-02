@@ -230,7 +230,7 @@ BTSE.Farming:addNewCrop({
 BTSE.Farming:addNewCrop({
     group               = "IGUI_NWO_Farming",
     name = "Carrots",
-    seedItemType = "farming.CarrotBagSeed",
+    seedItemType = "farming.CarrotSeed",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
     harvestItemType = "Base.Carrot",
@@ -425,7 +425,7 @@ BTSE.Farming:addNewCrop({
     seedItemType = "NWOFarming.NWODesertPoppiesSeeds",
     seedsPerPlot = 4,
     seedsPerVegetable = 3,
-    harvestItemType = "NWOFarming.NWODesertPoppies",
+    harvestItemType = "NWOFarming.NWOPoppies",
     normalHarvestMin = 2,
     normalHarvestMax = 5,
     abundantHarvestMin = 7,

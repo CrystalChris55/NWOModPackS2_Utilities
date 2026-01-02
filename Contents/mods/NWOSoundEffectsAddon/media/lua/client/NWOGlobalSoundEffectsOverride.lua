@@ -111,6 +111,8 @@ GSE_SoundCategories = {
         "GSE_AmbientMusic_SlateColoredStorm",
         "GSE_AmbientMusic_Sand",
         "GSE_AmbientMusic_AWayOut",
+        "GSE_AmbientMusic_BoundUniverse",
+        "GSE_AmbientMusic_FollowingADream",
 
     },
     ["Animals"] = {
@@ -209,6 +211,7 @@ function GlobalSoundEffects_Panel:new(x, y, width, height, playerObj, square)
     o.playButtonWidth = o.playButtonTex and o.playButtonTex:getWidth() or 13
 
     o.isSoundGlobal = true
+    o.isLooping = false
 
     o.selectX = square:getX()
     o.selectY = square:getY()
@@ -289,6 +292,25 @@ function GlobalSoundEffects_Panel:initialise()
     self.pickNewSq:instantiate()
     self.pickNewSq.borderColor = {r = 1, g = 1, b = 1, a = 0.1}
     self:addChild(self.pickNewSq)
+    y = y + 30
+
+    -- Add looping checkbox
+    self.loopingCheckbox =
+        ISTickBox:new(
+        10,
+        y,
+        200,
+        20,
+        "",
+        self,
+        GlobalSoundEffects_Panel.onLoopingChange
+    )
+    self.loopingCheckbox:initialise()
+    self:addChild(self.loopingCheckbox)
+    self.loopingCheckbox:addOption("Loop Audio")
+    self.loopingCheckbox.selected[1] = false
+    self.isLooping = false
+    
     y = y + 30
 
     self.titlesList = ISScrollingListBox:new(10, y, self.width - 20, self.height - (5 + btnHgt + 5) - y)
@@ -436,6 +458,16 @@ function GlobalSoundEffects_Panel:onBoolOptionsChange(index, selected)
     end
 end
 
+function GlobalSoundEffects_Panel:onLoopingChange(index, selected)
+    if index == 1 then
+        if selected then
+            self.isLooping = true
+        else
+            self.isLooping = false
+        end
+    end
+end
+
 function GlobalSoundEffects_Panel:addMarker(square, radius)
     self.marker = getWorldMarkers():addGridSquareMarker(square, 0.0, 0.45, 1.0, true, radius)
     self.marker:setScaleCircleTexture(true)
@@ -470,6 +502,7 @@ function GlobalSoundEffects_Panel:onCommand(effect, command)
                 audioSFX = effect, 
                 volume = self.volumeSlider:getCurrentValue(),
                 soundGlobal = self.isSoundGlobal,
+                looping = self.isLooping,
                 x = self.selectX, 
                 y = self.selectY, 
                 z = self.selectZ, 
