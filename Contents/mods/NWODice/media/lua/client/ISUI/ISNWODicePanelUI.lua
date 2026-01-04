@@ -81,7 +81,9 @@ function ISNWODicePanelUI:UpdateMovementHighlight()
         local radius = 7
         
         local selectedArmour = self.armourComboBox:getSelectedText()
-        if selectedArmour == "Heavy Armour" then
+        if selectedArmour == "Medium Armour" then
+            radius = radius - 1
+        elseif selectedArmour == "Heavy Armour" then
             radius = radius - 2
         end
         
