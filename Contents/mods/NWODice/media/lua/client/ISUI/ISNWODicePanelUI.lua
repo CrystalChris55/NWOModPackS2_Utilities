@@ -55,13 +55,13 @@ function ISNWODicePanelUI:OnUpdateArmour()
         self.armourPoints = 0
         NWODiceUtils.sendMessage(self.character, username .. " set their armour to None!")
     elseif selectedArmour == "Light Armour" then
-        self.armourPoints = 1
+        self.armourPoints = 2
         NWODiceUtils.sendMessage(self.character, username .. " set their armour to Light!")
     elseif selectedArmour == "Medium Armour" then
-        self.armourPoints = 2
+        self.armourPoints = 4
         NWODiceUtils.sendMessage(self.character, username .. " set their armour to Medium!")
     elseif selectedArmour == "Heavy Armour" then
-        self.armourPoints = 3
+        self.armourPoints = 8
         NWODiceUtils.sendMessage(self.character, username .. " set their armour to Heavy!")
     end
 
@@ -78,15 +78,15 @@ function ISNWODicePanelUI:UpdateMovementHighlight()
             self.marker:remove()
         end
 
-        local radius = 6
+        local radius = 7
+        
+        local selectedArmour = self.armourComboBox:getSelectedText()
+        if selectedArmour == "Heavy Armour" then
+            radius = radius - 2
+        end
+        
         if self.actionToggleButton and self.actionToggleButton.isToggledOn then
             radius = radius - 3
-            local selectedArmour = self.armourComboBox:getSelectedText()
-            if selectedArmour == "Medium Armour" then
-                radius = radius - 1
-            elseif selectedArmour == "Heavy Armour" then
-                radius = radius - 2
-            end
         end
 
         self.marker = getWorldMarkers():addGridSquareMarker(self.character:getSquare(), 0, 1, 0.0, true, radius)
@@ -244,7 +244,7 @@ function ISNWODicePanelUI:onArmourButtonClick(button, x, y)
 
     local clicked = tonumber(button.internal)
     local current = self.armourPoints or 0
-    local maxValue = 3
+    local maxValue = 8
     if clicked > current then
         if current < maxValue then
             self.armourPoints = current + 1
@@ -265,7 +265,7 @@ function ISNWODicePanelUI:onHealthButtonClick(button, x, y)
 
     local clicked = tonumber(button.internal)
     local current = self.healthPoints or 0
-    local maxValue = 6
+    local maxValue = 8
     if clicked > current then
         if current < maxValue then
             self.healthPoints = current + 1
@@ -556,7 +556,6 @@ function ISNWODicePanelUI:createChildren()
             self.skillComboBox:addOptionWithData(perkName, perkName)
         end
     end
-    self.skillComboBox:addOptionWithData("Nimble", "Nimble")
     self.skillComboBox:addOptionWithData("Reloading", "Reloading")
     self:addChild(self.skillComboBox)
 
@@ -748,22 +747,25 @@ function ISNWODicePanelUI:createChildren()
     self:addChild(self.armourComboBox)
 
     self.armourPoints = 0;
-    local newButtonWidth = 30
-    local newButtonHeight = 30
-    local newVerticalSpacing = 8
+    local armourButtonWidth = 30
+    local armourButtonHeight = 30
+    local armourHorizontalSpacing = 2
+    local armourVerticalSpacing = 5
 
     local buttonsAreaTop = self.armourComboBox:getBottom() + 10
-    local buttonsAreaHeight = 3 * newButtonWidth + 2 * newVerticalSpacing
-    local bottomY = buttonsAreaTop + buttonsAreaHeight - newButtonHeight
-    local baseX = self.rightSection.x + self.rightSection.width / 2 - newButtonWidth / 2
+    local buttonsPerRow = 4
+    local totalRowWidth = (armourButtonWidth * buttonsPerRow) + (armourHorizontalSpacing * (buttonsPerRow - 1))
+    local startX = self.rightSection.x + (self.rightSection.width - totalRowWidth) / 2
 
     self.armourButtons = {}
 
-     for i = 1, 3 do
-        local xOffset = (i % 2 == 1) and -12 or 12
-        local xPos = baseX + xOffset
-        local yPos = bottomY - (i - 1) * (newButtonHeight + newVerticalSpacing)
-        local btn = ISButton:new(xPos, yPos, newButtonWidth, newButtonHeight, "", self, self.onArmourButtonClick)
+    for i = 1, 8 do
+        local row = math.floor((i - 1) / buttonsPerRow)
+        local col = (i - 1) % buttonsPerRow
+        local xPos = startX + (col * (armourButtonWidth + armourHorizontalSpacing))
+        local yPos = buttonsAreaTop + (row * (armourButtonHeight + armourVerticalSpacing))
+        
+        local btn = ISButton:new(xPos, yPos, armourButtonWidth, armourButtonHeight, "", self, self.onArmourButtonClick)
         btn:initialise()
         btn:instantiate()
         btn.internal = tostring(i)
@@ -781,7 +783,7 @@ function ISNWODicePanelUI:createChildren()
         table.insert(self.armourButtons, btn)
     end
 
-    local armourSectionHeight = buttonsAreaTop + buttonsAreaHeight - self.rightSection.y + 10
+    local armourSectionHeight = buttonsAreaTop + (2 * (armourButtonHeight + armourVerticalSpacing)) - self.rightSection.y + 5
     self.rightSectionDividerY = self.rightSection.y + armourSectionHeight
 
     local healthHeaderLabel = ISLabel:new(self.rightSection.x + self.rightSection.width / 2, self.rightSectionDividerY + 5, 20, "Health Tracker", 1, 1, 1, 1, UIFont.Small, true)
@@ -792,22 +794,25 @@ function ISNWODicePanelUI:createChildren()
     local healthModifier = NWODiceUtils.getFitnessMultiplier(getPlayer())
     self.healthPoints = self.healthPoints + healthModifier.HP
 
-    local newHealthButtonWidth = 30
-    local newHealthButtonHeight = 30
-    local newHealthVerticalSpacing = 1
+    local healthButtonWidth = 30
+    local healthButtonHeight = 30
+    local healthHorizontalSpacing = 2
+    local healthVerticalSpacing = 5
 
     local healthAreaTop = healthHeaderLabel:getBottom() + 10
-    local healthAreaHeight = 6 * newHealthButtonHeight + 5 * newHealthVerticalSpacing
-    local healthBottomY = healthAreaTop + healthAreaHeight - newHealthButtonHeight
-    local healthBaseX = self.rightSection.x + self.rightSection.width / 2 - newHealthButtonWidth / 2
+    local healthButtonsPerRow = 3
+    local totalHealthRowWidth = (healthButtonWidth * healthButtonsPerRow) + (healthHorizontalSpacing * (healthButtonsPerRow - 1))
+    local healthStartX = self.rightSection.x + (self.rightSection.width - totalHealthRowWidth) / 2
 
     self.healthButtons = {}
 
     for i = 1, 6 do
-        local xOffset = (i % 2 == 1) and -12 or 12
-        local xPos = healthBaseX + xOffset
-        local yPos = healthBottomY - (i - 1) * (newHealthButtonHeight + newHealthVerticalSpacing)
-        local healthBtn = ISButton:new(xPos, yPos, newHealthButtonWidth, newHealthButtonHeight, "", self,
+        local row = math.floor((i - 1) / healthButtonsPerRow)
+        local col = (i - 1) % healthButtonsPerRow
+        local xPos = healthStartX + (col * (healthButtonWidth + healthHorizontalSpacing))
+        local yPos = healthAreaTop + (row * (healthButtonHeight + healthVerticalSpacing))
+        
+        local healthBtn = ISButton:new(xPos, yPos, healthButtonWidth, healthButtonHeight, "", self,
             self.onHealthButtonClick)
         healthBtn:initialise()
         healthBtn:instantiate()
@@ -826,7 +831,7 @@ function ISNWODicePanelUI:createChildren()
         table.insert(self.healthButtons, healthBtn)
     end
 
-    local healthComboY = healthAreaTop + healthAreaHeight + 10
+    local healthComboY = healthAreaTop + (2 * (healthButtonHeight + healthVerticalSpacing)) + 5
 
     self.healthStatusComboBox = ISComboBox:new(self.rightSection.x + comboMargin, healthComboY, comboWidth, comboHeight)
     self.healthStatusComboBox:initialise()
