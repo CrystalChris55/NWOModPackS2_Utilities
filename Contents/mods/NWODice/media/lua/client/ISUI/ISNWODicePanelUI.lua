@@ -559,6 +559,10 @@ function ISNWODicePanelUI:createChildren()
         end
     end
     self.skillComboBox:addOptionWithData("Reloading", "Reloading")
+    self.skillComboBox:addOptionWithData("Nimble", "Nimble")
+    self.skillComboBox:addOptionWithData("Strength", "Strength")
+    self.skillComboBox:addOptionWithData("Fitness", "Fitness")
+    self.skillComboBox:addOptionWithData("Reloading", "Reloading")
     self:addChild(self.skillComboBox)
 
     self.skillRollButton = ISButton:new(skillLabel.x - 35, skillLabelY - 10, 35, 35, "", self,
