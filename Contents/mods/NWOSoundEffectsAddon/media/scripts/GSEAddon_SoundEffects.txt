@@ -1524,5 +1524,55 @@ sound GSE_AmbientMusic_FollowingADream
 	maxInstancesPerEmitter = 1,
 	clip { file = media/sound/GSE_AmbientMusic_FollowingADream.ogg, volume = 0.20, }
 }
+sound GSE_CombatMusic_RelentlessHeaps
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_CombatMusic_RelentlessHeaps.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_SweepsOfDesert
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_SweepsOfDesert.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_AboveAllDreams
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_AboveAllDreams.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_EmpireSystems
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_EmpireSystems.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_DecayWaves
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_DecayWaves.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_PointSur
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_PointSur.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbienceMusic_SmallishCirculation
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbienceMusic_SmallishCirculation.ogg, volume = 0.20, }
+}
+
+
 }
 
