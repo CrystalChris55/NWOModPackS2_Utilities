@@ -1,8 +1,8 @@
+-- NWODice_RollUtils.lua
 local NWODiceRollUtils = {}
 local NWODiceModifiers = require("NWODice_Modifiers")
 local NWODiceUtils = require("NWODice_Utils")
 local NWODiceMaps = require("NWODice_Maps")
-local NWODiceEnvironment = require("NWODice_WeatherPenalties")
 
 function NWODiceRollUtils.getHelpModifier()
     local helpMod = 0
@@ -41,21 +41,17 @@ function NWODiceRollUtils.rollInitiative(character)
     local baseRoll = 0
     local modifiers = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "INI")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Half of nimble level
     local nimbleLevel = character:getPerkLevel(Perks.Nimble)
     local nimbleModifier = math.floor(nimbleLevel / 2)
     modifiers = modifiers + nimbleModifier
 
-    -- 4- Armour Modifier
     local panelInstance = ISNWODicePanelUI.instance
     if not panelInstance then return end
 
@@ -71,7 +67,6 @@ function NWODiceRollUtils.rollInitiative(character)
         modifiers = modifiers - 2
     end
 
-    -- 5- Help Modifiers
     if panelInstance.help1TickBox and panelInstance.help1TickBox.selected[1] then
         modifiers = modifiers + 3
     end
@@ -96,20 +91,16 @@ function NWODiceRollUtils.rollMeleeAttack(character)
     local isCritical = false
     local damage = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "MATK")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Strength Modifiers
     local strengthMod = NWODiceUtils.getStrengthMultiplier(character)
     modifiers = modifiers + strengthMod.MATK
 
-    -- 4- Weapon type modifier. If no weapon, use Nimble as fallback
     local weapon = character:getPrimaryHandItem()
     local mainCategory = nil
     local perk = Perks.Nimble
@@ -225,7 +216,6 @@ else
         end
     end
 
-    -- 6- Modifier based on injury
     local instance = ISNWODicePanelUI.instance
     if instance then
         local injuryComboBox = instance.healthStatusComboBox
@@ -242,7 +232,6 @@ else
             end
         end
 
-        -- 7- Help Modifiers
         if instance.help1TickBox and instance.help1TickBox.selected[1] then
             modifiers = modifiers + 3
         end
@@ -269,20 +258,16 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     local baseRoll = 0
     local modifiers = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "MDEF")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Strength Modifiers
     local strengthMod = NWODiceUtils.getStrengthMultiplier(character)
     modifiers = modifiers + strengthMod.MDEF
 
-    -- 4- Weapon type modifier. If no weapon, use Nimble as fallback
     local weapon = character:getPrimaryHandItem()
     local mainCategory = nil
     local perk = Perks.Nimble
@@ -316,7 +301,6 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     end
     modifiers = modifiers + weaponPerkModifier
 
-    -- 5- Modifier based on injury
     local instance = ISNWODicePanelUI.instance
     if instance then
         local injuryComboBox = instance.healthStatusComboBox
@@ -333,7 +317,6 @@ function NWODiceRollUtils.rollMeleeDefence(character)
             end
         end
 
-        -- 6- Help Modifiers
         if instance.help1TickBox and instance.help1TickBox.selected[1] then
             modifiers = modifiers + 3
         end
@@ -371,7 +354,6 @@ function NWODiceRollUtils.rollRangedAttack(character)
     local totalResult = 0
     local damage = 0
     local isCritical = false
-    local totalPenalty = 0
     local weaponCategoryName = nil
 
     local weapon = character and character:getPrimaryHandItem() or nil
@@ -519,7 +501,6 @@ function NWODiceRollUtils.rollRangedAttack(character)
                 modifiers = modifiers - 2
             end
 
-            -- Help Modifiers
             if instance.help1TickBox and instance.help1TickBox.selected[1] then
                 modifiers = modifiers + 3
             end
@@ -527,11 +508,6 @@ function NWODiceRollUtils.rollRangedAttack(character)
                 modifiers = modifiers + 6
             end
         end
-
-        local weatherPenalty = NWODiceEnvironment.getWeatherPenalty(character) or 0
-        local lightPenalty = NWODiceEnvironment.getLightLevelPenalty(character) or 0
-        totalPenalty = math.ceil((weatherPenalty + lightPenalty) * 2)
-        modifiers = modifiers - totalPenalty
 
         totalResult = baseRoll + modifiers
     end
@@ -542,7 +518,6 @@ function NWODiceRollUtils.rollRangedAttack(character)
         totalResult = totalResult,
         isCritical = isCritical,
         damage = damage,
-        environmentalPenalty = totalPenalty,
         weaponCategory = weaponCategoryName
     }
     NWODiceUtils.sendRollResult(character, "Ranged Attack", result)
@@ -604,16 +579,13 @@ function NWODiceRollUtils.rollRangedDefense(character)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RDEF")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Cover state modifier
     local instance = ISNWODicePanelUI.instance
     if instance then
         local inCover = instance.coverTickBox.selected[1]
@@ -622,7 +594,6 @@ function NWODiceRollUtils.rollRangedDefense(character)
         end
     end
 
-    -- 4- Modifier based on injury
     if instance then
         local injuryComboBox = instance.healthStatusComboBox
         if injuryComboBox then
@@ -658,25 +629,16 @@ function NWODiceRollUtils.rollHiding(character)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "STL")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Sneaking Level Modifier
     local sneakPerkLevel = character:getPerkLevel(Perks.Sneak)
     local sneakPerkModifier = math.floor(sneakPerkLevel / 2)
     modifiers = modifiers + sneakPerkModifier
-
-    -- 4 Environmental Bonuses (Calculated from penalties)
-    local weatherPenalty = NWODiceEnvironment.getWeatherPenalty(character)
-    local lightPenalty = NWODiceEnvironment.getLightLevelPenalty(character)
-    local totalBonus = math.ceil((weatherPenalty + lightPenalty) * 2)
-    modifiers = modifiers + totalBonus
 
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
@@ -697,35 +659,17 @@ function NWODiceRollUtils.rollPerception(character)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "PER")
     modifiers = modifiers + traitsModifiers
-    
 
-    -- 3- +2 Flat Modifier
     modifiers = modifiers + 2
 
-    -- 4- Environmental Bonuses (inverted from penalties - good weather/light helps perception)
-    local weatherPenalty = NWODiceEnvironment.getWeatherPenalty(character)
-    local lightPenalty = NWODiceEnvironment.getLightLevelPenalty(character)
-    local maxWeatherPenalty = 3
-    local maxLightPenalty = 1
-    local weatherBonus = maxWeatherPenalty - weatherPenalty
-    local lightBonus = maxLightPenalty - lightPenalty
-    local totalBonus = math.ceil(weatherBonus + lightBonus)
-    
-    print("[NWODice Perception] Weather Penalty: " .. weatherPenalty .. ", Light Penalty: " .. lightPenalty)
-    print("[NWODice Perception] Weather Bonus: " .. weatherBonus .. ", Light Bonus: " .. lightBonus .. ", Total Bonus: " .. totalBonus)
-    
-    modifiers = modifiers + totalBonus
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
      
-    -- 5- Final Result
     totalResult = baseRoll + modifiers
 
     local result =
@@ -744,12 +688,10 @@ function NWODiceRollUtils.rollSkill(character)
     local totalResult = 0
     local skillText = "ERROR: SKILL NOT FOUND"
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Half selected skill modifier
     local instance = ISNWODicePanelUI.instance
     if instance then
         local skillComboBox = instance.skillComboBox
@@ -784,16 +726,13 @@ function NWODiceRollUtils.rollRobustness(character)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "ROB")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- Sneaking Level Modifier
     local sneakingPerkLevel = character:getPerkLevel(Perks.Fitness)
     local sneakingPerkModifier = math.floor(sneakingPerkLevel / 2)
     modifiers = modifiers + sneakingPerkModifier
@@ -817,16 +756,13 @@ function NWODiceRollUtils.rollResolve(character)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
     baseRoll = roll1 + roll2
 
-    -- 2- Traits Modifiers
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RSV")
     modifiers = modifiers + traitsModifiers
 
-    -- 3- +3 flat modifier
     modifiers = modifiers + 3
 
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
@@ -918,15 +854,12 @@ function NWODiceRollUtils.rollInjury(character, number)
     local modifiers = 0
     local totalResult = 0
 
-    -- 1- Dice Roll
     local baseRoll = ZombRand(1, 21)
 
-    -- 2- Modifiers
     modifiers = modifiers + number
 
     totalResult = baseRoll + modifiers
 
-    -- 3- Get mapped injury
     local injury = NWODiceMaps.InjuriesMap[totalResult]
 
     if totalResult < 1 then
