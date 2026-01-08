@@ -14,6 +14,7 @@ addSafeZone(2872, 962, 3536, 1194)
 addSafeZone(3021, 1253, 3141, 1349)
 addSafeZone(3537, 1079, 3600, 1152)
 addSafeZone(3600, 1152, 3664, 1190)
+addSafeZone(9406, 17475, 10471, 17760)
 
 local function inSafeZone(x, y)
     for _, z in ipairs(safeZones) do

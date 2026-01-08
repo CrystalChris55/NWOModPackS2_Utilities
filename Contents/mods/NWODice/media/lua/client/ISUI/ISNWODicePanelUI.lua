@@ -101,44 +101,13 @@ function ISNWODicePanelUI:UpdateMovementHighlight()
     end
 end
 
-function ISNWODicePanelUI:UpdateThrowableHighlight()
-    if self.throwableMarker then
-        self.throwableMarker:remove()
-        self.throwableMarker = nil
-    end
-
-    local selectedThrowable = self.throwableComboBox:getSelectedText()
-    if selectedThrowable == "None" then
-        return
-    end
-
-    local mouseX = getMouseX()
-    local mouseY = getMouseY()
-    local playerNum = self.character:getPlayerNum()
-    
-    local square = getCell():getGridSquare(
-        screenToIsoX(playerNum, mouseX, mouseY, 0),
-        screenToIsoY(playerNum, mouseX, mouseY, 0),
-        0
-    )
-
-    if not square then return end
-
-    local size = 0
-    if selectedThrowable == "Molotov" then
-        size = 2
-    elseif selectedThrowable == "Smoke Bomb" then
-        size = 3
-    end
-
-    self.throwableMarker = getWorldMarkers():addGridSquareMarker(square, 1, 0.5, 0, false, size)
+function ISNWODicePanelUI:onCoverToggle()
 end
 
-function ISNWODicePanelUI:OnThrowableChange()
-    if self.throwableMarker then
-        self.throwableMarker:remove()
-        self.throwableMarker = nil
-    end
+function ISNWODicePanelUI:onHelp1Toggle()
+end
+
+function ISNWODicePanelUI:onHelp2Toggle()
 end
 
 function ISNWODicePanelUI:validateTreatmentRange(text)
@@ -165,7 +134,10 @@ function ISNWODicePanelUI:onRoll(btn, x, y)
         internal == "Robustness" or
         internal == "Resolve" or
         internal == "Hiding" or
-        internal == "Perception" then
+        internal == "Perception" or
+        internal == "Nimble" or
+        internal == "Strength" or
+        internal == "Fitness" then
         self:startCooldown(NWODiceMaps.CooldownGroups.Dice)
     elseif internal == "Normal DIS" or internal == "Medium DIS" or internal == "Death Zone DIS" or internal == "Injury" then
         self:startCooldown(NWODiceMaps.CooldownGroups.DeathInjury)
@@ -179,12 +151,20 @@ function ISNWODicePanelUI:onRoll(btn, x, y)
         NWODiceRollUtils.rollMeleeDefence(self.character)
     elseif internal == "Ranged Attack" then
         NWODiceRollUtils.rollRangedAttack(self.character)
+    elseif internal == "Throwable Attack" then
+        NWODiceRollUtils.rollThrowableAttack(self.character)
     elseif internal == "Ranged Defence" then
         NWODiceRollUtils.rollRangedDefense(self.character)
     elseif internal == "Hiding" then
         NWODiceRollUtils.rollHiding(self.character)
     elseif internal == "Perception" then
         NWODiceRollUtils.rollPerception(self.character)
+    elseif internal == "Nimble" then
+        NWODiceRollUtils.rollNimble(self.character)
+    elseif internal == "Strength" then
+        NWODiceRollUtils.rollStrength(self.character)
+    elseif internal == "Fitness" then
+        NWODiceRollUtils.rollFitness(self.character)
     elseif internal == "Skill" then
         NWODiceRollUtils.rollSkill(self.character)
     elseif internal == "Robustness" then
@@ -208,24 +188,6 @@ function ISNWODicePanelUI:onRoll(btn, x, y)
             self.modal.font = UIFont.NewLarge
         end
     end
-end
-
-function ISNWODicePanelUI:createRollLabelWithButton(yPos, labelText)
-    local label = ISLabel:new(self.combatBorder.x + 50, yPos, 10, labelText, 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(label)
-
-    local button = ISButton:new(label.x - 35, label.y - 10, 35, 35, "", self,
-        ISNWODicePanelUI.onRoll)
-    button:initialise()
-    button:instantiate()
-    button:setImage(getTexture("media/ui/dice.png"))
-    button:forceImageSize(35, 35)
-    button:setBorderRGBA(1, 1, 1, 0)
-    button.tooltip = "Roll: " .. labelText
-    button.internal = NWODiceMaps.DiceMap[labelText]
-    self:addChild(button)
-
-    table.insert(self.combatRollButtons, { label = label, button = button })
 end
 
 function ISNWODicePanelUI:updateArmourButtons()
@@ -469,7 +431,7 @@ function ISNWODicePanelUI:createChildren()
     local combatBorderX = centerX
     local combatBorderY = contentStartY
     local combatBorderWidth = centerWidth
-    local combatBorderHeight = boxHeight
+    local combatBorderHeight = 220
 
     self.combatBorder = {
         x = combatBorderX,
@@ -481,13 +443,75 @@ function ISNWODicePanelUI:createChildren()
     self.combatRollButtons = {}
     local yStart = combatBorderY + 20
     local spacing = 35
+    local leftColumnX = combatBorderX + 50
+    local rightColumnX = combatBorderX + combatBorderWidth / 2 + 50
 
-    self:createRollLabelWithButton(yStart, "Melee Attack Roll")
-    self:createRollLabelWithButton(yStart + spacing, "Melee Defence Roll")
-    self:createRollLabelWithButton(yStart + spacing * 2, "Ranged Attack Roll")
-    self:createRollLabelWithButton(yStart + spacing * 3, "Ranged Defence Roll")
+    local meleeAttackLabel = ISLabel:new(leftColumnX, yStart, 10, "Melee Attack Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(meleeAttackLabel)
+    local meleeAttackButton = ISButton:new(meleeAttackLabel.x - 35, meleeAttackLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    meleeAttackButton:initialise()
+    meleeAttackButton:instantiate()
+    meleeAttackButton:setImage(getTexture("media/ui/dice.png"))
+    meleeAttackButton:forceImageSize(35, 35)
+    meleeAttackButton:setBorderRGBA(1, 1, 1, 0)
+    meleeAttackButton.tooltip = "Roll: Melee Attack Roll"
+    meleeAttackButton.internal = "Melee Attack"
+    self:addChild(meleeAttackButton)
+    table.insert(self.combatRollButtons, { label = meleeAttackLabel, button = meleeAttackButton })
+
+    local rangedAttackLabel = ISLabel:new(rightColumnX, yStart, 10, "Ranged Attack Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(rangedAttackLabel)
+    local rangedAttackButton = ISButton:new(rangedAttackLabel.x - 35, rangedAttackLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    rangedAttackButton:initialise()
+    rangedAttackButton:instantiate()
+    rangedAttackButton:setImage(getTexture("media/ui/dice.png"))
+    rangedAttackButton:forceImageSize(35, 35)
+    rangedAttackButton:setBorderRGBA(1, 1, 1, 0)
+    rangedAttackButton.tooltip = "Roll: Ranged Attack Roll"
+    rangedAttackButton.internal = "Ranged Attack"
+    self:addChild(rangedAttackButton)
+    table.insert(self.combatRollButtons, { label = rangedAttackLabel, button = rangedAttackButton })
+
+    local meleeDefenceLabel = ISLabel:new(leftColumnX, yStart + spacing, 10, "Melee Defence Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(meleeDefenceLabel)
+    local meleeDefenceButton = ISButton:new(meleeDefenceLabel.x - 35, meleeDefenceLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    meleeDefenceButton:initialise()
+    meleeDefenceButton:instantiate()
+    meleeDefenceButton:setImage(getTexture("media/ui/dice.png"))
+    meleeDefenceButton:forceImageSize(35, 35)
+    meleeDefenceButton:setBorderRGBA(1, 1, 1, 0)
+    meleeDefenceButton.tooltip = "Roll: Melee Defence Roll"
+    meleeDefenceButton.internal = "Melee Defence"
+    self:addChild(meleeDefenceButton)
+    table.insert(self.combatRollButtons, { label = meleeDefenceLabel, button = meleeDefenceButton })
+
+    local rangedDefenseLabel = ISLabel:new(rightColumnX, yStart + spacing, 10, "Ranged Defence Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(rangedDefenseLabel)
+    local rangedDefenseButton = ISButton:new(rangedDefenseLabel.x - 35, rangedDefenseLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    rangedDefenseButton:initialise()
+    rangedDefenseButton:instantiate()
+    rangedDefenseButton:setImage(getTexture("media/ui/dice.png"))
+    rangedDefenseButton:forceImageSize(35, 35)
+    rangedDefenseButton:setBorderRGBA(1, 1, 1, 0)
+    rangedDefenseButton.tooltip = "Roll: Ranged Defence Roll"
+    rangedDefenseButton.internal = "Ranged Defence"
+    self:addChild(rangedDefenseButton)
+    table.insert(self.combatRollButtons, { label = rangedDefenseLabel, button = rangedDefenseButton })
+
+    local throwableLabel = ISLabel:new(leftColumnX, yStart + spacing * 2, 10, "Throwable Attack", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(throwableLabel)
+    self.throwableButton = ISButton:new(throwableLabel.x - 35, throwableLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    self.throwableButton:initialise()
+    self.throwableButton:instantiate()
+    self.throwableButton:setImage(getTexture("media/ui/dice.png"))
+    self.throwableButton:forceImageSize(35, 35)
+    self.throwableButton:setBorderRGBA(1, 1, 1, 0)
+    self.throwableButton.tooltip = "Roll: Throwable Attack"
+    self.throwableButton.internal = "Throwable Attack"
+    self:addChild(self.throwableButton)
 
     local tickboxY = yStart + spacing * 4 + 5
+    local tickboxSpacing = 120
 
     self.coverTickBox = ISTickBox:new(combatBorderX + 17, tickboxY, 200, 25, nil, self, ISNWODicePanelUI.onCoverToggle)
     self.coverTickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
@@ -499,6 +523,28 @@ function ISNWODicePanelUI:createChildren()
     self.coverTickBox:addOption("Cover")
     self.coverTickBox.tooltip = "+6 Ranged Defense"
     self:addChild(self.coverTickBox)
+
+    self.help1TickBox = ISTickBox:new(combatBorderX + 17 + tickboxSpacing, tickboxY, 200, 25, nil, self, ISNWODicePanelUI.onHelp1Toggle)
+    self.help1TickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
+    self.help1TickBox.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+    self.help1TickBox.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+    self.help1TickBox:initialise()
+    self.help1TickBox:instantiate()
+    self.help1TickBox:setFont(UIFont.Large)
+    self.help1TickBox:addOption("Help x1")
+    self.help1TickBox.tooltip = "+3 to all rolls"
+    self:addChild(self.help1TickBox)
+
+    self.help2TickBox = ISTickBox:new(combatBorderX + 17 + tickboxSpacing * 2, tickboxY, 200, 25, nil, self, ISNWODicePanelUI.onHelp2Toggle)
+    self.help2TickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
+    self.help2TickBox.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+    self.help2TickBox.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+    self.help2TickBox:initialise()
+    self.help2TickBox:instantiate()
+    self.help2TickBox:setFont(UIFont.Large)
+    self.help2TickBox:addOption("Help x2")
+    self.help2TickBox.tooltip = "+6 to all rolls"
+    self:addChild(self.help2TickBox)
 
     local utilityBorderX = centerX
     local utilityBorderY = combatBorderY + combatBorderHeight + boxSpacing
@@ -514,8 +560,10 @@ function ISNWODicePanelUI:createChildren()
 
     local uYStart = utilityBorderY + 20
     local uSpacing = 35
+    local leftColumnX = utilityBorderX + 50
+    local rightColumnX = utilityBorderX + utilityBorderWidth / 2 + 50
 
-    local hidingLabel = ISLabel:new(utilityBorderX + 50, uYStart, 10, "Hiding Roll", 1, 1, 1, 1, UIFont.Large, true)
+    local hidingLabel = ISLabel:new(leftColumnX, uYStart, 10, "Hiding Roll", 1, 1, 1, 1, UIFont.Large, true)
     self:addChild(hidingLabel)
 
     local hidingButton = ISButton:new(hidingLabel.x - 35, hidingLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
@@ -528,7 +576,20 @@ function ISNWODicePanelUI:createChildren()
     hidingButton.internal = "Hiding"
     self:addChild(hidingButton)
 
-    local perceptionLabel = ISLabel:new(utilityBorderX + 50, uYStart + uSpacing, 10, "Perception Roll", 1, 1, 1, 1, UIFont.Large, true)
+    local nimbleLabel = ISLabel:new(rightColumnX, uYStart, 10, "Nimble Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(nimbleLabel)
+
+    local nimbleButton = ISButton:new(nimbleLabel.x - 35, nimbleLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    nimbleButton:initialise()
+    nimbleButton:instantiate()
+    nimbleButton:setImage(getTexture("media/ui/dice.png"))
+    nimbleButton:forceImageSize(35, 35)
+    nimbleButton:setBorderRGBA(1, 1, 1, 0)
+    nimbleButton.tooltip = "Roll: Nimble Roll"
+    nimbleButton.internal = "Nimble"
+    self:addChild(nimbleButton)
+
+    local perceptionLabel = ISLabel:new(leftColumnX, uYStart + uSpacing, 10, "Perception Roll", 1, 1, 1, 1, UIFont.Large, true)
     self:addChild(perceptionLabel)
 
     local perceptionButton = ISButton:new(perceptionLabel.x - 35, perceptionLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
@@ -541,8 +602,21 @@ function ISNWODicePanelUI:createChildren()
     perceptionButton.internal = "Perception"
     self:addChild(perceptionButton)
 
+    local strengthLabel = ISLabel:new(rightColumnX, uYStart + uSpacing, 10, "Strength Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(strengthLabel)
+
+    local strengthButton = ISButton:new(strengthLabel.x - 35, strengthLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    strengthButton:initialise()
+    strengthButton:instantiate()
+    strengthButton:setImage(getTexture("media/ui/dice.png"))
+    strengthButton:forceImageSize(35, 35)
+    strengthButton:setBorderRGBA(1, 1, 1, 0)
+    strengthButton.tooltip = "Roll: Strength Roll"
+    strengthButton.internal = "Strength"
+    self:addChild(strengthButton)
+
     local skillLabelY = uYStart + uSpacing * 2
-    local skillLabel = ISLabel:new(utilityBorderX + 50, skillLabelY, 10, "Skill Roll", 1, 1, 1, 1, UIFont.Large, true)
+    local skillLabel = ISLabel:new(leftColumnX, skillLabelY, 10, "Skill Roll", 1, 1, 1, 1, UIFont.Large, true)
     self:addChild(skillLabel)
 
     self.skillComboBox = ISComboBox:new(skillLabel:getRight() + 10, skillLabelY - 5, 110, 25)
@@ -576,34 +650,21 @@ function ISNWODicePanelUI:createChildren()
     self.skillRollButton.internal = "Skill"
     self:addChild(self.skillRollButton)
 
-    local throwableBorderX = centerX
-    local throwableBorderY = utilityBorderY + utilityBorderHeight + boxSpacing
-    local throwableBorderWidth = centerWidth
-    local throwableBorderHeight = 100
+    local fitnessLabel = ISLabel:new(rightColumnX, skillLabelY, 10, "Fitness Roll", 1, 1, 1, 1, UIFont.Large, true)
+    self:addChild(fitnessLabel)
 
-    self.throwableBorder = {
-        x = throwableBorderX,
-        y = throwableBorderY,
-        width = throwableBorderWidth,
-        height = throwableBorderHeight
-    }
-
-    local throwableY = throwableBorderY + 40
-    local throwableLabel = ISLabel:new(throwableBorderX + 20, throwableY, 10, "Throwable", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(throwableLabel)
-
-    self.throwableComboBox = ISComboBox:new(throwableLabel:getRight() + 10, throwableY - 5, 150, 25, self, ISNWODicePanelUI.OnThrowableChange)
-    self.throwableComboBox:initialise()
-    self.throwableComboBox:instantiate()
-    self.throwableComboBox.font = UIFont.NewMedium
-    self.throwableComboBox.borderColor = { r = 1, g = 1, b = 1, a = 1 }
-    self.throwableComboBox:addOption("None")
-    self.throwableComboBox:addOption("Molotov")
-    self.throwableComboBox:addOption("Smoke Bomb")
-    self:addChild(self.throwableComboBox)
+    local fitnessButton = ISButton:new(fitnessLabel.x - 35, fitnessLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
+    fitnessButton:initialise()
+    fitnessButton:instantiate()
+    fitnessButton:setImage(getTexture("media/ui/dice.png"))
+    fitnessButton:forceImageSize(35, 35)
+    fitnessButton:setBorderRGBA(1, 1, 1, 0)
+    fitnessButton.tooltip = "Roll: Fitness Roll"
+    fitnessButton.internal = "Fitness"
+    self:addChild(fitnessButton)
 
     local disBorderX = centerX
-    local disBorderY = throwableBorderY + throwableBorderHeight + boxSpacing
+    local disBorderY = utilityBorderY + utilityBorderHeight + boxSpacing
     local disBorderWidth = centerWidth
     local disBorderHeight = 100
 
@@ -888,7 +949,7 @@ function ISNWODicePanelUI:createChildren()
     self:createInitiativeTrackerPanel()
     self:updateInitiativeTracker()
 
-    local toggleButtonsY = resolveBorderY + resolveBorderHeight + 20
+    local toggleButtonsY = resolveBorderY + resolveBorderHeight + 10
     local toggleSectionX = centerX
     local toggleSectionWidth = centerWidth
     local toggleSpacing = 5
@@ -941,7 +1002,7 @@ function ISNWODicePanelUI:createChildren()
     local endTurnButtonWidth = 150
     local endTurnButtonHeight = 40
     local endTurnX = (self.width - endTurnButtonWidth) / 2
-    local endTurnY = self:getHeight() - endTurnButtonHeight - 10
+    local endTurnY = toggleButtonsY + toggleButtonHeight + 10
     self.endTurnButton = ISButton:new(endTurnX, endTurnY, endTurnButtonWidth, endTurnButtonHeight, "End Turn", self,
         ISNWODicePanelUI.OnEndTurn)
     self.endTurnButton:initialise()
@@ -953,7 +1014,7 @@ function ISNWODicePanelUI:createChildren()
     self:addChild(self.endTurnButton)
 
     local f = 0.8
-    self.closeButton = ISButton:new(self.width - 70 * f - 10, self:getHeight() - 30 - 10, 70 * f, 30, "Close", self,
+    self.closeButton = ISButton:new(self.width - 70 * f - 10, endTurnY, 70 * f, 30, "Close", self,
         ISNWODicePanelUI.close)
     self.closeButton.anchorTop = false
     self.closeButton.anchorBottom = true
@@ -965,11 +1026,6 @@ end
 
 function ISNWODicePanelUI:update()
     self:updateCooldowns()
-    
-    local selectedThrowable = self.throwableComboBox:getSelectedText()
-    if selectedThrowable ~= "None" then
-        self:UpdateThrowableHighlight()
-    end
 end
 
 function ISNWODicePanelUI:prerender()
@@ -996,11 +1052,6 @@ function ISNWODicePanelUI:render()
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.throwableBorder then
-        local b = self.throwableBorder
-        self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
-    end
-
     if self.disBorder then
         local b = self.disBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
@@ -1024,25 +1075,28 @@ function ISNWODicePanelUI:render()
     ISCollapsableWindow.render(self)
 end
 
+function ISNWODicePanelUI:onConfirmClose(button)
+    if button.internal == "YES" then
+        if self.marker then
+            self.marker:remove()
+            self.marker = nil
+        end
+        
+        ISNWODicePanelUI.instance = nil
+        self:setVisible(false)
+        self:removeFromUIManager()
+    end
+end
+
 function ISNWODicePanelUI:close()
-    if self.marker then
-        self.marker:remove()
-        self.marker = nil
-    end
-    
-    if self.throwableMarker then
-        self.throwableMarker:remove()
-        self.throwableMarker = nil
-    end
-    
-    ISNWODicePanelUI.instance = nil
-    self:setVisible(false);
-    self:removeFromUIManager();
+    local modal = ISModalDialog:new(0, 0, 350, 150, "Are you sure? HP, Armor, and Initiative will be reset.", true, self, ISNWODicePanelUI.onConfirmClose)
+    modal:initialise()
+    modal:addToUIManager()
 end
 
 function ISNWODicePanelUI:new(x, y, character)
     local width = 750
-    local height = 850
+    local height = 730
     local o = ISCollapsableWindow.new(self, x, y, width, height);
     o.playerNum = character:getPlayerNum()
     if y == 0 then

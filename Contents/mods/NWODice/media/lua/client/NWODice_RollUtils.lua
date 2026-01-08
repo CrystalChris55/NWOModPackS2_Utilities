@@ -4,6 +4,20 @@ local NWODiceUtils = require("NWODice_Utils")
 local NWODiceMaps = require("NWODice_Maps")
 local NWODiceEnvironment = require("NWODice_WeatherPenalties")
 
+function NWODiceRollUtils.getHelpModifier()
+    local helpMod = 0
+    local instance = ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
+    if instance then
+        if instance.help1TickBox and instance.help1TickBox.selected[1] then
+            helpMod = helpMod + 3
+        end
+        if instance.help2TickBox and instance.help2TickBox.selected[1] then
+            helpMod = helpMod + 6
+        end
+    end
+    return helpMod
+end
+
 function NWODiceRollUtils.getTraitsModifer(character, stat)
     local total = 0
 
@@ -57,6 +71,14 @@ function NWODiceRollUtils.rollInitiative(character)
         modifiers = modifiers - 2
     end
 
+    -- 5- Help Modifiers
+    if panelInstance.help1TickBox and panelInstance.help1TickBox.selected[1] then
+        modifiers = modifiers + 3
+    end
+    if panelInstance.help2TickBox and panelInstance.help2TickBox.selected[1] then
+        modifiers = modifiers + 6
+    end
+
     local totalResult = baseRoll + modifiers
 
     local result =
@@ -90,21 +112,25 @@ function NWODiceRollUtils.rollMeleeAttack(character)
     -- 4- Weapon type modifier. If no weapon, use Nimble as fallback
     local weapon = character:getPrimaryHandItem()
     local mainCategory = nil
-    local perk = Perks.Nimble -- default fallback
+    local perk = Perks.Nimble
+    local weaponCategoryName = "Unarmed"
 
     local isGunOrCrossbow = false
 
     if weapon then
         if weapon:isAimedFirearm() then
             isGunOrCrossbow = true
+            weaponCategoryName = "Gun"
         elseif NWODiceMaps.Crossbows[weapon:getFullType()] then
             isGunOrCrossbow = true
+            weaponCategoryName = "Crossbow"
         else
             local categories = weapon:getCategories()
             for i = 0, categories:size() - 1 do
                 local category = categories:get(i)
                 if NWODiceMaps.CategoriesMap[category] then
                     mainCategory = NWODiceMaps.CategoriesMap[category]
+                    weaponCategoryName = mainCategory
                     break
                 end
             end
@@ -115,207 +141,89 @@ function NWODiceRollUtils.rollMeleeAttack(character)
         end
     end
 
-    -- Get the player's skill level in the chosen perk
     local weaponPerkLevel = character:getPerkLevel(perk)
     local weaponPerkModifier = math.floor(weaponPerkLevel / 2)
     modifiers = modifiers + weaponPerkModifier
 
--- 5- Damage and Critical Logic
--- Per-item damage overrides by full type (module.name)
--- Each entry can replace the baseline damage and define custom crit rules.
-local MELEE_DAMAGE_OVERRIDES = {
-    ["Base.Machete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["Base.HandAxe"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["Base.StoneAxe"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["BCGTools.RancherMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["BCGTools.KukriMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SOMW.MilitaryMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SOMW.HookMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SOMW.Kukri"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["BCGTools.SplittingAxe"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["BCGTools.HandHatchet"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SOMW.CampingHatchet"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SWeapons.SalvagedClimbingAxe"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SWeapons.TireIronAxe"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["SWeapons.ScrapMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["IvyMod.SheetMachete"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["IvyMod.MacheteHacker"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["IvyMod.Jian"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["IvyMod.Sabrecheap"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-    ["IvyMod.Sabre"] = {
-        base = 3,
-        critBonus = 2,
-        critPairs = { {6,6} },
-        replace = true
-    },
-}
-
-local function matchesCrit(roll1, roll2, pairsList)
-    if not pairsList then return false end
-    for i = 1, #pairsList do
-        local a, b = pairsList[i][1], pairsList[i][2]
-        if (roll1 == a and roll2 == b) or (roll1 == b and roll2 == a) then
-            return true
-        end
-    end
-    return false
-end
-
-local isCritical = false
-
-if isGunOrCrossbow then
-    damage = 1
-    if roll1 == 6 and roll2 == 6 then
-        damage = damage + 1
-        isCritical = true
-    end
-
-else
-    if weapon then
-        local fullType = weapon.getFullType and weapon:getFullType()
-                         or ((weapon.getModule and weapon:getModule() or "Base") .. "." .. (weapon.getType and weapon:getType() or ""))
-        local ov = fullType and MELEE_DAMAGE_OVERRIDES[fullType] or nil
-
-        if ov and ov.replace then
-            damage = ov.base or 0
-            if matchesCrit(roll1, roll2, ov.critPairs) then
-                damage = damage + (ov.critBonus or 0)
-                isCritical = true
-            end
-
-        else
-            -- Baseline Logic for non-defined items.
-            if mainCategory == "Spear" then
-                damage = 2
-                if roll1 == 6 and roll2 == 6 then
-                    damage = damage + 1
-                    isCritical = true
-                end
-            else
-                if weapon:isTwoHandWeapon() then
-                    damage = 3
-                    if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
-                        damage = damage + 1
-                        isCritical = true
-                    end
-                else
-                    damage = 2
-                    if roll1 == 6 and roll2 == 6 then
-                        damage = damage + 2
-                        isCritical = true
-                    end
-                end
-            end
-
-            if ov and not ov.replace then
-                if ov.base then damage = ov.base end
-                if matchesCrit(roll1, roll2, ov.critPairs) then
-                    damage = damage + (ov.critBonus or 0)
-                    isCritical = true
-                end
+    
+    local function matchesCrit(roll1, roll2, pairsList)
+        if not pairsList then return false end
+        for i = 1, #pairsList do
+            local a, b = pairsList[i][1], pairsList[i][2]
+            if (roll1 == a and roll2 == b) or (roll1 == b and roll2 == a) then
+                return true
             end
         end
+        return false
+    end
 
-    else
-        -- Bare-handed fallback
+    local isCritical = false
+
+    if isGunOrCrossbow then
         damage = 1
         if roll1 == 6 and roll2 == 6 then
             damage = damage + 1
             isCritical = true
         end
-    end
-end
+    else
+        if weapon then
+            local fullType = weapon.getFullType and weapon:getFullType()
+                             or ((weapon.getModule and weapon:getModule() or "Base") .. "." .. (weapon.getType and weapon:getType() or ""))
+            local ov = fullType and NWODICE_MELEE_DAMAGE_OVERRIDES[fullType] or nil
 
+            if ov and ov.replace then
+                damage = ov.base or 0
+                if matchesCrit(roll1, roll2, ov.critPairs) then
+                    damage = damage + (ov.critBonus or 0)
+                    isCritical = true
+                end
+else
+                if weapon:isTwoHandWeapon() then
+                    damage = 4
+                    if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                        if mainCategory == "Axe" then
+                            damage = 8
+                        else
+                            damage = 6
+                        end
+                        isCritical = true
+                    end
+                else
+                    if mainCategory == "LongBlade" or mainCategory == "Axe" then
+                        damage = 3
+                        if roll1 == 6 and roll2 == 6 then
+                            if mainCategory == "Axe" then
+                                damage = 6
+                            else
+                                damage = 4
+                            end
+                            isCritical = true
+                        end
+                    else
+                        damage = 2
+                        if roll1 == 6 and roll2 == 6 then
+                            damage = damage + 2
+                            isCritical = true
+                        end
+                    end
+                end
+
+                if ov and not ov.replace then
+                    if ov.base then damage = ov.base end
+                    if matchesCrit(roll1, roll2, ov.critPairs) then
+                        damage = damage + (ov.critBonus or 0)
+                        isCritical = true
+                    end
+                end
+            end
+        else
+            damage = 1
+            if roll1 == 6 and roll2 == 6 then
+                damage = damage + 1
+                isCritical = true
+            end
+        end
+    end
 
     -- 6- Modifier based on injury
     local instance = ISNWODicePanelUI.instance
@@ -333,6 +241,14 @@ end
                 end
             end
         end
+
+        -- 7- Help Modifiers
+        if instance.help1TickBox and instance.help1TickBox.selected[1] then
+            modifiers = modifiers + 3
+        end
+        if instance.help2TickBox and instance.help2TickBox.selected[1] then
+            modifiers = modifiers + 6
+        end
     end
 
     local totalResult = baseRoll + modifiers
@@ -343,7 +259,8 @@ end
         modifiers = modifiers,
         totalResult = totalResult,
         isCritical = isCritical,
-        damage = damage
+        damage = damage,
+        weaponCategory = weaponCategoryName
     }
     NWODiceUtils.sendRollResult(character, "Melee Attack", result)
 end
@@ -415,6 +332,14 @@ function NWODiceRollUtils.rollMeleeDefence(character)
                 end
             end
         end
+
+        -- 6- Help Modifiers
+        if instance.help1TickBox and instance.help1TickBox.selected[1] then
+            modifiers = modifiers + 3
+        end
+        if instance.help2TickBox and instance.help2TickBox.selected[1] then
+            modifiers = modifiers + 6
+        end
     end
 
     local totalResult = baseRoll + modifiers
@@ -428,16 +353,6 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     NWODiceUtils.sendRollResult(character, "Melee Defence", result)
 end
 
--- Per-item ranged damage overrides by full type (module.name)
--- Each entry can replace the baseline damage and define custom crit rules.
-local RANGED_DAMAGE_OVERRIDES = {
-    ["Base.M60"] = {
-        base = 5,                 -- damage on a non-crit
-        critBonus = 2,            -- how much to add on a crit
-        critPairs = { {6,6} },    -- which dice pairs count as crits
-        replace = true            -- if true, skip baseline weapon-type logic entirely
-    },
-}
 
 local function matchesCrit(roll1, roll2, pairsList)
     if not pairsList then return false end
@@ -456,76 +371,124 @@ function NWODiceRollUtils.rollRangedAttack(character)
     local totalResult = 0
     local damage = 0
     local isCritical = false
-    local totalPenalty = 0  -- ensure defined even if weapon checks fail
+    local totalPenalty = 0
+    local weaponCategoryName = nil
 
     local weapon = character and character:getPrimaryHandItem() or nil
     if weapon and weapon.isAimedFirearm and weapon:isAimedFirearm() then
-        -- 1- Dice Roll
         local roll1 = ZombRand(1, 7)
         local roll2 = ZombRand(1, 7)
         baseRoll = roll1 + roll2
 
-        -- 2- Traits Modifiers
         local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RATK")
         modifiers = modifiers + (traitsModifiers or 0)
 
-        -- 3- Aiming level modifier
         local aimingPerkLevel = character:getPerkLevel(Perks.Aiming) or 0
         local aimingPerkModifier = math.floor(aimingPerkLevel / 2)
         modifiers = modifiers + aimingPerkModifier
 
-        -- 4- Gun type modifier (baseline)
         local fullType = weapon.getFullType and weapon:getFullType()
-        local ov = fullType and RANGED_DAMAGE_OVERRIDES[fullType] or nil
+        local ov = fullType and NWODICE_RANGED_DAMAGE_OVERRIDES[fullType] or nil
 
         if ov and ov.replace then
-            -- Use override exclusively
             damage = ov.base or 0
             if matchesCrit(roll1, roll2, ov.critPairs) then
                 damage = damage + (ov.critBonus or 0)
                 isCritical = true
             end
         else
-            -- Baseline weapon-type logic
-            local weaponType = WeaponType.getWeaponType(weapon)
-            if weaponType == WeaponType.firearm then
-                damage = 4
-                if (roll1 == 6 and roll2 == 6) then
-                    damage = damage + 2
+            if NWODiceMaps.Handguns[fullType] then
+                weaponCategoryName = "Handgun"
+                damage = 3
+                if roll1 == 6 and roll2 == 6 then
+                    damage = 5
                     isCritical = true
                 end
-            elseif weaponType == WeaponType.handgun then
+            elseif NWODiceMaps.Revolvers[fullType] then
+                weaponCategoryName = "Revolver"
                 damage = 3
-                if (roll1 == 6 and roll2 == 6) then
-                    damage = damage + 1
+                if roll1 == 6 and roll2 == 6 then
+                    damage = 5
+                    isCritical = true
+                end
+            elseif NWODiceMaps.Shotguns[fullType] then
+                weaponCategoryName = "Shotgun"
+                damage = 4
+                if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                    damage = 6
+                    isCritical = true
+                end
+            elseif NWODiceMaps.BoltActionRifles[fullType] then
+                weaponCategoryName = "BoltActionRifle"
+                damage = 4
+                if roll1 == 6 and roll2 == 6 then
+                    damage = 8
+                    isCritical = true
+                end
+            elseif NWODiceMaps.LeverActionRifles[fullType] then
+                weaponCategoryName = "LeverAction"
+                damage = 4
+                if roll1 == 6 and roll2 == 6 then
+                    damage = 6
+                    isCritical = true
+                end
+            elseif NWODiceMaps.AssaultRifles[fullType] then
+                weaponCategoryName = "AssaultRifle"
+                damage = 4
+                if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                    damage = 6
+                    isCritical = true
+                end
+            elseif NWODiceMaps.LMGs[fullType] then
+                weaponCategoryName = "LMG"
+                damage = 5
+                if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                    damage = 7
+                    isCritical = true
+                end
+            elseif NWODiceMaps.SMGs[fullType] then
+                weaponCategoryName = "SMG"
+                damage = 3
+                if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                    damage = 5
+                    isCritical = true
+                end
+            elseif NWODiceMaps.Crossbows[fullType] then
+                weaponCategoryName = "Crossbow"
+                damage = 4
+                if roll1 == 6 and roll2 == 6 then
+                    damage = 6
+                    isCritical = true
+                end
+            elseif NWODiceMaps.Flamethrowers[fullType] then
+                weaponCategoryName = "Flamethrower"
+                damage = 4
+                if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
+                    damage = 8
                     isCritical = true
                 end
             else
-                if NWODiceMaps.AssaultRifles[fullType] then
+                local weaponType = WeaponType.getWeaponType(weapon)
+                if weaponType == WeaponType.firearm then
+                    weaponCategoryName = "Firearm"
                     damage = 4
-                    if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
-                        damage = damage + 2
+                    if roll1 == 6 and roll2 == 6 then
+                        damage = 6
                         isCritical = true
                     end
-                elseif NWODiceMaps.Crossbows[fullType] then
-                    damage = 4
-                    if (roll1 == 6 and roll2 == 6) then
-                        damage = damage + 1
-                        isCritical = true
-                    end
-                elseif NWODiceMaps.Flamethrowers[fullType] then
-                    damage = 4
-                    if (roll1 == 5 and roll2 == 5) or (roll1 == 6 and roll2 == 6) then
-                        damage = damage + 4
+                elseif weaponType == WeaponType.handgun then
+                    weaponCategoryName = "Handgun"
+                    damage = 3
+                    if roll1 == 6 and roll2 == 6 then
+                        damage = 5
                         isCritical = true
                     end
                 end
             end
 
-            -- Optional additive override: tweak baseline instead of replacing it
             if ov and not ov.replace then
                 if ov.base then
-                    damage = ov.base -- treat as baseline replacement but still allow custom crit below
+                    damage = ov.base
                 end
                 if matchesCrit(roll1, roll2, ov.critPairs) then
                     damage = damage + (ov.critBonus or 0)
@@ -534,7 +497,6 @@ function NWODiceRollUtils.rollRangedAttack(character)
             end
         end
 
-        -- 5- Modifier based on injury
         local instance = ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
         if instance then
             local injuryComboBox = instance.healthStatusComboBox
@@ -550,16 +512,22 @@ function NWODiceRollUtils.rollRangedAttack(character)
             end
         end
 
-        -- 6- Flat -2 modifier if both movement and action are turned on
         if instance then
             local movementButton = instance.movementToggleButton
             local actionButton = instance.actionToggleButton
             if movementButton and actionButton and movementButton.isToggledOn and actionButton.isToggledOn then
                 modifiers = modifiers - 2
             end
+
+            -- Help Modifiers
+            if instance.help1TickBox and instance.help1TickBox.selected[1] then
+                modifiers = modifiers + 3
+            end
+            if instance.help2TickBox and instance.help2TickBox.selected[1] then
+                modifiers = modifiers + 6
+            end
         end
 
-        -- 7- Environmental Penalties (Light + Weather)
         local weatherPenalty = NWODiceEnvironment.getWeatherPenalty(character) or 0
         local lightPenalty = NWODiceEnvironment.getLightLevelPenalty(character) or 0
         totalPenalty = math.ceil((weatherPenalty + lightPenalty) * 2)
@@ -574,11 +542,62 @@ function NWODiceRollUtils.rollRangedAttack(character)
         totalResult = totalResult,
         isCritical = isCritical,
         damage = damage,
-        environmentalPenalty = totalPenalty
+        environmentalPenalty = totalPenalty,
+        weaponCategory = weaponCategoryName
     }
     NWODiceUtils.sendRollResult(character, "Ranged Attack", result)
 end
 
+function NWODiceRollUtils.rollThrowableAttack(character)
+    local baseRoll = 0
+    local modifiers = 0
+    local totalResult = 0
+
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    baseRoll = roll1 + roll2
+
+    local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RATK")
+    modifiers = modifiers + (traitsModifiers or 0)
+
+    local aimingPerkLevel = character:getPerkLevel(Perks.Aiming) or 0
+    local aimingPerkModifier = math.floor(aimingPerkLevel / 2)
+    modifiers = modifiers + aimingPerkModifier
+
+    local instance = ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
+    if instance then
+        local injuryComboBox = instance.healthStatusComboBox
+        if injuryComboBox and injuryComboBox.getSelectedText then
+            local selectedOption = injuryComboBox:getSelectedText()
+            if selectedOption == "Lightly Injured" then
+                modifiers = modifiers - 1
+            elseif selectedOption == "Injured" then
+                modifiers = modifiers - 2
+            elseif selectedOption == "Heavily Injured" then
+                modifiers = modifiers - 3
+            end
+        end
+    end
+
+    if instance then
+        local movementButton = instance.movementToggleButton
+        local actionButton = instance.actionToggleButton
+        if movementButton and actionButton and movementButton.isToggledOn and actionButton.isToggledOn then
+            modifiers = modifiers - 2
+        end
+    end
+
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
+    totalResult = baseRoll + modifiers
+
+    local result = {
+        baseRoll = baseRoll,
+        modifiers = modifiers,
+        totalResult = totalResult
+    }
+    NWODiceUtils.sendRollResult(character, "Throwable Attack", result)
+end
 
 function NWODiceRollUtils.rollRangedDefense(character)
     local baseRoll = 0
@@ -620,6 +639,8 @@ function NWODiceRollUtils.rollRangedDefense(character)
         end
     end
 
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
     totalResult = baseRoll + modifiers
 
     local result =
@@ -657,6 +678,8 @@ function NWODiceRollUtils.rollHiding(character)
     local totalBonus = math.ceil((weatherPenalty + lightPenalty) * 2)
     modifiers = modifiers + totalBonus
 
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
     totalResult = baseRoll + modifiers
 
     local result =
@@ -687,6 +710,20 @@ function NWODiceRollUtils.rollPerception(character)
     -- 3- +2 Flat Modifier
     modifiers = modifiers + 2
 
+    -- 4- Environmental Bonuses (inverted from penalties - good weather/light helps perception)
+    local weatherPenalty = NWODiceEnvironment.getWeatherPenalty(character)
+    local lightPenalty = NWODiceEnvironment.getLightLevelPenalty(character)
+    local maxWeatherPenalty = 3
+    local maxLightPenalty = 1
+    local weatherBonus = maxWeatherPenalty - weatherPenalty
+    local lightBonus = maxLightPenalty - lightPenalty
+    local totalBonus = math.ceil(weatherBonus + lightBonus)
+    
+    print("[NWODice Perception] Weather Penalty: " .. weatherPenalty .. ", Light Penalty: " .. lightPenalty)
+    print("[NWODice Perception] Weather Bonus: " .. weatherBonus .. ", Light Bonus: " .. lightBonus .. ", Total Bonus: " .. totalBonus)
+    
+    modifiers = modifiers + totalBonus
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
      
     -- 5- Final Result
     totalResult = baseRoll + modifiers
@@ -726,6 +763,8 @@ function NWODiceRollUtils.rollSkill(character)
             end
         end
 
+        modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
         totalResult = baseRoll + modifiers
 
 
@@ -759,6 +798,8 @@ function NWODiceRollUtils.rollRobustness(character)
     local sneakingPerkModifier = math.floor(sneakingPerkLevel / 2)
     modifiers = modifiers + sneakingPerkModifier
 
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
     totalResult = baseRoll + modifiers
 
     local result =
@@ -787,6 +828,8 @@ function NWODiceRollUtils.rollResolve(character)
 
     -- 3- +3 flat modifier
     modifiers = modifiers + 3
+
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
 
@@ -900,6 +943,84 @@ function NWODiceRollUtils.rollInjury(character, number)
         injury = injury
     }
     NWODiceUtils.sendRollResult(character, "Injury", result)
+end
+
+function NWODiceRollUtils.rollNimble(character)
+    local baseRoll = 0
+    local modifiers = 0
+    local totalResult = 0
+
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    baseRoll = roll1 + roll2
+
+    local nimblePerkLevel = character:getPerkLevel(Perks.Nimble)
+    local nimblePerkModifier = math.floor(nimblePerkLevel / 2)
+    modifiers = modifiers + nimblePerkModifier
+
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
+    totalResult = baseRoll + modifiers
+
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = modifiers,
+        totalResult = totalResult
+    }
+    NWODiceUtils.sendRollResult(character, "Nimble", result)
+end
+
+function NWODiceRollUtils.rollStrength(character)
+    local baseRoll = 0
+    local modifiers = 0
+    local totalResult = 0
+
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    baseRoll = roll1 + roll2
+
+    local strengthPerkLevel = character:getPerkLevel(Perks.Strength)
+    local strengthPerkModifier = math.floor(strengthPerkLevel / 2)
+    modifiers = modifiers + strengthPerkModifier
+
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
+    totalResult = baseRoll + modifiers
+
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = modifiers,
+        totalResult = totalResult
+    }
+    NWODiceUtils.sendRollResult(character, "Strength", result)
+end
+
+function NWODiceRollUtils.rollFitness(character)
+    local baseRoll = 0
+    local modifiers = 0
+    local totalResult = 0
+
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    baseRoll = roll1 + roll2
+
+    local fitnessPerkLevel = character:getPerkLevel(Perks.Fitness)
+    local fitnessPerkModifier = math.floor(fitnessPerkLevel / 2)
+    modifiers = modifiers + fitnessPerkModifier
+
+    modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
+
+    totalResult = baseRoll + modifiers
+
+    local result =
+    {
+        baseRoll = baseRoll,
+        modifiers = modifiers,
+        totalResult = totalResult
+    }
+    NWODiceUtils.sendRollResult(character, "Fitness", result)
 end
 
 return NWODiceRollUtils
