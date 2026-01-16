@@ -115,6 +115,10 @@ GSE_SoundCategories = {
         "GSE_AmbienceMusic_DecayWaves",
         "GSE_AmbienceMusic_PointSur",
         "GSE_AmbienceMusic_SmallishCirculation",
+        "GSE_AmbientMusic_SanChristobal",
+        "GSE_AmbientMusic_TheHuntAlien",
+        "GSE_AmbientMusic_RedGate",
+        "GSE_AmbientMusic_OilFields",
 
     },
     ["Animals"] = {

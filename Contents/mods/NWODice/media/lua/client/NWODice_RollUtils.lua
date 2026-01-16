@@ -257,6 +257,7 @@ end
 function NWODiceRollUtils.rollMeleeDefence(character)
     local baseRoll = 0
     local modifiers = 0
+    local isCritical = false
 
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
@@ -301,6 +302,11 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     end
     modifiers = modifiers + weaponPerkModifier
 
+        -- 5- Check for critical defense
+    if roll1 == 6 and roll2 == 6 then
+        isCritical = true
+    end
+
     local instance = ISNWODicePanelUI.instance
     if instance then
         local injuryComboBox = instance.healthStatusComboBox
@@ -331,7 +337,8 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     {
         baseRoll = baseRoll,
         modifiers = modifiers,
-        totalResult = totalResult
+        totalResult = totalResult,
+        isCritical = isCritical,
     }
     NWODiceUtils.sendRollResult(character, "Melee Defence", result)
 end
@@ -578,6 +585,7 @@ function NWODiceRollUtils.rollRangedDefense(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
 
     local roll1 = ZombRand(1, 7)
     local roll2 = ZombRand(1, 7)
@@ -592,6 +600,11 @@ function NWODiceRollUtils.rollRangedDefense(character)
         if inCover then
             modifiers = modifiers + 6
         end
+    end
+
+        -- 4- Check for critical defense
+    if roll1 == 6 and roll2 == 6 then
+        isCritical = true
     end
 
     if instance then
@@ -619,7 +632,7 @@ function NWODiceRollUtils.rollRangedDefense(character)
         baseRoll = baseRoll,
         modifiers = modifiers,
         totalResult = totalResult,
-
+        isCritical = isCritical,
     }
     NWODiceUtils.sendRollResult(character, "Ranged Defense", result)
 end

@@ -10,7 +10,9 @@ local knownSafeZones = {
     {3021, 1259, 3141, 1349},
     {3537, 1079, 3600, 1152},
     {3600, 1152, 3709, 1190},
-    {9406, 17475, 10471, 17760},
+    {3231, 1483, 3287, 1539}, -- Pathfinder Outpost
+    {9406, 17475, 10471, 17760}, -- Basements
+    
 }
 
 -- Function to check if coordinates are within any safe zone

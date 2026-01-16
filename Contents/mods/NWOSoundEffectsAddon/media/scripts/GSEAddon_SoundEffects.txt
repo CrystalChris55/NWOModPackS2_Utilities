@@ -1573,6 +1573,33 @@ sound GSE_AmbienceMusic_SmallishCirculation
 	clip { file = media/sound/GSE_AmbienceMusic_SmallishCirculation.ogg, volume = 0.20, }
 }
 
+sound GSE_AmbientMusic_SanChristobal
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_SanChristobal.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_TheHuntAlien
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_TheHuntAlien.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_RedGate
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_RedGate.ogg, volume = 0.20, }
+}
+
+sound GSE_AmbientMusic_OilFields
+{
+	category = Item,
+	maxInstancesPerEmitter = 1,
+	clip { file = media/sound/GSE_AmbientMusic_OilFields.ogg, volume = 0.20, }
+}
 
 }
 

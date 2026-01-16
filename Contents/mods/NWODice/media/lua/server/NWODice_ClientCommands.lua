@@ -58,9 +58,11 @@ function NWODiceClientCommands.SendDiceResult(args)
     end
 
     if args.result.isCritical then
-        if args.result.weaponCategory then
+        if args.diceType == "Melee Defence" or args.diceType == "Ranged Defense" then
+            message = message .. " Critical Defense! Perfect evasion!"
+        elseif args.result.weaponCategory then
             local displayName = weaponCategoryDisplayNames[args.result.weaponCategory] or args.result.weaponCategory
-            message = message .. " Critical Hit! " .. displayName .. "!"
+            message = message .. " Critical Hit, " .. displayName .. "!"
         else
             message = message .. " Critical Hit!"
         end
