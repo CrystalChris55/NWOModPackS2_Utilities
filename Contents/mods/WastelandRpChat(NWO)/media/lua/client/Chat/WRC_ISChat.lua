@@ -57,6 +57,31 @@ function ISChat:initialise()
     ISChat.defaultTabStream[8] = ISChat.allChatStreams[7]
 end
 
+WRC.ISChatOriginal.onCommandEntered = WRC.ISChatOriginal.onCommandEntered or ISChat.onCommandEntered
+function ISChat:onCommandEntered()
+    local text = ISChat.instance.textEntry:getInternalText()
+
+    WRC.Indicator.onCleared(true)
+    local currentTabId = ISChat.instance.tabs[ISChat.instance.currentTabID].tabID
+    if currentTabId ~= WRC.PrivateTabId then
+        WRC.Indicator.doLog(text)
+    end
+
+    if WRC.Handlers.SpecialCommand(text) or WRC.Handlers.CommandEntered(text) or WRC.Handlers.IsOutdated(text) then
+        ISChat.instance:logChatCommand(text)
+        ISChat.instance:unfocus()
+        ISChat.instance.textEntry:setText("")
+        doKeyPress(false)
+        ISChat.instance.timerTextEntry = 20
+        return
+    end
+
+    if WRC.ISChatOriginal.onCommandEntered then
+        WRC.ISChatOriginal.onCommandEntered(self)
+    end
+    ISChat.instance.textEntry:setText("")
+end
+
 WRC.ISChatOriginal.onTextChange = WRC.ISChatOriginal.onTextChange or ISChat.onTextChange
 function ISChat:onTextChange()
     if ISChat.instance.currentTabID > 7 then
@@ -195,6 +220,19 @@ function ISChat:createChildren()
     self.showRangeButton:setVisible(true)
     self.showRangeTicks = 0
 
+    self.chatSettingsButton = ISButton:new(self.showRangeButton:getX() - 30, 1, 20, 16, "", self,
+        ISChat.onChatSettingsButtonClick)
+    self.chatSettingsButton.anchorRight = true
+    self.chatSettingsButton.anchorLeft = false
+    self.chatSettingsButton:initialise()
+    self.chatSettingsButton.borderColor.a = 0.0
+    self.chatSettingsButton.backgroundColor.a = 0.0
+    self.chatSettingsButton.backgroundColorMouseOver.a = 0.0
+    self.chatSettingsButton:setImage(getTexture("media/ui/chat-settings-icon.png"))
+    self.chatSettingsButton:setUIName("open chat colors/sounds menu")
+    self:addChild(self.chatSettingsButton)
+    self.chatSettingsButton:setVisible(true)
+
     self.scrollToBottomButton = ISButton:new(self.width - 20, self.height - self.textEntry.height - 30, 20, 16, "", self,
         ISChat.onScrollToBottomClick)
     self.scrollToBottomButton.anchorRight = true
@@ -320,6 +358,12 @@ function ISChat:onMuteTypingButtonClick()
     end
 end
 
+function ISChat:onChatSettingsButtonClick()
+    if WRC.Meta and WRC.Meta.OpenChatColorsSoundsMenu then
+        WRC.Meta.OpenChatColorsSoundsMenu()
+    end
+end
+
 function ISChat:onShowRangeButtonClick()
     if self.showRangeTicks > 0 then
         self.showRangeTicks = 1
@@ -352,6 +396,84 @@ function ISChat:showMessageRange(range)
 end
 
 WRC.ISChatOriginal.addLineInChat = WRC.ISChatOriginal.addLineInChat or ISChat.addLineInChat
+local function playUiNotificationSound(soundName)
+    local volume = 1.0
+    if WRC.Meta.GetChatNotificationVolume then
+        volume = WRC.Meta.GetChatNotificationVolume()
+    end
+    volume = math.max(0, math.min(1, volume))
+    if volume <= 0 then return end
+
+    local played = false
+    local player = getPlayer()
+    if player and player.getEmitter then
+        local emitter = player:getEmitter()
+        if emitter and emitter.playSoundImpl then
+            local soundId = emitter:playSoundImpl(soundName, nil)
+            if soundId and soundId ~= 0 and emitter.setVolume then
+                emitter:setVolume(soundId, volume)
+                played = true
+            end
+        end
+    end
+
+    if played then return end
+
+    local soundManager = getSoundManager()
+    if soundManager and soundManager.playUISound then
+        soundManager:playUISound(soundName)
+    end
+end
+
+local function getGeneralNotificationSoundName()
+    local soundName = "chatreceive"
+    if WRC.Meta.GetChatNotificationSound then
+        soundName = WRC.Meta.GetChatNotificationSound()
+    end
+    local rareEnabled = true
+    if WRC.Meta.IsChatNotificationRareSoundEnabled then
+        rareEnabled = WRC.Meta.IsChatNotificationRareSoundEnabled()
+    end
+    -- Metal bar variant is independent of selected sound and uses 0.1% chance when enabled.
+    if rareEnabled and ZombRand(1000) == 0 then
+        soundName = "chatreceive2"
+    end
+    return soundName
+end
+
+local function getFocusNotificationSoundName()
+    if WRC.Meta.GetFocusNotificationSound then
+        return WRC.Meta.GetFocusNotificationSound()
+    end
+    return "chatreceive"
+end
+
+function WRC.PlayNotificationSoundForTab(tabID, chatMessage)
+    if not chatMessage or not chatMessage.getText then return end
+    if chatMessage.isServerAlert and chatMessage:isServerAlert() then return end
+
+    local text = chatMessage:getText()
+    if not text or text == "" then return false end
+
+    if tabID == WRC.RadioTabId then
+        if not WRC.Meta.IsRadioNotificationSoundEnabled or not WRC.Meta.IsRadioNotificationSoundEnabled() then return false end
+        playUiNotificationSound("radioreceive")
+        return true
+    end
+
+    if tabID == WRC.FocusTabId then
+        if not WRC.Meta.IsFocusNotificationSoundEnabled or not WRC.Meta.IsFocusNotificationSoundEnabled() then return false end
+        playUiNotificationSound(getFocusNotificationSoundName())
+        return true
+    end
+
+    if tabID == 0 and WRC.Meta.IsChatNotificationSoundEnabled and WRC.Meta.IsChatNotificationSoundEnabled() then
+        playUiNotificationSound(getGeneralNotificationSoundName())
+        return true
+    end
+    return false
+end
+
 function ISChat.addLineInChat(chatMessage, tabID)
     if WRC.Handlers.AddLineInChat(chatMessage, tabID) then
         return
@@ -359,6 +481,10 @@ function ISChat.addLineInChat(chatMessage, tabID)
 
     if tabID == 1 then
         tabID = 7 -- Admin Chat
+    end
+
+    if WRC.PlayNotificationSoundForTab then
+        WRC.PlayNotificationSoundForTab(tabID, chatMessage)
     end
 
     WRC.ISChatOriginal.addLineInChat(chatMessage, tabID)

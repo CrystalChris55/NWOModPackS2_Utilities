@@ -471,6 +471,22 @@ function WRC.Handlers.AddLineInChat(chatMessage, tabID)
     end
 
     if not parsedMessage.isEmote then
+        local isSelfOutgoingRadioTabMessage = isMe and currentTabId == WRC.RadioTabId and parsedMessage.onRadio == true
+        local shouldPlayRadioSound = parsedMessage.radioFrequency ~= nil or doInRadio or isSelfOutgoingRadioTabMessage
+        if WRC.PlayNotificationSoundForTab then
+            if shouldPlayRadioSound then
+                WRC.PlayNotificationSoundForTab(WRC.RadioTabId, fakeMessage)
+            else
+                local playedFocus = false
+                if doInFocus then
+                    playedFocus = WRC.PlayNotificationSoundForTab(WRC.FocusTabId, fakeMessage) == true
+                end
+                if not playedFocus and doInGeneral then
+                    WRC.PlayNotificationSoundForTab(0, fakeMessage)
+                end
+            end
+        end
+
         if doInGeneral then
             WRC.ISChatOriginal.addLineInChat(fakeMessage, 0)
         end

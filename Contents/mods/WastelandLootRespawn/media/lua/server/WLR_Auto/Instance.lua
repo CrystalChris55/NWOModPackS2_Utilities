@@ -7,6 +7,7 @@ WLR_Auto = WLR_Auto or {}
 --- @field stage string
 --- @field parts table<number, WLR_Auto.Range>
 --- @field stats table
+--- @field chunkKey string
 WLR_Auto.Instance = WLR_Auto.Instance or WLBaseObject:derive("Instance")
 
 --- @param definition WLR_Auto.Definition
@@ -16,6 +17,7 @@ function WLR_Auto.Instance:new(definition, range)
     local o = self:super()
     o.definition = definition
     o.range = range
+    o.chunkKey = tostring(range.x1) .. "," .. tostring(range.y1)
     o.stats = {
         containersProcessed = 0,
         lockedContainers = 0
@@ -388,6 +390,11 @@ function WLR_Auto.Instance:_pruneContainer(container)
     local numItems = items:size()
     local fillCompare = self.definition.itemChance * 100
     
+    local parent = container:getParent()
+    local containerX = parent and parent:getX() or 0
+    local containerY = parent and parent:getY() or 0
+    local containerZ = parent and parent:getZ() or 0
+    
     if items and numItems > 0 then
         for i=0, numItems-1 do
             local item = items:get(i)
@@ -398,10 +405,12 @@ function WLR_Auto.Instance:_pruneContainer(container)
             if self.definition.ignoredCategories[itemCategory] then
                 table.insert(toRemove, item)
                 WLR_Auto.TraceLog("Removing blacklisted category item: " .. itemType .. " (category: " .. itemCategory .. ")")
+                WLR_Auto.LogIgnoredItem(itemType, "blacklisted_category", self.definition.id, containerX, containerY, containerZ)
             -- Remove if blacklisted by item type
             elseif self.definition.ignoredItems[itemType] then
                 table.insert(toRemove, item)
                 WLR_Auto.TraceLog("Removing blacklisted item: " .. itemType)
+                WLR_Auto.LogIgnoredItem(itemType, "blacklisted_item", self.definition.id, containerX, containerY, containerZ)
             -- Remove based on item chance
             elseif ZombRand(0, 100) > fillCompare then
                 table.insert(toRemove, item)

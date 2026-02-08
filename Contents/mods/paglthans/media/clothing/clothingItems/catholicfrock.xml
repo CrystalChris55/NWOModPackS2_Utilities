@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Skinned\Clothes\M_catholicfrock</m_MaleModel>
+    <m_FemaleModel>Skinned\Clothes\F_catholicfrock</m_FemaleModel>
+    <m_GUID>183183ce-52c4-4dca-a020-e8153ae6f41c</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>catholichabitblue</textureChoices>
+	<textureChoices>catholichabitbrown</textureChoices>
+	<textureChoices>catholichabitblack</textureChoices>
+	<textureChoices>catholichabitwhite</textureChoices>
+</clothingItem>

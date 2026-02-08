@@ -3,6 +3,496 @@ local NWODiceRollUtils = require("NWODice_RollUtils")
 local NWODiceMaps = require("NWODice_Maps")
 local NWODiceUtils = require("NWODice_Utils")
 
+local function clamp(value, minValue, maxValue)
+    local n = tonumber(value) or minValue
+    if n < minValue then return minValue end
+    if n > maxValue then return maxValue end
+    return n
+end
+
+local function copyInitiativeTracker(entries)
+    local copied = {}
+    if type(entries) ~= "table" then
+        return copied
+    end
+
+    for _, entry in ipairs(entries) do
+        if type(entry) == "table" then
+            table.insert(copied, {
+                name = entry.name,
+                username = entry.username,
+                initiative = tonumber(entry.initiative) or 0
+            })
+        end
+    end
+
+    return copied
+end
+
+local ADMIN_NPC_HP_MAX_ROWS = 9
+
+function ISNWODicePanelUI:getDefaultHealthPoints()
+    local base = 4
+    local character = self.character or getPlayer()
+    if not character then
+        return base
+    end
+    local healthModifier = NWODiceUtils.getFitnessMultiplier(character)
+    local mod = (healthModifier and healthModifier.HP) or -1
+    return clamp(base + mod, 0, 6)
+end
+
+function ISNWODicePanelUI:getPanelState()
+    local player = self.character or getPlayer()
+    if not player then return nil end
+
+    local modData = player:getModData()
+    modData.NWODicePanelState = modData.NWODicePanelState or {}
+    local state = modData.NWODicePanelState
+
+    if type(state.initiativeTracker) ~= "table" then
+        state.initiativeTracker = {}
+    end
+    if state.armourPoints == nil then
+        state.armourPoints = 0
+    end
+    if state.healthPoints == nil then
+        state.healthPoints = self:getDefaultHealthPoints()
+    end
+    if state.armourType == nil then
+        state.armourType = "No Armour"
+    end
+    if state.guaranteedCritEnabled == nil then
+        state.guaranteedCritEnabled = false
+    end
+    if state.guaranteedCritFailEnabled == nil then
+        state.guaranteedCritFailEnabled = false
+    end
+
+    return state
+end
+
+function ISNWODicePanelUI:loadPanelState()
+    local state = self:getPanelState()
+    self.panelState = state
+
+    if not state then
+        self.armourPoints = self.armourPoints or 0
+        self.healthPoints = self.healthPoints or self:getDefaultHealthPoints()
+        self.initiativeTracker = self.initiativeTracker or {}
+        return
+    end
+
+    self.armourPoints = clamp(state.armourPoints, 0, 8)
+    self.healthPoints = clamp(state.healthPoints, 0, 6)
+    self.savedArmourType = state.armourType
+    self.savedGuaranteedCritEnabled = state.guaranteedCritEnabled == true
+    self.savedGuaranteedCritFailEnabled = state.guaranteedCritFailEnabled == true
+    self.initiativeTracker = copyInitiativeTracker(state.initiativeTracker)
+end
+
+function ISNWODicePanelUI:savePanelState()
+    local state = self.panelState or self:getPanelState()
+    if not state then return end
+
+    state.armourPoints = clamp(self.armourPoints or 0, 0, 8)
+    state.healthPoints = clamp(self.healthPoints or self:getDefaultHealthPoints(), 0, 6)
+    state.armourType = self.armourComboBox and self.armourComboBox.getSelectedText and
+        self.armourComboBox:getSelectedText() or self.savedArmourType or "No Armour"
+    if self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected then
+        state.guaranteedCritEnabled = self.guaranteedCritTickBox.selected[1] == true
+    else
+        state.guaranteedCritEnabled = self.savedGuaranteedCritEnabled == true
+    end
+    if self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected then
+        state.guaranteedCritFailEnabled = self.guaranteedCritFailTickBox.selected[1] == true
+    else
+        state.guaranteedCritFailEnabled = self.savedGuaranteedCritFailEnabled == true
+    end
+    state.initiativeTracker = copyInitiativeTracker(self.initiativeTracker)
+    self.panelState = state
+end
+
+function ISNWODicePanelUI:isAdminUser()
+    local player = self.character or getPlayer()
+    if not player then return false end
+
+    if isAdmin and type(isAdmin) == "function" and isAdmin() then
+        return true
+    end
+
+    local accessLevel = player.getAccessLevel and player:getAccessLevel() or "None"
+    return accessLevel == "Admin"
+end
+
+local function setElementVisibleEnabled(element, isVisible)
+    if not element then
+        return
+    end
+    if element.setVisible then
+        element:setVisible(isVisible)
+    end
+    if element.setEnable then
+        element:setEnable(isVisible)
+    end
+    if element.enable ~= nil then
+        element.enable = isVisible
+    end
+    if element.setEditable then
+        element:setEditable(isVisible)
+    end
+end
+
+local function isChildAttachedTo(parent, child)
+    if not parent or not child then
+        return false
+    end
+    local children = nil
+    if parent.getChildren then
+        children = parent:getChildren()
+    end
+    if not children then
+        children = parent.children
+    end
+    if not children then
+        return false
+    end
+
+    if children.size and children.get then
+        for i = 0, children:size() - 1 do
+            if children:get(i) == child then
+                return true
+            end
+        end
+        return false
+    end
+
+    for _, c in pairs(children) do
+        if c == child then
+            return true
+        end
+    end
+    return false
+end
+
+local function setControlTabAttachment(window, control, shouldAttach)
+    if not window or not control then
+        return
+    end
+
+    if shouldAttach then
+        if control.__nwo_tabHidden then
+            if control.setX and control.__nwo_tabOrigX ~= nil then
+                control:setX(control.__nwo_tabOrigX)
+            end
+            if control.setY and control.__nwo_tabOrigY ~= nil then
+                control:setY(control.__nwo_tabOrigY)
+            end
+            control.__nwo_tabHidden = false
+        end
+    else
+        if not control.__nwo_tabHidden then
+            if control.getX then
+                control.__nwo_tabOrigX = control:getX()
+            end
+            if control.getY then
+                control.__nwo_tabOrigY = control:getY()
+            end
+            control.__nwo_tabHidden = true
+        end
+    end
+
+    local attached = isChildAttachedTo(window, control)
+    if shouldAttach and not attached then
+        window:addChild(control)
+    elseif (not shouldAttach) and attached then
+        window:removeChild(control)
+    end
+
+    setElementVisibleEnabled(control, shouldAttach)
+    if not shouldAttach then
+        if control.setX then
+            control:setX(-10000)
+        end
+        if control.setY then
+            control:setY(-10000)
+        end
+    end
+end
+
+local function makePanelMousePassthrough(panel)
+    if not panel then
+        return
+    end
+    panel.onMouseDown = function() return false end
+    panel.onMouseUp = function() return false end
+    panel.onMouseMove = function() return false end
+    panel.onMouseMoveOutside = function() return false end
+    panel.onMouseUpOutside = function() return false end
+end
+
+local function setRootTabState(root, isActive)
+    if not root then
+        return
+    end
+
+    if isActive then
+        if root.__nwo_tabHidden then
+            if root.setX and root.__nwo_tabOrigX ~= nil then
+                root:setX(root.__nwo_tabOrigX)
+            end
+            if root.setY and root.__nwo_tabOrigY ~= nil then
+                root:setY(root.__nwo_tabOrigY)
+            end
+            root.__nwo_tabHidden = false
+        end
+        setElementVisibleEnabled(root, true)
+    else
+        if not root.__nwo_tabHidden then
+            if root.getX then root.__nwo_tabOrigX = root:getX() end
+            if root.getY then root.__nwo_tabOrigY = root:getY() end
+            root.__nwo_tabHidden = true
+        end
+        setElementVisibleEnabled(root, false)
+        if root.setX then root:setX(-10000) end
+        if root.setY then root:setY(-10000) end
+    end
+end
+
+function ISNWODicePanelUI:registerTopTabControl(control, tabKey)
+    if not control then
+        return
+    end
+    if tabKey == "admin" then
+        self.adminTabControls = self.adminTabControls or {}
+        table.insert(self.adminTabControls, control)
+    else
+        self.diceTabControls = self.diceTabControls or {}
+        table.insert(self.diceTabControls, control)
+    end
+end
+
+function ISNWODicePanelUI:addDiceTabControl(control)
+    if not control then
+        return
+    end
+    local parent = self.diceTabRoot or self
+    parent:addChild(control)
+    self:registerTopTabControl(control, "dice")
+end
+
+function ISNWODicePanelUI:addAdminTabControl(control)
+    if not control then
+        return
+    end
+    local parent = self.adminTabRoot or self
+    parent:addChild(control)
+    self:registerTopTabControl(control, "admin")
+end
+
+function ISNWODicePanelUI:applyTopTabVisibility()
+    if not self.showAdminTopTabs then
+        return
+    end
+
+    local isAdminTab = self.activeTopTab == "admin"
+
+    if self.diceTabRoot then
+        setRootTabState(self.diceTabRoot, not isAdminTab)
+    else
+        for _, control in ipairs(self.diceTabControls or {}) do
+            setControlTabAttachment(self, control, not isAdminTab)
+        end
+    end
+
+    if self.adminTabRoot then
+        setRootTabState(self.adminTabRoot, isAdminTab)
+    else
+        for _, control in ipairs(self.adminTabControls or {}) do
+            setControlTabAttachment(self, control, isAdminTab)
+        end
+    end
+
+    setElementVisibleEnabled(self.headerLabel, true)
+    setElementVisibleEnabled(self.topTabDiceButton, true)
+    setElementVisibleEnabled(self.topTabAdminButton, true)
+    setElementVisibleEnabled(self.resetUIButton, true)
+    setElementVisibleEnabled(self.closeButton, true)
+
+    if self.adminToolsPanel then
+        setElementVisibleEnabled(self.adminToolsPanel, isAdminTab)
+    end
+
+    if self.adminInitiativeNameEntry and self.adminInitiativeNameEntry.setEditable then
+        self.adminInitiativeNameEntry:setEditable(isAdminTab)
+    end
+    if self.adminInitiativeValueEntry and self.adminInitiativeValueEntry.setEditable then
+        self.adminInitiativeValueEntry:setEditable(isAdminTab)
+    end
+    if self.adminInitiativeAddButton and self.adminInitiativeAddButton.setEnable then
+        self.adminInitiativeAddButton:setEnable(isAdminTab)
+    end
+    if self.adminHPAddRowButton and self.adminHPAddRowButton.setEnable then
+        self.adminHPAddRowButton:setEnable(isAdminTab)
+    end
+    if self.adminHPResetListButton and self.adminHPResetListButton.setEnable then
+        self.adminHPResetListButton:setEnable(isAdminTab)
+    end
+    for _, row in ipairs(self.adminHPRows or {}) do
+        if row.nameEntry and row.nameEntry.setEditable then
+            row.nameEntry:setEditable(isAdminTab)
+        end
+        if row.hpEntry and row.hpEntry.setEditable then
+            row.hpEntry:setEditable(isAdminTab)
+        end
+        if row.sendButton and row.sendButton.setEnable then
+            row.sendButton:setEnable(isAdminTab)
+        end
+        if row.removeButton and row.removeButton.setEnable then
+            row.removeButton:setEnable(isAdminTab)
+        end
+    end
+
+    if self.topTabDiceButton then
+        self.topTabDiceButton.backgroundColor = isAdminTab and { r = 0.4, g = 0.4, b = 0.4, a = 1 } or { r = 0.2, g = 0.6, b = 0.2, a = 1 }
+        self.topTabDiceButton.backgroundColorMouseOver = isAdminTab and { r = 0.5, g = 0.5, b = 0.5, a = 1 } or { r = 0.3, g = 0.7, b = 0.3, a = 1 }
+    end
+    if self.topTabAdminButton then
+        self.topTabAdminButton.backgroundColor = isAdminTab and { r = 0.2, g = 0.6, b = 0.2, a = 1 } or { r = 0.4, g = 0.4, b = 0.4, a = 1 }
+        self.topTabAdminButton.backgroundColorMouseOver = isAdminTab and { r = 0.3, g = 0.7, b = 0.3, a = 1 } or { r = 0.5, g = 0.5, b = 0.5, a = 1 }
+    end
+end
+
+function ISNWODicePanelUI:setTopTab(tabName)
+    if not self.showAdminTopTabs then return end
+
+    self.activeTopTab = tabName or "dice"
+    self:applyTopTabVisibility()
+end
+
+function ISNWODicePanelUI:onTopTabClicked(button, x, y)
+    if not button or not button.internal then return end
+    if button.internal == "TopTabAdmin" then
+        self:setTopTab("admin")
+    else
+        self:setTopTab("dice")
+    end
+end
+
+function ISNWODicePanelUI:setToggleButtonVisual(toggleBtn, isOn)
+    if not toggleBtn then return end
+    if isOn then
+        toggleBtn.backgroundColor = { r = 0, g = 0.6, b = 0, a = 1 }
+        toggleBtn.backgroundColorMouseOver = { r = 0, g = 0.3, b = 0, a = 1 }
+        toggleBtn.textColor = { r = 0.1, g = 0.1, b = 0.1, a = 1 }
+        toggleBtn.isToggledOn = true
+    else
+        toggleBtn.backgroundColor = { r = 0.6, g = 0, b = 0, a = 1 }
+        toggleBtn.backgroundColorMouseOver = { r = 0.3, g = 0, b = 0, a = 1 }
+        toggleBtn.textColor = { r = 1, g = 1, b = 1, a = 1 }
+        toggleBtn.isToggledOn = false
+    end
+end
+
+function ISNWODicePanelUI:clearActiveCooldowns()
+    for groupName, _ in pairs(NWODiceMaps.ActiveCooldowns) do
+        NWODiceMaps.ActiveCooldowns[groupName] = nil
+    end
+    for _, groupName in pairs(NWODiceMaps.CooldownGroups) do
+        self:updateButtonStateForGroup(groupName, true)
+    end
+end
+
+function ISNWODicePanelUI:resetPanelToDefaults()
+    self:clearActiveCooldowns()
+
+    self.savedArmourType = "No Armour"
+    self.armourPoints = 0
+    if self.armourComboBox then
+        self.armourComboBox.selected = 1
+    end
+    if self.armourButtons then
+        self:updateArmourButtons()
+    end
+
+    self.healthPoints = self:getDefaultHealthPoints()
+    if self.healthButtons then
+        self:updateHealthButtons()
+    end
+    if self.healthStatusComboBox then
+        self.healthStatusComboBox.selected = 1
+    end
+
+    if self.coverTickBox and self.coverTickBox.selected then
+        self.coverTickBox.selected[1] = false
+    end
+    if self.help1TickBox and self.help1TickBox.selected then
+        self.help1TickBox.selected[1] = false
+    end
+    if self.help2TickBox and self.help2TickBox.selected then
+        self.help2TickBox.selected[1] = false
+    end
+    if self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected then
+        self.guaranteedCritTickBox.selected[1] = false
+    end
+    if self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected then
+        self.guaranteedCritFailTickBox.selected[1] = false
+    end
+    self.savedGuaranteedCritEnabled = false
+    self.savedGuaranteedCritFailEnabled = false
+
+    self:setToggleButtonVisual(self.actionToggleButton, false)
+    self:setToggleButtonVisual(self.engagedToggleButton, false)
+    self:setToggleButtonVisual(self.movementToggleButton, false)
+    self.isMeleeOpportunityAttack = false
+    self.isCanShootLongFirearm = true
+
+    if self.marker then
+        self.marker:remove()
+        self.marker = nil
+    end
+    self:UpdateMovementHighlight()
+
+    self.initiativeTracker = {}
+    self.initiativeTrackerSorted = {}
+    if self.initiativeTrackerPanel then
+        self.initiativeTrackerPanel:clear()
+    end
+    if self.adminInitiativeNameEntry then
+        self.adminInitiativeNameEntry:setText("")
+    end
+    if self.adminInitiativeValueEntry then
+        self.adminInitiativeValueEntry:setText("0")
+    end
+    if self.clearAdminNPCHealthList then
+        self:clearAdminNPCHealthList(true)
+    end
+
+    self:setTopTab("dice")
+    self:savePanelState()
+end
+
+function ISNWODicePanelUI:getInitiativeDisplayName(entry)
+    if not entry then return "Unknown" end
+    if entry.username and WRC and WRC.Meta and WRC.Meta.GetName then
+        local rpName = WRC.Meta.GetName(entry.username)
+        if rpName and rpName ~= "" then
+            return rpName
+        end
+    end
+    return entry.name or entry.username or "Unknown"
+end
+
+function ISNWODicePanelUI:getInitiativeNameColor(entry)
+    if entry and entry.username and WRC and WRC.Meta and WRC.Meta.GetNameColorRGB then
+        local c = WRC.Meta.GetNameColorRGB(entry.username)
+        if c then
+            return c
+        end
+    end
+    return { r = 1, g = 1, b = 1 }
+end
+
 function ISNWODicePanelUI:startCooldown(groupName)
     NWODiceMaps.ActiveCooldowns[groupName] = getTimestampMs()
     self:updateButtonStateForGroup(groupName, false)
@@ -66,6 +556,7 @@ function ISNWODicePanelUI:OnUpdateArmour()
     end
 
     self:updateArmourButtons()
+    self:savePanelState()
 
     if self.movementToggleButton.isToggledOn then
         self:UpdateMovementHighlight()
@@ -108,6 +599,34 @@ function ISNWODicePanelUI:onHelp1Toggle()
 end
 
 function ISNWODicePanelUI:onHelp2Toggle()
+end
+
+function ISNWODicePanelUI:onGuaranteedCritToggle()
+    if self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected and self.guaranteedCritTickBox.selected[1] then
+        if self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected then
+            self.guaranteedCritFailTickBox.selected[1] = false
+        end
+    end
+
+    self.savedGuaranteedCritEnabled = self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected and
+        self.guaranteedCritTickBox.selected[1] or false
+    self.savedGuaranteedCritFailEnabled = self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected and
+        self.guaranteedCritFailTickBox.selected[1] or false
+    self:savePanelState()
+end
+
+function ISNWODicePanelUI:onGuaranteedCritFailToggle()
+    if self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected and self.guaranteedCritFailTickBox.selected[1] then
+        if self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected then
+            self.guaranteedCritTickBox.selected[1] = false
+        end
+    end
+
+    self.savedGuaranteedCritEnabled = self.guaranteedCritTickBox and self.guaranteedCritTickBox.selected and
+        self.guaranteedCritTickBox.selected[1] or false
+    self.savedGuaranteedCritFailEnabled = self.guaranteedCritFailTickBox and self.guaranteedCritFailTickBox.selected and
+        self.guaranteedCritFailTickBox.selected[1] or false
+    self:savePanelState()
 end
 
 function ISNWODicePanelUI:validateTreatmentRange(text)
@@ -221,6 +740,7 @@ function ISNWODicePanelUI:onArmourButtonClick(button, x, y)
         end
     end
     self:updateArmourButtons()
+    self:savePanelState()
 end
 
 function ISNWODicePanelUI:onHealthButtonClick(button, x, y)
@@ -242,6 +762,7 @@ function ISNWODicePanelUI:onHealthButtonClick(button, x, y)
         end
     end
     self:updateHealthButtons()
+    self:savePanelState()
 end
 
 function ISNWODicePanelUI:updateHealthButtons()
@@ -259,17 +780,7 @@ end
 function ISNWODicePanelUI:onToggleButton(btn, x, y)
     self:startCooldown(NWODiceMaps.CooldownGroups.Toggle)
 
-    if btn.isToggledOn then
-        btn.backgroundColor = { r = 0.6, g = 0, b = 0, a = 1 }
-        btn.backgroundColorMouseOver = { r = 0.3, g = 0, b = 0, a = 1 }
-        btn.textColor = { r = 1, g = 1, b = 1, a = 1 }
-        btn.isToggledOn = false
-    else
-        btn.backgroundColor = { r = 0, g = 0.6, b = 0, a = 1 }
-        btn.backgroundColorMouseOver = { r = 0, g = 0.3, b = 0, a = 1 }
-        btn.textColor = { r = 0.1, g = 0.1, b = 0.1, a = 1 }
-        btn.isToggledOn = true
-    end
+    self:setToggleButtonVisual(btn, not btn.isToggledOn)
 
     if btn.internal == "Movement" or btn.internal == "Action" then
         self:UpdateMovementHighlight()
@@ -348,19 +859,310 @@ function ISNWODicePanelUI:OnEndTurn(btn, x, y)
     }
 
     for i, toggleBtn in ipairs(buttonsToToggle) do
-        toggleBtn.backgroundColor = { r = 0.6, g = 0, b = 0, a = 1 }
-        toggleBtn.backgroundColorMouseOver = { r = 0.3, g = 0, b = 0, a = 1 }
-        toggleBtn.textColor = { r = 1, g = 1, b = 1, a = 1 }
-        toggleBtn.isToggledOn = false
+        self:setToggleButtonVisual(toggleBtn, false)
     end
 
     local username = self.character:getDescriptor():getForename()
     NWODiceUtils.sendMessage(self.character, username .. " ended their turn!")
 end
 
+function ISNWODicePanelUI:onAddManualInitiative(button, x, y)
+    if not self:isAdminUser() then
+        return
+    end
+
+    local name = self.adminInitiativeNameEntry and self.adminInitiativeNameEntry:getText() or ""
+    name = tostring(name or ""):gsub("^%s*(.-)%s*$", "%1")
+    if name == "" then
+        name = "NPC"
+    end
+
+    local bonusText = self.adminInitiativeValueEntry and self.adminInitiativeValueEntry:getText() or ""
+    local modifierBonus = tonumber(bonusText)
+    if not modifierBonus then
+        NWODiceUtils.addLineInChat("Invalid initiative modifier. Enter a number.", { color = { r = 1, g = 0.2, b = 0.2 } })
+        return
+    end
+
+    modifierBonus = math.floor(modifierBonus)
+
+    self:startCooldown(NWODiceMaps.CooldownGroups.Dice)
+    local args = {
+        label = name,
+        modifierBonus = modifierBonus
+    }
+    sendClientCommand("NWODice", "ManualInitiativeRoll", args)
+
+    if self.adminInitiativeNameEntry then
+        self.adminInitiativeNameEntry:setText("")
+    end
+end
+
+function ISNWODicePanelUI:onSendNPCHealthUpdate(button, x, y)
+    if not self:isAdminUser() then
+        return
+    end
+
+    local row = button and button.nwoRowData or nil
+    if not row and self.adminHPRows and #self.adminHPRows > 0 then
+        row = self.adminHPRows[1]
+    end
+    if not row then
+        return
+    end
+
+    local npcName = row.nameEntry and row.nameEntry:getText() or ""
+    npcName = tostring(npcName or ""):gsub("^%s*(.-)%s*$", "%1")
+    if npcName == "" then
+        npcName = "NPC"
+    end
+
+    local hpValue = row.hpEntry and row.hpEntry:getText() or ""
+    hpValue = tostring(hpValue or ""):gsub("^%s*(.-)%s*$", "%1")
+    if hpValue == "" then
+        NWODiceUtils.addLineInChat("Invalid HP value. Enter text or a number.", { color = { r = 1, g = 0.2, b = 0.2 } })
+        return
+    end
+
+    local character = self.character or getPlayer()
+    if not character then
+        return
+    end
+
+    NWODiceUtils.sendMessage(character, npcName .. " is now at [" .. hpValue .. "] HP")
+end
+
+function ISNWODicePanelUI:layoutAdminNPCHealthRows()
+    if not self.adminNPCHealthCard then
+        return
+    end
+
+    local rowYStart = self.adminHPRowsStartY or 52
+    local rowH = 22
+    local rowGap = 6
+    local padding = 8
+    local hpWidth = 70
+    local sendWidth = 72
+    local removeWidth = 22
+    local spacing = 6
+    local nameWidth = self.adminNPCHealthCard.width - (padding * 2) - hpWidth - sendWidth - removeWidth - (spacing * 3)
+    if nameWidth < 120 then
+        nameWidth = 120
+    end
+
+    local nameX = padding
+    local hpX = nameX + nameWidth + spacing
+    local sendX = hpX + hpWidth + spacing
+    local removeX = sendX + sendWidth + spacing
+
+    if self.adminHPNameHeaderLabel then
+        self.adminHPNameHeaderLabel:setX(nameX + (nameWidth - self.adminHPNameHeaderLabel.width) / 2)
+    end
+    if self.adminHPValueHeaderLabel then
+        self.adminHPValueHeaderLabel:setX(hpX + (hpWidth - self.adminHPValueHeaderLabel.width) / 2)
+    end
+
+    for i, row in ipairs(self.adminHPRows or {}) do
+        local rowY = rowYStart + (i - 1) * (rowH + rowGap)
+        if row.nameEntry then
+            row.nameEntry:setX(nameX)
+            row.nameEntry:setY(rowY)
+            row.nameEntry:setWidth(nameWidth)
+            row.nameEntry:setHeight(rowH)
+        end
+        if row.hpEntry then
+            row.hpEntry:setX(hpX)
+            row.hpEntry:setY(rowY)
+            row.hpEntry:setWidth(hpWidth)
+            row.hpEntry:setHeight(rowH)
+        end
+        if row.sendButton then
+            row.sendButton:setX(sendX)
+            row.sendButton:setY(rowY)
+            row.sendButton:setWidth(sendWidth)
+            row.sendButton:setHeight(rowH)
+        end
+        if row.removeButton then
+            row.removeButton:setX(removeX)
+            row.removeButton:setY(rowY)
+            row.removeButton:setWidth(removeWidth)
+            row.removeButton:setHeight(rowH)
+        end
+    end
+end
+
+function ISNWODicePanelUI:updateAdminHPRowLimitState()
+    if not self.adminHPAddRowButton then
+        return
+    end
+
+    local rowCount = #(self.adminHPRows or {})
+    local atLimit = rowCount >= ADMIN_NPC_HP_MAX_ROWS
+
+    if self.adminHPAddRowButton.setEnable then
+        self.adminHPAddRowButton:setEnable(not atLimit)
+    end
+    self.adminHPAddRowButton.tooltip = atLimit and
+        ("Maximum of " .. ADMIN_NPC_HP_MAX_ROWS .. " NPC HP rows reached.") or
+        "Add NPC HP row"
+end
+
+function ISNWODicePanelUI:addAdminNPCHealthRow(nameText, hpText)
+    if not self.adminNPCHealthCard then
+        return nil
+    end
+
+    self.adminHPRows = self.adminHPRows or {}
+    if #self.adminHPRows >= ADMIN_NPC_HP_MAX_ROWS then
+        self:updateAdminHPRowLimitState()
+        return nil
+    end
+    local row = {}
+
+    row.nameEntry = ISTextEntryBox:new(nameText or "", 0, 0, 120, 22)
+    row.nameEntry:initialise()
+    row.nameEntry:instantiate()
+    if row.nameEntry.setPlaceholderText then
+        row.nameEntry:setPlaceholderText("NPC Name")
+    end
+    self.adminNPCHealthCard:addChild(row.nameEntry)
+
+    row.hpEntry = ISTextEntryBox:new(hpText or "", 0, 0, 70, 22)
+    row.hpEntry:initialise()
+    row.hpEntry:instantiate()
+    if row.hpEntry.setPlaceholderText then
+        row.hpEntry:setPlaceholderText("HP")
+    end
+    self.adminNPCHealthCard:addChild(row.hpEntry)
+
+    row.sendButton = ISButton:new(0, 0, 72, 22, "Send", self, ISNWODicePanelUI.onSendNPCHealthUpdate)
+    row.sendButton:initialise()
+    row.sendButton:instantiate()
+    row.sendButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+    row.sendButton.tooltip = "Posts: NPC Name is now at [HP VALUE]"
+    row.sendButton.nwoRowData = row
+    self.adminNPCHealthCard:addChild(row.sendButton)
+
+    row.removeButton = ISButton:new(0, 0, 22, 22, "x", self, ISNWODicePanelUI.onRemoveAdminNPCHealthRow)
+    row.removeButton:initialise()
+    row.removeButton:instantiate()
+    row.removeButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+    row.removeButton.tooltip = "Remove this NPC row."
+    row.removeButton.nwoRowData = row
+    self.adminNPCHealthCard:addChild(row.removeButton)
+
+    local submit = function()
+        self:onSendNPCHealthUpdate(row.sendButton)
+    end
+    row.nameEntry.onCommandEntered = submit
+    row.hpEntry.onCommandEntered = submit
+
+    table.insert(self.adminHPRows, row)
+    self:layoutAdminNPCHealthRows()
+    self:updateAdminHPRowLimitState()
+    return row
+end
+
+function ISNWODicePanelUI:clearAdminNPCHealthList(keepOneRow)
+    if not self.adminNPCHealthCard then
+        return
+    end
+
+    for _, row in ipairs(self.adminHPRows or {}) do
+        if row.nameEntry then self.adminNPCHealthCard:removeChild(row.nameEntry) end
+        if row.hpEntry then self.adminNPCHealthCard:removeChild(row.hpEntry) end
+        if row.sendButton then self.adminNPCHealthCard:removeChild(row.sendButton) end
+        if row.removeButton then self.adminNPCHealthCard:removeChild(row.removeButton) end
+    end
+    self.adminHPRows = {}
+
+    if keepOneRow then
+        self:addAdminNPCHealthRow("", "")
+    end
+    self:updateAdminHPRowLimitState()
+end
+
+function ISNWODicePanelUI:onAddAdminNPCHealthRow(button, x, y)
+    if not self:isAdminUser() then
+        return
+    end
+    local rowCount = #(self.adminHPRows or {})
+    if rowCount >= ADMIN_NPC_HP_MAX_ROWS then
+        self:updateAdminHPRowLimitState()
+        return
+    end
+    self:addAdminNPCHealthRow("", "")
+end
+
+function ISNWODicePanelUI:onResetAdminNPCHealthList(button, x, y)
+    if not self:isAdminUser() then
+        return
+    end
+    self:clearAdminNPCHealthList(true)
+end
+
+function ISNWODicePanelUI:removeAdminNPCHealthRow(rowToRemove)
+    if not rowToRemove then
+        return
+    end
+
+    local rows = self.adminHPRows or {}
+    local index = nil
+    for i, row in ipairs(rows) do
+        if row == rowToRemove then
+            index = i
+            break
+        end
+    end
+    if not index then
+        return
+    end
+
+    if rowToRemove.nameEntry then self.adminNPCHealthCard:removeChild(rowToRemove.nameEntry) end
+    if rowToRemove.hpEntry then self.adminNPCHealthCard:removeChild(rowToRemove.hpEntry) end
+    if rowToRemove.sendButton then self.adminNPCHealthCard:removeChild(rowToRemove.sendButton) end
+    if rowToRemove.removeButton then self.adminNPCHealthCard:removeChild(rowToRemove.removeButton) end
+    table.remove(rows, index)
+
+    if #rows == 0 then
+        self:addAdminNPCHealthRow("", "")
+    else
+        self:layoutAdminNPCHealthRows()
+        self:updateAdminHPRowLimitState()
+    end
+end
+
+function ISNWODicePanelUI:onConfirmRemoveAdminNPCHealthRow(button)
+    if button and button.internal == "YES" then
+        self:removeAdminNPCHealthRow(self.pendingAdminRemoveRow)
+    end
+    self.pendingAdminRemoveRow = nil
+end
+
+function ISNWODicePanelUI:onRemoveAdminNPCHealthRow(button, x, y)
+    if not self:isAdminUser() then
+        return
+    end
+    local rowToRemove = button and button.nwoRowData or nil
+    if not rowToRemove then
+        return
+    end
+
+    local npcName = rowToRemove.nameEntry and tostring(rowToRemove.nameEntry:getText() or ""):gsub("^%s*(.-)%s*$", "%1") or ""
+    if npcName == "" then
+        npcName = "this NPC row"
+    end
+
+    self.pendingAdminRemoveRow = rowToRemove
+    local text = "Remove " .. npcName .. " from the NPC HP tracker?"
+    local modal = ISModalDialog:new(0, 0, 420, 160, text, true, self, ISNWODicePanelUI.onConfirmRemoveAdminNPCHealthRow)
+    modal:initialise()
+    modal:addToUIManager()
+end
+
 function ISNWODicePanelUI:createInitiativeTrackerPanel()
     local trackerX = self.initiativeBorder.x
-    local trackerY = self.initiativeButton:getBottom() + 10
+    local trackerY = self.initiativeTrackerTopY or (self.initiativeButton:getBottom() + 10)
     local trackerWidth = self.initiativeBorder.width
     local trackerHeight = self.initiativeBorder.y + self.initiativeBorder.height - trackerY
 
@@ -370,15 +1172,79 @@ function ISNWODicePanelUI:createInitiativeTrackerPanel()
     self.initiativeTrackerPanel.itemheight = 20
     self.initiativeTrackerPanel.font = UIFont.Small
     self.initiativeTrackerPanel.drawBorder = true
-    self:addChild(self.initiativeTrackerPanel)
+    self.initiativeTrackerPanel.doDrawItem = ISNWODicePanelUI.doDrawInitiativeItem
+    local originalPrerender = self.initiativeTrackerPanel.prerender
+    self.initiativeTrackerPanel.prerender = function(listbox)
+        ISUIElement.setStencilRect(listbox, 0, 0, listbox.width, listbox.height)
+        if originalPrerender then
+            originalPrerender(listbox)
+        end
+    end
+    local originalRender = self.initiativeTrackerPanel.render
+    self.initiativeTrackerPanel.render = function(listbox)
+        if originalRender then
+            originalRender(listbox)
+        end
+        ISUIElement.clearStencilRect(listbox)
+    end
+    self:addDiceTabControl(self.initiativeTrackerPanel)
 end
 
+function ISNWODicePanelUI.doDrawInitiativeItem(self, y, item, alt)
+    local borderR, borderG, borderB = 1, 1, 1
+    if self.borderColor then
+        borderR = self.borderColor.r or 1
+        borderG = self.borderColor.g or 1
+        borderB = self.borderColor.b or 1
+    end
 
+    self:drawRectBorder(0, y, self:getWidth(), self.itemheight - 1, 0.9, borderR, borderG, borderB)
+
+    if self.selected == item.index then
+        self:drawRect(0, y, self:getWidth(), self.itemheight - 1, 0.3, 0.7, 0.35, 0.15)
+    end
+
+    local owner = self.parent
+    if owner and not owner.getInitiativeDisplayName and owner.parent and owner.parent.getInitiativeDisplayName then
+        owner = owner.parent
+    end
+    local entry = item.item or {}
+    local rankText = tostring(entry.rank or item.index or "?") .. " - "
+    local nameText = owner and owner.getInitiativeDisplayName and owner:getInitiativeDisplayName(entry) or (entry.name or "Unknown")
+    local scoreText = ": " .. tostring(entry.initiative or 0)
+
+    local x = 8
+    local yText = y + 2
+    self:drawText(rankText, x, yText, 1, 1, 1, 0.95, self.font)
+
+    x = x + getTextManager():MeasureStringX(self.font, rankText)
+    local nameColor = owner and owner.getInitiativeNameColor and owner:getInitiativeNameColor(entry) or { r = 1, g = 1, b = 1 }
+    self:drawText(nameText, x, yText, nameColor.r or 1, nameColor.g or 1, nameColor.b or 1, 0.95, self.font)
+
+    x = x + getTextManager():MeasureStringX(self.font, nameText)
+    self:drawText(scoreText, x, yText, 1, 1, 1, 0.95, self.font)
+
+    return y + self.itemheight
+end
 
 function ISNWODicePanelUI:updateInitiativeTracker()
     local tracker = {}
-    for i, entry in ipairs(self.initiativeTracker) do
-        table.insert(tracker, entry)
+    for _, entry in ipairs(self.initiativeTracker) do
+        if type(entry) == "table" then
+            local username = entry.username
+            local displayName = entry.name or username or "Unknown"
+            if username and WRC and WRC.Meta and WRC.Meta.GetName then
+                local rpName = WRC.Meta.GetName(username)
+                if rpName and rpName ~= "" then
+                    displayName = rpName
+                end
+            end
+            table.insert(tracker, {
+                name = displayName,
+                username = username,
+                initiative = tonumber(entry.initiative) or 0
+            })
+        end
     end
 
     table.sort(tracker, function(a, b)
@@ -387,6 +1253,7 @@ function ISNWODicePanelUI:updateInitiativeTracker()
 
     self.initiativeTrackerSorted = tracker
     self:drawInitiativeTracker()
+    self:savePanelState()
 end
 
 
@@ -396,37 +1263,234 @@ function ISNWODicePanelUI:drawInitiativeTracker()
     self.initiativeTrackerPanel:clear()
 
     for i, entry in ipairs(self.initiativeTrackerSorted) do
-        local text = string.format("%d - %s: %d", i, entry.name, entry.initiative)
-        self.initiativeTrackerPanel:addItem(text, entry)
+        local row = {
+            rank = i,
+            name = entry.name,
+            username = entry.username,
+            initiative = entry.initiative
+        }
+        self.initiativeTrackerPanel:addItem(tostring(i), row)
     end
 end
 
 function ISNWODicePanelUI:createChildren()
     ISCollapsableWindow.createChildren(self)
+    self:loadPanelState()
+    self.diceTabControls = {}
+    self.adminTabControls = {}
 
     local titleBarHeight = self:titleBarHeight()
     local headerHeight = 40
     local margin = 20
     local boxSpacing = 10
-    
+
     self.headerLabel = ISLabel:new(self.width / 2, titleBarHeight + 10, headerHeight - 20, "NWO Dice System", 1, 1, 1, 1, UIFont.Large, true)
     self.headerLabel:setX(self.width / 2 - self.headerLabel.width / 2)
     self:addChild(self.headerLabel)
 
-    local contentStartY = titleBarHeight + headerHeight
-    local leftSidebarWidth = 180
-    local rightSidebarWidth = 180
-    local centerWidth = self.width - leftSidebarWidth - rightSidebarWidth - margin * 4
+    self.showAdminTopTabs = self:isAdminUser()
+
+    self.diceTabRoot = ISPanel:new(0, 0, self.width, self.height)
+    self.diceTabRoot:initialise()
+    self.diceTabRoot:instantiate()
+    self.diceTabRoot.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+    self.diceTabRoot.borderColor = { r = 0, g = 0, b = 0, a = 0 }
+    makePanelMousePassthrough(self.diceTabRoot)
+    self:addChild(self.diceTabRoot)
+
+    if self.showAdminTopTabs then
+        self.adminTabRoot = ISPanel:new(0, 0, self.width, self.height)
+        self.adminTabRoot:initialise()
+        self.adminTabRoot:instantiate()
+        self.adminTabRoot.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+        self.adminTabRoot.borderColor = { r = 0, g = 0, b = 0, a = 0 }
+        makePanelMousePassthrough(self.adminTabRoot)
+        self:addChild(self.adminTabRoot)
+    end
 
     local contentStartY = titleBarHeight + headerHeight
     local rightSidebarWidth = 180
     local centerWidth = self.width - rightSidebarWidth - margin * 3
-
     local centerX = margin
     local boxHeight = 220
 
-    local centerX = margin
-    local boxHeight = 220
+    if self.showAdminTopTabs then
+        local tabY = titleBarHeight + 2
+        local tabH = 22
+        local tabW = 80
+        local tabGap = 4
+        local tabStartX = margin
+
+        self.topTabDiceButton = ISButton:new(tabStartX, tabY, tabW, tabH, "Dice", self, ISNWODicePanelUI.onTopTabClicked)
+        self.topTabDiceButton:initialise()
+        self.topTabDiceButton:instantiate()
+        self.topTabDiceButton.internal = "TopTabDice"
+        self.topTabDiceButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self:addChild(self.topTabDiceButton)
+
+        self.topTabAdminButton = ISButton:new(tabStartX + tabW + tabGap, tabY, tabW, tabH, "Admin", self, ISNWODicePanelUI.onTopTabClicked)
+        self.topTabAdminButton:initialise()
+        self.topTabAdminButton:instantiate()
+        self.topTabAdminButton.internal = "TopTabAdmin"
+        self.topTabAdminButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self:addChild(self.topTabAdminButton)
+
+        local panelY = contentStartY
+        local panelX = margin
+        local panelW = self.width - (margin * 2)
+        local panelH = self.height - panelY - 120
+        self.adminToolsPanel = ISPanel:new(panelX, panelY, panelW, panelH)
+        self.adminToolsPanel:initialise()
+        self.adminToolsPanel:instantiate()
+        self.adminToolsPanel.backgroundColor = { r = 0, g = 0, b = 0, a = 0.35 }
+        self.adminToolsPanel.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        makePanelMousePassthrough(self.adminToolsPanel)
+        self:addAdminTabControl(self.adminToolsPanel)
+
+        local criticalCardX = 8
+        local criticalCardW = self.adminToolsPanel.width - 16
+        local criticalCardH = 96
+        local criticalCardBaseY = self.adminToolsPanel.height - criticalCardH - 8
+        local criticalCardY = criticalCardBaseY + 6
+        self.adminCriticalCard = ISPanel:new(criticalCardX, criticalCardY, criticalCardW, criticalCardH)
+        self.adminCriticalCard:initialise()
+        self.adminCriticalCard:instantiate()
+        self.adminCriticalCard.backgroundColor = { r = 0, g = 0, b = 0, a = 0.3 }
+        self.adminCriticalCard.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.adminToolsPanel:addChild(self.adminCriticalCard)
+
+        local criticalHeader = ISLabel:new(0, 10, 10, "DEBUG CRITICAL OVERRIDES", 1, 0.95, 0.0, 1, UIFont.Large, false)
+        criticalHeader:setX((self.adminCriticalCard.width - criticalHeader.width) / 2)
+        self.adminCriticalCard:addChild(criticalHeader)
+
+        local warningText = "[ONLY USE FOR TESTING PURPOSES ONLY.]"
+        local criticalWarning = ISLabel:new(0, criticalHeader:getBottom() + 3, 10, warningText,
+            1, 0.2, 0.2, 1, UIFont.Small, false)
+        criticalWarning:setX((self.adminCriticalCard.width - criticalWarning.width) / 2)
+        self.adminCriticalCard:addChild(criticalWarning)
+
+        local criticalTickY = criticalWarning:getBottom() + 6
+
+        self.guaranteedCritTickBox = ISTickBox:new(12, criticalTickY, 240, 25, nil, self, ISNWODicePanelUI.onGuaranteedCritToggle)
+        self.guaranteedCritTickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.guaranteedCritTickBox.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+        self.guaranteedCritTickBox.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.guaranteedCritTickBox:initialise()
+        self.guaranteedCritTickBox:instantiate()
+        self.guaranteedCritTickBox:setFont(UIFont.Medium)
+        self.guaranteedCritTickBox:addOption("GUARANTEED CRIT")
+        self.guaranteedCritTickBox.tooltip = "Admin debug cheat: forces CRITICAL SUCCESS."
+        self.adminCriticalCard:addChild(self.guaranteedCritTickBox)
+
+        self.guaranteedCritFailTickBox = ISTickBox:new(12, self.guaranteedCritTickBox:getBottom() + 2, 280, 25, nil, self,
+            ISNWODicePanelUI.onGuaranteedCritFailToggle)
+        self.guaranteedCritFailTickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.guaranteedCritFailTickBox.backgroundColor = { r = 0, g = 0, b = 0, a = 0 }
+        self.guaranteedCritFailTickBox.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.guaranteedCritFailTickBox:initialise()
+        self.guaranteedCritFailTickBox:instantiate()
+        self.guaranteedCritFailTickBox:setFont(UIFont.Medium)
+        self.guaranteedCritFailTickBox:addOption("GUARANTEED CRIT FAIL")
+        self.guaranteedCritFailTickBox.tooltip = "Admin debug cheat: forces CRITICAL FAIL."
+        self.adminCriticalCard:addChild(self.guaranteedCritFailTickBox)
+
+        if self.savedGuaranteedCritFailEnabled then
+            self.guaranteedCritFailTickBox.selected[1] = true
+            self.guaranteedCritTickBox.selected[1] = false
+        elseif self.savedGuaranteedCritEnabled then
+            self.guaranteedCritTickBox.selected[1] = true
+            self.guaranteedCritFailTickBox.selected[1] = false
+        end
+
+        local adminTitle = ISLabel:new(0, 8, 10, "Admin NPC Initiative Roll", 1, 0.85, 0.4, 1, UIFont.Small, false)
+        adminTitle:setX((self.adminToolsPanel.width - adminTitle.width) / 2)
+        self.adminToolsPanel:addChild(adminTitle)
+
+        local rowY = adminTitle:getBottom() + 24
+        local nameX = 8
+        local nameWidth = self.adminToolsPanel.width - 260
+        self.adminInitiativeNameEntry = ISTextEntryBox:new("", nameX, rowY, nameWidth, 22)
+        self.adminInitiativeNameEntry:initialise()
+        self.adminInitiativeNameEntry:instantiate()
+        if self.adminInitiativeNameEntry.setPlaceholderText then
+            self.adminInitiativeNameEntry:setPlaceholderText("NPC Label (e.g., Raider 1)")
+        end
+        self.adminToolsPanel:addChild(self.adminInitiativeNameEntry)
+
+        local bonusX = self.adminInitiativeNameEntry:getRight() + 8
+        self.adminInitiativeValueEntry = ISTextEntryBox:new("0", bonusX, rowY, 52, 22)
+        self.adminInitiativeValueEntry:initialise()
+        self.adminInitiativeValueEntry:instantiate()
+        self.adminToolsPanel:addChild(self.adminInitiativeValueEntry)
+
+        local labelY = rowY - getTextManager():getFontHeight(UIFont.Small) - 2
+        local nameLabel = ISLabel:new(nameX, labelY, 10, "NPC Name", 1, 1, 1, 1, UIFont.Small, false)
+        nameLabel:setX(self.adminInitiativeNameEntry:getX() + (self.adminInitiativeNameEntry.width - nameLabel.width) / 2)
+        self.adminToolsPanel:addChild(nameLabel)
+
+        local bonusLabel = ISLabel:new(bonusX, labelY, 10, "Bonus", 1, 1, 1, 1, UIFont.Small, false)
+        bonusLabel:setX(self.adminInitiativeValueEntry:getX() + (self.adminInitiativeValueEntry.width - bonusLabel.width) / 2)
+        self.adminToolsPanel:addChild(bonusLabel)
+
+        local addX = self.adminInitiativeValueEntry:getRight() + 8
+        local addW = self.adminToolsPanel.width - addX - 8
+        self.adminInitiativeAddButton = ISButton:new(addX, rowY, addW, 22, "Roll NPC Initiative", self,
+            ISNWODicePanelUI.onAddManualInitiative)
+        self.adminInitiativeAddButton:initialise()
+        self.adminInitiativeAddButton:instantiate()
+        self.adminInitiativeAddButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.adminInitiativeAddButton.tooltip = "Roll 2d6 + modifier for a custom NPC label."
+        self.adminToolsPanel:addChild(self.adminInitiativeAddButton)
+
+        local hpCardY = rowY + 56
+        local hpCardX = 8
+        local hpCardW = self.adminToolsPanel.width - 16
+        local hpCardH = criticalCardY - hpCardY - 8
+        if hpCardH < 100 then
+            hpCardH = 100
+        end
+
+        self.adminNPCHealthCard = ISPanel:new(hpCardX, hpCardY, hpCardW, hpCardH)
+        self.adminNPCHealthCard:initialise()
+        self.adminNPCHealthCard:instantiate()
+        self.adminNPCHealthCard.backgroundColor = { r = 0, g = 0, b = 0, a = 0.25 }
+        self.adminNPCHealthCard.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.adminToolsPanel:addChild(self.adminNPCHealthCard)
+
+        local hpCardTitle = ISLabel:new(0, 6, 10, "NPC HP Tracker", 1, 0.85, 0.4, 1, UIFont.Small, false)
+        hpCardTitle:setX((self.adminNPCHealthCard.width - hpCardTitle.width) / 2)
+        self.adminNPCHealthCard:addChild(hpCardTitle)
+
+        self.adminHPAddRowButton = ISButton:new(self.adminNPCHealthCard.width - 30, 6, 22, 20, "+", self,
+            ISNWODicePanelUI.onAddAdminNPCHealthRow)
+        self.adminHPAddRowButton:initialise()
+        self.adminHPAddRowButton:instantiate()
+        self.adminHPAddRowButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.adminHPAddRowButton.tooltip = "Add NPC HP row"
+        self.adminNPCHealthCard:addChild(self.adminHPAddRowButton)
+
+        self.adminHPResetListButton = ISButton:new(self.adminNPCHealthCard.width - 150, 6, 112, 20, "Reset NPC List", self,
+            ISNWODicePanelUI.onResetAdminNPCHealthList)
+        self.adminHPResetListButton:initialise()
+        self.adminHPResetListButton:instantiate()
+        self.adminHPResetListButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+        self.adminHPResetListButton.tooltip = "Clears all NPC HP rows and resets to one entry."
+        self.adminNPCHealthCard:addChild(self.adminHPResetListButton)
+
+        self.adminHPRowsStartY = 50
+        self.adminHPRows = {}
+        self.adminHPNameHeaderLabel = ISLabel:new(8, self.adminHPRowsStartY - 18, 10, "NPC Name", 1, 1, 1, 1, UIFont.Small, false)
+        self.adminNPCHealthCard:addChild(self.adminHPNameHeaderLabel)
+        self.adminHPValueHeaderLabel = ISLabel:new(8, self.adminHPRowsStartY - 18, 10, "HP", 1, 1, 1, 1, UIFont.Small, false)
+        self.adminNPCHealthCard:addChild(self.adminHPValueHeaderLabel)
+
+        self:addAdminNPCHealthRow("", "")
+
+        if self.adminCriticalCard then
+            self.adminToolsPanel:removeChild(self.adminCriticalCard)
+            self.adminToolsPanel:addChild(self.adminCriticalCard)
+        end
+    end
 
     local combatBorderX = centerX
     local combatBorderY = contentStartY
@@ -447,7 +1511,7 @@ function ISNWODicePanelUI:createChildren()
     local rightColumnX = combatBorderX + combatBorderWidth / 2 + 50
 
     local meleeAttackLabel = ISLabel:new(leftColumnX, yStart, 10, "Melee Attack Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(meleeAttackLabel)
+    self:addDiceTabControl(meleeAttackLabel)
     local meleeAttackButton = ISButton:new(meleeAttackLabel.x - 35, meleeAttackLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     meleeAttackButton:initialise()
     meleeAttackButton:instantiate()
@@ -456,11 +1520,11 @@ function ISNWODicePanelUI:createChildren()
     meleeAttackButton:setBorderRGBA(1, 1, 1, 0)
     meleeAttackButton.tooltip = "Roll: Melee Attack Roll"
     meleeAttackButton.internal = "Melee Attack"
-    self:addChild(meleeAttackButton)
+    self:addDiceTabControl(meleeAttackButton)
     table.insert(self.combatRollButtons, { label = meleeAttackLabel, button = meleeAttackButton })
 
     local rangedAttackLabel = ISLabel:new(rightColumnX, yStart, 10, "Ranged Attack Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(rangedAttackLabel)
+    self:addDiceTabControl(rangedAttackLabel)
     local rangedAttackButton = ISButton:new(rangedAttackLabel.x - 35, rangedAttackLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     rangedAttackButton:initialise()
     rangedAttackButton:instantiate()
@@ -469,11 +1533,11 @@ function ISNWODicePanelUI:createChildren()
     rangedAttackButton:setBorderRGBA(1, 1, 1, 0)
     rangedAttackButton.tooltip = "Roll: Ranged Attack Roll"
     rangedAttackButton.internal = "Ranged Attack"
-    self:addChild(rangedAttackButton)
+    self:addDiceTabControl(rangedAttackButton)
     table.insert(self.combatRollButtons, { label = rangedAttackLabel, button = rangedAttackButton })
 
     local meleeDefenceLabel = ISLabel:new(leftColumnX, yStart + spacing, 10, "Melee Defence Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(meleeDefenceLabel)
+    self:addDiceTabControl(meleeDefenceLabel)
     local meleeDefenceButton = ISButton:new(meleeDefenceLabel.x - 35, meleeDefenceLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     meleeDefenceButton:initialise()
     meleeDefenceButton:instantiate()
@@ -482,11 +1546,11 @@ function ISNWODicePanelUI:createChildren()
     meleeDefenceButton:setBorderRGBA(1, 1, 1, 0)
     meleeDefenceButton.tooltip = "Roll: Melee Defence Roll"
     meleeDefenceButton.internal = "Melee Defence"
-    self:addChild(meleeDefenceButton)
+    self:addDiceTabControl(meleeDefenceButton)
     table.insert(self.combatRollButtons, { label = meleeDefenceLabel, button = meleeDefenceButton })
 
     local rangedDefenseLabel = ISLabel:new(rightColumnX, yStart + spacing, 10, "Ranged Defence Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(rangedDefenseLabel)
+    self:addDiceTabControl(rangedDefenseLabel)
     local rangedDefenseButton = ISButton:new(rangedDefenseLabel.x - 35, rangedDefenseLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     rangedDefenseButton:initialise()
     rangedDefenseButton:instantiate()
@@ -495,11 +1559,11 @@ function ISNWODicePanelUI:createChildren()
     rangedDefenseButton:setBorderRGBA(1, 1, 1, 0)
     rangedDefenseButton.tooltip = "Roll: Ranged Defence Roll"
     rangedDefenseButton.internal = "Ranged Defence"
-    self:addChild(rangedDefenseButton)
+    self:addDiceTabControl(rangedDefenseButton)
     table.insert(self.combatRollButtons, { label = rangedDefenseLabel, button = rangedDefenseButton })
 
     local throwableLabel = ISLabel:new(leftColumnX, yStart + spacing * 2, 10, "Throwable Attack", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(throwableLabel)
+    self:addDiceTabControl(throwableLabel)
     self.throwableButton = ISButton:new(throwableLabel.x - 35, throwableLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     self.throwableButton:initialise()
     self.throwableButton:instantiate()
@@ -508,7 +1572,7 @@ function ISNWODicePanelUI:createChildren()
     self.throwableButton:setBorderRGBA(1, 1, 1, 0)
     self.throwableButton.tooltip = "Roll: Throwable Attack"
     self.throwableButton.internal = "Throwable Attack"
-    self:addChild(self.throwableButton)
+    self:addDiceTabControl(self.throwableButton)
 
     local tickboxY = yStart + spacing * 4 + 5
     local tickboxSpacing = 120
@@ -522,7 +1586,7 @@ function ISNWODicePanelUI:createChildren()
     self.coverTickBox:setFont(UIFont.Large)
     self.coverTickBox:addOption("Cover")
     self.coverTickBox.tooltip = "+6 Ranged Defense"
-    self:addChild(self.coverTickBox)
+    self:addDiceTabControl(self.coverTickBox)
 
     self.help1TickBox = ISTickBox:new(combatBorderX + 17 + tickboxSpacing, tickboxY, 200, 25, nil, self, ISNWODicePanelUI.onHelp1Toggle)
     self.help1TickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
@@ -533,7 +1597,7 @@ function ISNWODicePanelUI:createChildren()
     self.help1TickBox:setFont(UIFont.Large)
     self.help1TickBox:addOption("Help x1")
     self.help1TickBox.tooltip = "+3 to all rolls"
-    self:addChild(self.help1TickBox)
+    self:addDiceTabControl(self.help1TickBox)
 
     self.help2TickBox = ISTickBox:new(combatBorderX + 17 + tickboxSpacing * 2, tickboxY, 200, 25, nil, self, ISNWODicePanelUI.onHelp2Toggle)
     self.help2TickBox.choicesColor = { r = 1, g = 1, b = 1, a = 1 }
@@ -544,7 +1608,7 @@ function ISNWODicePanelUI:createChildren()
     self.help2TickBox:setFont(UIFont.Large)
     self.help2TickBox:addOption("Help x2")
     self.help2TickBox.tooltip = "+6 to all rolls"
-    self:addChild(self.help2TickBox)
+    self:addDiceTabControl(self.help2TickBox)
 
     local utilityBorderX = centerX
     local utilityBorderY = combatBorderY + combatBorderHeight + boxSpacing
@@ -564,7 +1628,7 @@ function ISNWODicePanelUI:createChildren()
     local rightColumnX = utilityBorderX + utilityBorderWidth / 2 + 50
 
     local hidingLabel = ISLabel:new(leftColumnX, uYStart, 10, "Hiding Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(hidingLabel)
+    self:addDiceTabControl(hidingLabel)
 
     local hidingButton = ISButton:new(hidingLabel.x - 35, hidingLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     hidingButton:initialise()
@@ -574,10 +1638,10 @@ function ISNWODicePanelUI:createChildren()
     hidingButton:setBorderRGBA(1, 1, 1, 0)
     hidingButton.tooltip = "Roll: Hiding Roll"
     hidingButton.internal = "Hiding"
-    self:addChild(hidingButton)
+    self:addDiceTabControl(hidingButton)
 
     local nimbleLabel = ISLabel:new(rightColumnX, uYStart, 10, "Nimble Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(nimbleLabel)
+    self:addDiceTabControl(nimbleLabel)
 
     local nimbleButton = ISButton:new(nimbleLabel.x - 35, nimbleLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     nimbleButton:initialise()
@@ -587,10 +1651,10 @@ function ISNWODicePanelUI:createChildren()
     nimbleButton:setBorderRGBA(1, 1, 1, 0)
     nimbleButton.tooltip = "Roll: Nimble Roll"
     nimbleButton.internal = "Nimble"
-    self:addChild(nimbleButton)
+    self:addDiceTabControl(nimbleButton)
 
     local perceptionLabel = ISLabel:new(leftColumnX, uYStart + uSpacing, 10, "Perception Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(perceptionLabel)
+    self:addDiceTabControl(perceptionLabel)
 
     local perceptionButton = ISButton:new(perceptionLabel.x - 35, perceptionLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     perceptionButton:initialise()
@@ -600,10 +1664,10 @@ function ISNWODicePanelUI:createChildren()
     perceptionButton:setBorderRGBA(1, 1, 1, 0)
     perceptionButton.tooltip = "Roll: Perception Roll"
     perceptionButton.internal = "Perception"
-    self:addChild(perceptionButton)
+    self:addDiceTabControl(perceptionButton)
 
     local strengthLabel = ISLabel:new(rightColumnX, uYStart + uSpacing, 10, "Strength Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(strengthLabel)
+    self:addDiceTabControl(strengthLabel)
 
     local strengthButton = ISButton:new(strengthLabel.x - 35, strengthLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     strengthButton:initialise()
@@ -613,11 +1677,11 @@ function ISNWODicePanelUI:createChildren()
     strengthButton:setBorderRGBA(1, 1, 1, 0)
     strengthButton.tooltip = "Roll: Strength Roll"
     strengthButton.internal = "Strength"
-    self:addChild(strengthButton)
+    self:addDiceTabControl(strengthButton)
 
     local skillLabelY = uYStart + uSpacing * 2
     local skillLabel = ISLabel:new(leftColumnX, skillLabelY, 10, "Skill Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(skillLabel)
+    self:addDiceTabControl(skillLabel)
 
     self.skillComboBox = ISComboBox:new(skillLabel:getRight() + 10, skillLabelY - 5, 110, 25)
     self.skillComboBox:initialise()
@@ -637,7 +1701,7 @@ function ISNWODicePanelUI:createChildren()
     self.skillComboBox:addOptionWithData("Strength", "Strength")
     self.skillComboBox:addOptionWithData("Fitness", "Fitness")
     self.skillComboBox:addOptionWithData("Reloading", "Reloading")
-    self:addChild(self.skillComboBox)
+    self:addDiceTabControl(self.skillComboBox)
 
     self.skillRollButton = ISButton:new(skillLabel.x - 35, skillLabelY - 10, 35, 35, "", self,
         ISNWODicePanelUI.onRoll)
@@ -648,10 +1712,10 @@ function ISNWODicePanelUI:createChildren()
     self.skillRollButton:setBorderRGBA(0, 0, 0, 0)
     self.skillRollButton.tooltip = "Roll selected skill"
     self.skillRollButton.internal = "Skill"
-    self:addChild(self.skillRollButton)
+    self:addDiceTabControl(self.skillRollButton)
 
     local fitnessLabel = ISLabel:new(rightColumnX, skillLabelY, 10, "Fitness Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(fitnessLabel)
+    self:addDiceTabControl(fitnessLabel)
 
     local fitnessButton = ISButton:new(fitnessLabel.x - 35, fitnessLabel.y - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     fitnessButton:initialise()
@@ -661,7 +1725,7 @@ function ISNWODicePanelUI:createChildren()
     fitnessButton:setBorderRGBA(1, 1, 1, 0)
     fitnessButton.tooltip = "Roll: Fitness Roll"
     fitnessButton.internal = "Fitness"
-    self:addChild(fitnessButton)
+    self:addDiceTabControl(fitnessButton)
 
     local disBorderX = centerX
     local disBorderY = utilityBorderY + utilityBorderHeight + boxSpacing
@@ -692,10 +1756,10 @@ function ISNWODicePanelUI:createChildren()
     self.normalDISButton:setBorderRGBA(0.5, 0.5, 0.5, 0.8)
     self.normalDISButton.internal = "Normal DIS"
     self.normalDISButton.tooltip = "Normal Risk DIS Roll"
-    self:addChild(self.normalDISButton)
+    self:addDiceTabControl(self.normalDISButton)
 
     local normalDISLabel = ISLabel:new(normalDISX + iconSize + labelSpacing, disY + 7, 10, "Normal DIS", 1, 1, 1, 1, UIFont.Small, true)
-    self:addChild(normalDISLabel)
+    self:addDiceTabControl(normalDISLabel)
 
     local mediumDISX = normalDISX + itemWidth + itemSpacing
     self.mediumDISButton = ISButton:new(mediumDISX, disY, iconSize, iconSize, "", self, ISNWODicePanelUI.onRoll)
@@ -706,10 +1770,10 @@ function ISNWODicePanelUI:createChildren()
     self.mediumDISButton:setBorderRGBA(0.5, 0.5, 0.5, 0.8)
     self.mediumDISButton.internal = "Medium DIS"
     self.mediumDISButton.tooltip = "Medium Risk DIS Roll"
-    self:addChild(self.mediumDISButton)
+    self:addDiceTabControl(self.mediumDISButton)
 
     local mediumDISLabel = ISLabel:new(mediumDISX + iconSize + labelSpacing, disY + 8, 10, "Medium DIS", 1, 1, 1, 1, UIFont.Small, true)
-    self:addChild(mediumDISLabel)
+    self:addDiceTabControl(mediumDISLabel)
 
     local deathZoneDISX = mediumDISX + itemWidth + itemSpacing
     self.deathZoneDISButton = ISButton:new(deathZoneDISX, disY, iconSize, iconSize, "", self, ISNWODicePanelUI.onRoll)
@@ -720,10 +1784,10 @@ function ISNWODicePanelUI:createChildren()
     self.deathZoneDISButton:setBorderRGBA(0.5, 0.5, 0.5, 0.8)
     self.deathZoneDISButton.internal = "Death Zone DIS"
     self.deathZoneDISButton.tooltip = "Death Zone DIS Roll"
-    self:addChild(self.deathZoneDISButton)
+    self:addDiceTabControl(self.deathZoneDISButton)
 
     local deathZoneDISLabel = ISLabel:new(deathZoneDISX + iconSize + labelSpacing, disY + 8, 10, "Death Zone", 1, 1, 1, 1, UIFont.Small, true)
-    self:addChild(deathZoneDISLabel)
+    self:addDiceTabControl(deathZoneDISLabel)
 
     local injuryDISX = deathZoneDISX + itemWidth + itemSpacing
     self.injuryDiceButton = ISButton:new(injuryDISX, disY, iconSize, iconSize, "", self, ISNWODicePanelUI.onRoll)
@@ -734,10 +1798,10 @@ function ISNWODicePanelUI:createChildren()
     self.injuryDiceButton:setBorderRGBA(0.5, 0.5, 0.5, 0.8)
     self.injuryDiceButton.internal = "Injury"
     self.injuryDiceButton.tooltip = "Injury Dice"
-    self:addChild(self.injuryDiceButton)
+    self:addDiceTabControl(self.injuryDiceButton)
 
     local injuryLabel = ISLabel:new(injuryDISX + iconSize + labelSpacing, disY + 8, 10, "Injury Roll", 1, 1, 1, 1, UIFont.Small, true)
-    self:addChild(injuryLabel)
+    self:addDiceTabControl(injuryLabel)
 
 
     local resolveBorderX = centerX
@@ -755,7 +1819,7 @@ function ISNWODicePanelUI:createChildren()
     local btnY = resolveBorderY + 25
 
     local robustnessLabel = ISLabel:new(resolveBorderX + 60, btnY, 10, "Robustness Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(robustnessLabel)
+    self:addDiceTabControl(robustnessLabel)
 
     self.robustnessBtn = ISButton:new(robustnessLabel.x - 35, btnY - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     self.robustnessBtn:initialise()
@@ -765,11 +1829,11 @@ function ISNWODicePanelUI:createChildren()
     self.robustnessBtn:setBorderRGBA(0, 0, 0, 0)
     self.robustnessBtn.internal = "Robustness"
     self.robustnessBtn.tooltip = "Roll: Robustness"
-    self:addChild(self.robustnessBtn)
+    self:addDiceTabControl(self.robustnessBtn)
 
     local resolveLabelX = resolveBorderX + resolveBorderWidth / 2 + 10
     local resolveLabel = ISLabel:new(resolveLabelX + 40, btnY, 10, "Resolve Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(resolveLabel)
+    self:addDiceTabControl(resolveLabel)
 
     self.resolveBtn = ISButton:new(resolveLabel.x - 35, btnY - 10, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     self.resolveBtn:initialise()
@@ -779,7 +1843,7 @@ function ISNWODicePanelUI:createChildren()
     self.resolveBtn:setBorderRGBA(0, 0, 0, 0)
     self.resolveBtn.internal = "Resolve"
     self.resolveBtn.tooltip = "Roll: Resolve"
-    self:addChild(self.resolveBtn)
+    self:addDiceTabControl(self.resolveBtn)
 
     local rightSectionX = centerX + centerWidth + margin
     local rightSectionY = contentStartY
@@ -799,7 +1863,7 @@ function ISNWODicePanelUI:createChildren()
     
     local armourHeaderLabel = ISLabel:new(self.rightSection.x + self.rightSection.width / 2, self.rightSection.y + 5, 20, "Armour Tracker", 1, 1, 1, 1, UIFont.Small, true)
     armourHeaderLabel:setX(self.rightSection.x + self.rightSection.width / 2 - armourHeaderLabel.width / 2)
-    self:addChild(armourHeaderLabel)
+    self:addDiceTabControl(armourHeaderLabel)
     
     self.armourComboBox = ISComboBox:new(self.rightSection.x + comboMargin, armourHeaderLabel:getBottom() + 5, comboWidth,
         comboHeight, self, ISNWODicePanelUI.OnUpdateArmour)
@@ -811,9 +1875,28 @@ function ISNWODicePanelUI:createChildren()
     self.armourComboBox:addOption("Light Armour")
     self.armourComboBox:addOption("Medium Armour")
     self.armourComboBox:addOption("Heavy Armour")
-    self:addChild(self.armourComboBox)
+    local armourType = self.savedArmourType
+    if not armourType then
+        if self.armourPoints >= 5 then
+            armourType = "Heavy Armour"
+        elseif self.armourPoints >= 3 then
+            armourType = "Medium Armour"
+        elseif self.armourPoints >= 1 then
+            armourType = "Light Armour"
+        else
+            armourType = "No Armour"
+        end
+    end
+    local armourOptionIndex = {
+        ["No Armour"] = 1,
+        ["Light Armour"] = 2,
+        ["Medium Armour"] = 3,
+        ["Heavy Armour"] = 4
+    }
+    self.armourComboBox.selected = armourOptionIndex[armourType] or 1
+    self:addDiceTabControl(self.armourComboBox)
 
-    self.armourPoints = 0;
+    self.armourPoints = clamp(self.armourPoints or 0, 0, 8)
     local armourButtonWidth = 30
     local armourButtonHeight = 30
     local armourHorizontalSpacing = 2
@@ -846,7 +1929,7 @@ function ISNWODicePanelUI:createChildren()
         btn:forceImageSize(25, 25)
         btn:setBorderRGBA(1, 1, 1, 0)
         btn.tooltip = "Armour Point " .. i
-        self:addChild(btn)
+        self:addDiceTabControl(btn)
         table.insert(self.armourButtons, btn)
     end
 
@@ -855,11 +1938,9 @@ function ISNWODicePanelUI:createChildren()
 
     local healthHeaderLabel = ISLabel:new(self.rightSection.x + self.rightSection.width / 2, self.rightSectionDividerY + 5, 20, "Health Tracker", 1, 1, 1, 1, UIFont.Small, true)
     healthHeaderLabel:setX(self.rightSection.x + self.rightSection.width / 2 - healthHeaderLabel.width / 2)
-    self:addChild(healthHeaderLabel)
+    self:addDiceTabControl(healthHeaderLabel)
 
-    self.healthPoints = 4;
-    local healthModifier = NWODiceUtils.getFitnessMultiplier(getPlayer())
-    self.healthPoints = self.healthPoints + healthModifier.HP
+    self.healthPoints = clamp(self.healthPoints or self:getDefaultHealthPoints(), 0, 6)
 
     local healthButtonWidth = 30
     local healthButtonHeight = 30
@@ -894,7 +1975,7 @@ function ISNWODicePanelUI:createChildren()
         healthBtn:forceImageSize(25, 25)
         healthBtn:setBorderRGBA(1, 1, 1, 0)
         healthBtn.tooltip = "Health " .. i
-        self:addChild(healthBtn)
+        self:addDiceTabControl(healthBtn)
         table.insert(self.healthButtons, healthBtn)
     end
 
@@ -910,7 +1991,7 @@ function ISNWODicePanelUI:createChildren()
     self.healthStatusComboBox:addOption("Injured")
     self.healthStatusComboBox:addOption("Heavily Injured")
     self.healthStatusComboBox.selected = 1
-    self:addChild(self.healthStatusComboBox)
+    self:addDiceTabControl(self.healthStatusComboBox)
     
     local healthSectionHeight = healthComboY + comboHeight - self.rightSectionDividerY + 10
     self.rightSection.height = armourSectionHeight + healthSectionHeight
@@ -929,7 +2010,7 @@ function ISNWODicePanelUI:createChildren()
 
     local initiativeHeaderLabel = ISLabel:new(initiativeX + initiativeWidth / 2, initiativeY + 5, 20, "Initiative Tracker", 1, 1, 1, 1, UIFont.Medium, true)
     initiativeHeaderLabel:setX(initiativeX + initiativeWidth / 2 - initiativeHeaderLabel.width / 2)
-    self:addChild(initiativeHeaderLabel)
+    self:addDiceTabControl(initiativeHeaderLabel)
 
     self.initiativeButton = ISButton:new(initiativeX + 10, initiativeHeaderLabel:getBottom() + 5, 35, 35, "", self, ISNWODicePanelUI.onRoll)
     self.initiativeButton:initialise()
@@ -939,12 +2020,14 @@ function ISNWODicePanelUI:createChildren()
     self.initiativeButton:setBorderRGBA(0, 0, 0, 0)
     self.initiativeButton.tooltip = "Roll Initiative"
     self.initiativeButton.internal = "Initiative"
-    self:addChild(self.initiativeButton)
+    self:addDiceTabControl(self.initiativeButton)
 
     local initiativeRollLabel = ISLabel:new(self.initiativeButton:getRight() + 5, self.initiativeButton.y + 7, 10, "Initiative Roll", 1, 1, 1, 1, UIFont.Large, true)
-    self:addChild(initiativeRollLabel)
+    self:addDiceTabControl(initiativeRollLabel)
 
-    self.initiativeTracker = {}
+    self.initiativeTrackerTopY = self.initiativeButton:getBottom() + 10
+
+    self.initiativeTracker = self.initiativeTracker or {}
 
     self:createInitiativeTrackerPanel()
     self:updateInitiativeTracker()
@@ -969,7 +2052,7 @@ function ISNWODicePanelUI:createChildren()
     self.actionToggleButton.internal = "Action"
     self.actionToggleButton.tooltip =
     "Flat -3 modifier to movement range, applies armour penalty to movement, and -2 to ranged rolls. If toggled with engaged, you can't shoot with a long firearm."
-    self:addChild(self.actionToggleButton)
+    self:addDiceTabControl(self.actionToggleButton)
 
     self.engagedToggleButton = ISButton:new(toggleSectionX + toggleButtonWidth + toggleSpacing, toggleButtonsY,
         toggleButtonWidth, toggleButtonHeight, "Engaged Toggle", self, ISNWODicePanelUI.onToggleButton)
@@ -983,7 +2066,7 @@ function ISNWODicePanelUI:createChildren()
     self.engagedToggleButton.internal = "Engaged"
     self.engagedToggleButton.tooltip =
     "If triggered with action, can't shoot a long firearm. If triggered with movement, triggers a melee attack opportunity."
-    self:addChild(self.engagedToggleButton)
+    self:addDiceTabControl(self.engagedToggleButton)
 
     self.movementToggleButton = ISButton:new(toggleSectionX + 2 * (toggleButtonWidth + toggleSpacing), toggleButtonsY,
         toggleButtonWidth, toggleButtonHeight, "Movement Toggle", self, ISNWODicePanelUI.onToggleButton)
@@ -997,7 +2080,7 @@ function ISNWODicePanelUI:createChildren()
     self.movementToggleButton.internal = "Movement"
     self.movementToggleButton.tooltip =
     "Shows your movement range. Range is affected by action toggle, giving a flat -3 tiles, in addition to armour penalty."
-    self:addChild(self.movementToggleButton)
+    self:addDiceTabControl(self.movementToggleButton)
 
     local endTurnButtonWidth = 150
     local endTurnButtonHeight = 40
@@ -1011,10 +2094,25 @@ function ISNWODicePanelUI:createChildren()
     self.endTurnButton.backgroundColorMouseOver = { r = 0.3, g = 0, b = 0, a = 1 }
     self.endTurnButton.textColor = { r = 1, g = 1, b = 1, a = 1 }
     self.endTurnButton.font = UIFont.NewLarge
-    self:addChild(self.endTurnButton)
+    self:addDiceTabControl(self.endTurnButton)
 
     local f = 0.8
-    self.closeButton = ISButton:new(self.width - 70 * f - 10, endTurnY, 70 * f, 30, "Close", self,
+    local closeWidth = 70 * f
+    local resetWidth = 90 * f
+    local closeX = self.width - closeWidth - 10
+    local resetX = closeX - resetWidth - 8
+
+    self.resetUIButton = ISButton:new(resetX, endTurnY, resetWidth, 30, "Reset UI", self,
+        ISNWODicePanelUI.onResetUIButtonClicked)
+    self.resetUIButton.anchorTop = false
+    self.resetUIButton.anchorBottom = true
+    self.resetUIButton:initialise()
+    self.resetUIButton:instantiate()
+    self.resetUIButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
+    self.resetUIButton.tooltip = "Reset HP, Armour, Initiative, and panel toggles."
+    self:addChild(self.resetUIButton)
+
+    self.closeButton = ISButton:new(closeX, endTurnY, closeWidth, 30, "Close", self,
         ISNWODicePanelUI.close)
     self.closeButton.anchorTop = false
     self.closeButton.anchorBottom = true
@@ -1022,9 +2120,16 @@ function ISNWODicePanelUI:createChildren()
     self.closeButton:instantiate()
     self.closeButton.borderColor = { r = 1, g = 1, b = 1, a = 1 }
     self:addChild(self.closeButton)
+
+    if self.showAdminTopTabs then
+        self:setTopTab("dice")
+    end
 end
 
 function ISNWODicePanelUI:update()
+    if self.showAdminTopTabs then
+        self:applyTopTabVisibility()
+    end
     self:updateCooldowns()
 end
 
@@ -1037,39 +2142,37 @@ function ISNWODicePanelUI:prerender()
 end
 
 function ISNWODicePanelUI:render()
-    if self.initiativeBorder then
+    local showDiceLayout = (not self.showAdminTopTabs) or (self.activeTopTab ~= "admin")
+
+    if showDiceLayout and self.initiativeBorder then
         local b = self.initiativeBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.combatBorder then
+    if showDiceLayout and self.combatBorder then
         local b = self.combatBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.utilityBorder then
+    if showDiceLayout and self.utilityBorder then
         local b = self.utilityBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.disBorder then
+    if showDiceLayout and self.disBorder then
         local b = self.disBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.resolveBorder then
+    if showDiceLayout and self.resolveBorder then
         local b = self.resolveBorder
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
     end
 
-    if self.rightSection then
+    if showDiceLayout and self.rightSection then
         local b = self.rightSection
         self:drawRectBorder(b.x, b.y, b.width, b.height, 1, 1, 1, 1)
         self:drawRect(self.rightSection.x, self.rightSectionDividerY, self.rightSection.width, 1, 1, 1, 1, 1)
-    end
-
-    if self.initiativeTrackerPanel then
-        self:drawInitiativeTracker()
     end
 
     ISCollapsableWindow.render(self)
@@ -1077,21 +2180,34 @@ end
 
 function ISNWODicePanelUI:onConfirmClose(button)
     if button.internal == "YES" then
-        if self.marker then
-            self.marker:remove()
-            self.marker = nil
-        end
-        
-        ISNWODicePanelUI.instance = nil
-        self:setVisible(false)
-        self:removeFromUIManager()
+        self:close()
     end
 end
 
-function ISNWODicePanelUI:close()
-    local modal = ISModalDialog:new(0, 0, 350, 150, "Are you sure? HP, Armor, and Initiative will be reset.", true, self, ISNWODicePanelUI.onConfirmClose)
+function ISNWODicePanelUI:onConfirmReset(button)
+    if button.internal == "YES" then
+        self:resetPanelToDefaults()
+    end
+end
+
+function ISNWODicePanelUI:onResetUIButtonClicked()
+    local text = "Are you sure? This will reset the Dice UI and clear the Initiative Tracker."
+    local modal = ISModalDialog:new(0, 0, 420, 160, text, true, self, ISNWODicePanelUI.onConfirmReset)
     modal:initialise()
     modal:addToUIManager()
+end
+
+function ISNWODicePanelUI:close()
+    self:savePanelState()
+
+    if self.marker then
+        self.marker:remove()
+        self.marker = nil
+    end
+
+    ISNWODicePanelUI.instance = nil
+    self:setVisible(false)
+    self:removeFromUIManager()
 end
 
 function ISNWODicePanelUI:new(x, y, character)
@@ -1124,6 +2240,11 @@ function ISNWODicePanelUI:new(x, y, character)
     o.lastHighlightPosition = { x = 0, y = 0, z = 0 }
     o.isCanShootLongFirearm = true
     o.resizable = false
+    o.activeTopTab = "dice"
+    o.diceTabControls = {}
+    o.adminTabControls = {}
+    o.savedGuaranteedCritEnabled = false
+    o.savedGuaranteedCritFailEnabled = false
     ISNWODicePanelUI.instance = o;
     return o;
 end

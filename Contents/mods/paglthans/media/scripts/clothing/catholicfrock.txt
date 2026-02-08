@@ -1,0 +1,22 @@
+module Diamond
+{
+    item catholicfrock {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Catholic Frock,
+        ClothingItem = catholicfrock,
+	Icon = catholicfrock,
+	CanHaveHoles = true,
+        BodyLocation = Neck,
+        BloodLocation = Neck,
+        BiteDefense = 30,
+        ScratchDefense = 35,
+        Insulation = 0.75,
+        WindResistance = 1.0,
+        WaterResistance = 1,
+        FabricType = Cotton,
+	weight = 0.2,
+        WorldStaticModel = catholicfrock_ground,
+    }
+}
+

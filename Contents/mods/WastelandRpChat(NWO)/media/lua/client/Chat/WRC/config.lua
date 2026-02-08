@@ -1,7 +1,6 @@
-if not isClient() then return end -- only in MP
+if not isClient() then return end
 WRC = WRC or {}
 
--- Define chat types
 WRC.ChatTypes = {}
 WRC.ChatTypes["whisper"] = {
     name = "Whisper",
@@ -54,7 +53,6 @@ WRC.ChatTypes["shout"] = {
     volumePrefix = "Shout",
 }
 
--- Define chat modifiers
 WRC.ChatModifiers = {}
 WRC.ChatModifiers["me"] = {
     command = {"me", "m"},
@@ -76,39 +74,26 @@ WRC.ChatModifiers["alert"] = {
     singleLine = true,
 }
 
--- Define chat colors for each modifier type
 WRC.ChatColors = {}
--- light grey
 WRC.ChatColors["playerDefault"] = { r = 0.8, g = 0.8, b = 0.8 }
--- pastel blue
 WRC.ChatColors["emote"] = "<RGB:0.5,0.5,1>"
--- darker pastel blue
 WRC.ChatColors["emotemuted"] = "<RGB:0.3,0.3,0.8>"
--- pastel green
 WRC.ChatColors["environment"] = "<RGB:0.5,1,0.5>"
--- dark blue
 WRC.ChatColors["ooc"] = "<RGB:0.3,0.3,0.8>"
--- red
 WRC.ChatColors["alert"] = "<RGB:1,0,0>"
--- light grey
 WRC.ChatColors["text"] = "<RGB:0.8,0.8,0.8>"
--- grey
 WRC.ChatColors["textmuted"] = "<RGB:0.5,0.5,0.5>"
--- red
 WRC.ChatColors["error"] = "<RGB:1,0,0>"
--- blue
 WRC.ChatColors["info"] = "<RGB:0.4,0.4,1>"
--- grey
 WRC.ChatColors["langprefix"] = "<RGB:0.5,0.5,0.5>"
--- white
 WRC.ChatColors["radiochannel"] = "<RGB:1,1,1>"
--- green
 WRC.ChatColors["admintag"] = "<RGB:0,1,0>"
--- yellow
 WRC.ChatColors["npctag"] = "<RGB:1,1,0>"
--- orange
 WRC.ChatColors["roll"] = "<RGB:1,0.5,0>"
-
+WRC.ChatColors["highlight"] = "<RGB:1.0,0.85,0.4>"
+WRC.ChatColors["highlightslash"] = "<RGB:0.4,0.9,1.0>"
+WRC.ChatColors["highlightasterisk"] = "<RGB:1.0,0.7,0.4>"
+WRC.ChatColors["highlightdoubleasterisk"] = "<RGB:1.0,0.4,0.4>"
 WRC.ChatColors["volumeprefixes"] = {}
 WRC.ChatColors["volumeprefixes"]["whisper"] = "<RGB:0.4,0.4,0.4>"
 WRC.ChatColors["volumeprefixes"]["low"] = "<RGB:0.5,0.5,0.5>"
@@ -127,7 +112,7 @@ WRC.SpecialCommands["/roll"] = {
 WRC.SpecialCommands["/name"] = {
     handler = "SetName",
     tabHandlers = {},
-    usage = "/name <name>",
+    usage = "/name <n>",
     help = "Change your display name.",
     adminOnly = false,
 }

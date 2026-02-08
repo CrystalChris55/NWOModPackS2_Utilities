@@ -105,7 +105,6 @@ item SaucepanCookedPinto
         BadCold             = true,
         Tooltip             = Tooltip_RefriedPinto,
         WorldStaticModel    = BeanBowl,
-        EvolvedRecipe       = Burrito:12;Taco:12;Sandwich:10;Sandwich Baguette:10;SapphCooking.Nachos:15;SapphCooking.Quesadilla:12;SapphCooking.Enchilada:12,
     }
 
     item BowlofPintoBeans
@@ -129,7 +128,6 @@ item SaucepanCookedPinto
         ReplaceOnUse        = Bowl,
         Tooltip             = Tooltip_PintoBeanBowl,
         WorldStaticModel    = BeanBowl,
-        EvolvedRecipe       = Soup:8;Stew:10;Salad:8;SapphCooking.SaladTray:8;SapphCooking.SaladTakeout:8,
         Tags                = Bowl,
     }
 

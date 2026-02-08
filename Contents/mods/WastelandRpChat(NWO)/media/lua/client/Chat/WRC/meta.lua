@@ -13,15 +13,35 @@ WRC.Meta.ChatPreferences = WRC.Meta.ChatPreferences or {
     EmoteColor = WRC.ChatColors["emote"],
     DoColor = WRC.ChatColors["environment"],
     OocColor = WRC.ChatColors["ooc"],
+    HighlightColor = WRC.ChatColors["highlight"],
+    SlashHighlightColor = WRC.ChatColors["highlightslash"],
+    AsteriskHighlightColor = WRC.ChatColors["highlightasterisk"],
+    DoubleAsteriskHighlightColor = WRC.ChatColors["highlightdoubleasterisk"],
     WhisperVolumeColor = WRC.ChatColors["volumeprefixes"]["whisper"],
     LowVolumeColor = WRC.ChatColors["volumeprefixes"]["low"],
     SayVolumeColor = WRC.ChatColors["volumeprefixes"]["say"],
     LoudVolumeColor = WRC.ChatColors["volumeprefixes"]["loud"],
     ShoutVolumeColor = WRC.ChatColors["volumeprefixes"]["shout"],
+    DiceMeleeAttackColor = "<RGB:0,0.75,0.75>",
+    DiceMeleeDefenseColor = "<RGB:0,0.75,0.75>",
+    DiceRangedAttackColor = "<RGB:0,0.75,0.75>",
+    DiceRangedDefenseColor = "<RGB:0,0.75,0.75>",
+    DiceSkillColor = "<RGB:1,1,1>",
+    DicePerceptionColor = "<RGB:1,1,0>",
+    DiceHidingColor = "<RGB:0.4,0.4,0.4>",
+    DiceResolveColor = "<RGB:0.6,0.6,1>",
+    DiceRobustnessColor = "<RGB:0.6,0.2,0.2>",
     UnreadTabTextColor = {r = 0, g = 0, b = 0},
     UnreadTabBackgroundColor = {r = 1, g = 0, b = 0},
     UnreadTabBlinking = true,
     OverheadTypingIndicator = true,
+    ChatNotificationSoundEnabled = false,
+    ChatNotificationRareSoundEnabled = true,
+    ChatNotificationSound = "chatreceive",
+    FocusNotificationSoundEnabled = false,
+    FocusNotificationSound = "chatreceive",
+    RadioNotificationSoundEnabled = false,
+    ChatNotificationVolumePercent = 100,
     InvertStatus = false,
     SaveLastChat = false,
 }
@@ -43,10 +63,6 @@ local function getModifier(username, modifier)
     return true
 end
 
--- Writes the WRC.Meta.ChatPreferences to a WRC_ChatPreferences.txt file
--- key1=value1
--- key2=value2
--- ...
 local function writeChatPrefs()
     local file = getFileWriter("WRC_ChatPreferences.txt", true, false)
     if not file then return end
@@ -68,7 +84,6 @@ local function writeChatPrefs()
     file:close()
 end
 
--- Updates WRC.Meta.ChatPreferences then writes it
 local function writeChatPref(preference, value)
     WRC.Meta.ChatPreferences[preference] = value
     writeChatPrefs()
@@ -87,7 +102,6 @@ local function setGlobalState(key, value)
     sendClientCommand(getPlayer(), "WRC", "SetGlobalState", {key, value})
 end
 
--- Reads the WRC.Meta.ChatPreferences from a WRC_ChatPreferences.txt file
 local function readChatPrefs()
     local file = getFileReader("WRC_ChatPreferences.txt", false)
     if not file then return end
@@ -96,7 +110,6 @@ local function readChatPrefs()
         local split = string.split(line, "=")
         if #split == 2 then
             local val = split[2]
-            -- true/false
             if val == "true" then
                 val = true
             elseif val == "false" then
@@ -106,7 +119,6 @@ local function readChatPrefs()
                 if r and g and b then
                     local rgb = string.split(val, ",")
                     val = {r = tonumber(rgb[1]), g = tonumber(rgb[2]), b = tonumber(rgb[3])}
-                -- number
                 elseif val:match("^%d+$") then
                     val = tonumber(val)
                 end
@@ -142,7 +154,6 @@ function WRC.Meta.AddLanguageTo(username, language)
     local args = {}
     args[1] = username
     args[2] = language
-    -- TODO move this
     sendClientCommand(getPlayer(), "WRC", "AddKnownLanguage", args)
 end
 
@@ -241,7 +252,6 @@ function WRC.Meta.CanPartiallyUnderstand(language)
     return false
 end
 
---- @param username string
 function WRC.Meta.GetCurrentLanguage(username)
     if WRC.PlayerLanguages and WRC.PlayerLanguages[username] then
         return WRC.PlayerLanguages[username]
@@ -264,29 +274,23 @@ end
 
 function WRC.Meta.IsInRange(myPlayer, chattingPlayer, xyRange, zRange)
     if WRC.Override() then return true end
-
     xyRange = xyRange + 0.99
     if myPlayer:getDistanceSq(chattingPlayer) > xyRange * xyRange or math.abs(myPlayer:getZ() - chattingPlayer:getZ()) > zRange then
         return false
     end
-
     return true
 end
 
 function WRC.Meta.IsInPosRange(myPlayer, pos, xyRange, zRange)
     if WRC.Override() then return true end
-
     xyRange = xyRange + 0.99
-
     local xDist = myPlayer:getX() - pos.x
     local yDist = myPlayer:getY() - pos.y
     local zDist = math.abs(myPlayer:getZ() - pos.z)
     local xyDistSq = xDist * xDist + yDist * yDist
-
     if xyDistSq > xyRange * xyRange or zDist > zRange then
         return false
     end
-
     return true
 end
 
@@ -311,6 +315,7 @@ function WRC.Meta.GetInvertedStatus(username)
     end
     return inverted
 end
+
 function WRC.Meta.InvertStatus(inverted)
     local args = {}
     args[1] = inverted
@@ -433,6 +438,38 @@ function WRC.Meta.SetOocColor(color)
     writeChatPref("OocColor", color)
 end
 
+function WRC.Meta.GetHighlightColor()
+    return getChatPref("HighlightColor") or WRC.ChatColors["highlight"]
+end
+
+function WRC.Meta.SetHighlightColor(color)
+    writeChatPref("HighlightColor", color)
+end
+
+function WRC.Meta.GetSlashHighlightColor()
+    return getChatPref("SlashHighlightColor") or WRC.ChatColors["highlightslash"]
+end
+
+function WRC.Meta.SetSlashHighlightColor(color)
+    writeChatPref("SlashHighlightColor", color)
+end
+
+function WRC.Meta.GetAsteriskHighlightColor()
+    return getChatPref("AsteriskHighlightColor") or WRC.ChatColors["highlightasterisk"]
+end
+
+function WRC.Meta.SetAsteriskHighlightColor(color)
+    writeChatPref("AsteriskHighlightColor", color)
+end
+
+function WRC.Meta.GetDoubleAsteriskHighlightColor()
+    return getChatPref("DoubleAsteriskHighlightColor") or WRC.ChatColors["highlightdoubleasterisk"]
+end
+
+function WRC.Meta.SetDoubleAsteriskHighlightColor(color)
+    writeChatPref("DoubleAsteriskHighlightColor", color)
+end
+
 function WRC.Meta.GetWhisperVolumeColor()
     return getChatPref("WhisperVolumeColor")
 end
@@ -473,6 +510,78 @@ function WRC.Meta.SetShoutVolumeColor(color)
     writeChatPref("ShoutVolumeColor", color)
 end
 
+function WRC.Meta.GetDiceMeleeAttackColor()
+    return getChatPref("DiceMeleeAttackColor") or "<RGB:0,0.75,0.75>"
+end
+
+function WRC.Meta.SetDiceMeleeAttackColor(color)
+    writeChatPref("DiceMeleeAttackColor", color)
+end
+
+function WRC.Meta.GetDiceMeleeDefenseColor()
+    return getChatPref("DiceMeleeDefenseColor") or "<RGB:0,0.75,0.75>"
+end
+
+function WRC.Meta.SetDiceMeleeDefenseColor(color)
+    writeChatPref("DiceMeleeDefenseColor", color)
+end
+
+function WRC.Meta.GetDiceRangedAttackColor()
+    return getChatPref("DiceRangedAttackColor") or "<RGB:0,0.75,0.75>"
+end
+
+function WRC.Meta.SetDiceRangedAttackColor(color)
+    writeChatPref("DiceRangedAttackColor", color)
+end
+
+function WRC.Meta.GetDiceRangedDefenseColor()
+    return getChatPref("DiceRangedDefenseColor") or "<RGB:0,0.75,0.75>"
+end
+
+function WRC.Meta.SetDiceRangedDefenseColor(color)
+    writeChatPref("DiceRangedDefenseColor", color)
+end
+
+function WRC.Meta.GetDiceSkillColor()
+    return getChatPref("DiceSkillColor") or "<RGB:1,1,1>"
+end
+
+function WRC.Meta.SetDiceSkillColor(color)
+    writeChatPref("DiceSkillColor", color)
+end
+
+function WRC.Meta.GetDicePerceptionColor()
+    return getChatPref("DicePerceptionColor") or "<RGB:1,1,0>"
+end
+
+function WRC.Meta.SetDicePerceptionColor(color)
+    writeChatPref("DicePerceptionColor", color)
+end
+
+function WRC.Meta.GetDiceHidingColor()
+    return getChatPref("DiceHidingColor") or "<RGB:0.4,0.4,0.4>"
+end
+
+function WRC.Meta.SetDiceHidingColor(color)
+    writeChatPref("DiceHidingColor", color)
+end
+
+function WRC.Meta.GetDiceResolveColor()
+    return getChatPref("DiceResolveColor") or "<RGB:0.6,0.6,1>"
+end
+
+function WRC.Meta.SetDiceResolveColor(color)
+    writeChatPref("DiceResolveColor", color)
+end
+
+function WRC.Meta.GetDiceRobustnessColor()
+    return getChatPref("DiceRobustnessColor") or "<RGB:0.6,0.2,0.2>"
+end
+
+function WRC.Meta.SetDiceRobustnessColor(color)
+    writeChatPref("DiceRobustnessColor", color)
+end
+
 function WRC.Meta.EnableSaveLastChat()
     writeChatPref("SaveLastChat", true)
 end
@@ -501,9 +610,7 @@ function WRC.Meta.FocusOn(forename)
     if not WRC.Meta.FocusedPersons then
         WRC.Meta.FocusedPersons = {}
     end
-
     if WRC.Meta.IsFocusedOn(forename) then return end
-
     table.insert(WRC.Meta.FocusedPersons, forename)
 end
 
@@ -543,7 +650,7 @@ function WRC.Meta.InvitePrivate(forename)
     if not forename then return false end
     local target = getPlayerFromUsername(forename)
     if not target or target == getPlayer() then return false end
-    if getPlayer():getDistanceSq(target) > 100 then return false end -- 10 tiles
+    if getPlayer():getDistanceSq(target) > 100 then return false end
     if WRC.Meta.PrivateWith then return false end
     sendClientCommand(getPlayer(), "WRC", "InvitePrivate", {forename})
     WL_Utils.addInfoToChat("You have invited " .. WRC.Meta.GetName(forename) .. " to a private chat.")
@@ -692,6 +799,97 @@ function WRC.Meta.SetOverheadTypingIndicator(enabled)
     writeChatPref("OverheadTypingIndicator", enabled)
 end
 
+function WRC.Meta.IsChatNotificationSoundEnabled()
+    return getChatPref("ChatNotificationSoundEnabled") == true
+end
+
+function WRC.Meta.SetChatNotificationSoundEnabled(enabled)
+    writeChatPref("ChatNotificationSoundEnabled", enabled == true)
+end
+
+local notificationSoundOptions = {
+    { id = "chatreceive", label = "chatreceive.ogg" },
+    { id = "WC-Type-Writer", label = "WC-Type-Writer.ogg" },
+}
+
+local notificationSoundOptionLookup = {}
+for _, option in ipairs(notificationSoundOptions) do
+    notificationSoundOptionLookup[option.id] = true
+end
+
+local function normalizeNotificationSound(soundId)
+    local value = tostring(soundId or "")
+    if notificationSoundOptionLookup[value] then
+        return value
+    end
+    return "chatreceive"
+end
+
+function WRC.Meta.GetNotificationSoundOptions()
+    return notificationSoundOptions
+end
+
+function WRC.Meta.GetChatNotificationSound()
+    return normalizeNotificationSound(getChatPref("ChatNotificationSound"))
+end
+
+function WRC.Meta.SetChatNotificationSound(soundId)
+    writeChatPref("ChatNotificationSound", normalizeNotificationSound(soundId))
+end
+
+function WRC.Meta.IsChatNotificationRareSoundEnabled()
+    local pref = getChatPref("ChatNotificationRareSoundEnabled")
+    if pref == nil then return true end
+    return pref == true
+end
+
+function WRC.Meta.SetChatNotificationRareSoundEnabled(enabled)
+    writeChatPref("ChatNotificationRareSoundEnabled", enabled == true)
+end
+
+function WRC.Meta.IsFocusNotificationSoundEnabled()
+    return getChatPref("FocusNotificationSoundEnabled") == true
+end
+
+function WRC.Meta.SetFocusNotificationSoundEnabled(enabled)
+    writeChatPref("FocusNotificationSoundEnabled", enabled == true)
+end
+
+function WRC.Meta.GetFocusNotificationSound()
+    return normalizeNotificationSound(getChatPref("FocusNotificationSound"))
+end
+
+function WRC.Meta.SetFocusNotificationSound(soundId)
+    writeChatPref("FocusNotificationSound", normalizeNotificationSound(soundId))
+end
+
+function WRC.Meta.IsRadioNotificationSoundEnabled()
+    return getChatPref("RadioNotificationSoundEnabled") == true
+end
+
+function WRC.Meta.SetRadioNotificationSoundEnabled(enabled)
+    writeChatPref("RadioNotificationSoundEnabled", enabled == true)
+end
+
+function WRC.Meta.GetChatNotificationVolumePercent()
+    local volume = getChatPref("ChatNotificationVolumePercent")
+    if type(volume) ~= "number" then
+        return 100
+    end
+    volume = math.floor(volume + 0.5)
+    return math.max(0, math.min(100, volume))
+end
+
+function WRC.Meta.SetChatNotificationVolumePercent(volume)
+    local value = tonumber(volume) or 100
+    value = math.floor(value + 0.5)
+    writeChatPref("ChatNotificationVolumePercent", math.max(0, math.min(100, value)))
+end
+
+function WRC.Meta.GetChatNotificationVolume()
+    return WRC.Meta.GetChatNotificationVolumePercent() / 100
+end
+
 local radioSyncOption = nil
 function WRC.Meta.GetRadioSync()
     return radioSyncOption
@@ -819,7 +1017,6 @@ function WRC.Meta.CreateCharacterContext(context, myPlayer)
     context:addSubMenu(characterOption, characterContext)
 
     characterContext:addOption("Set Name", nil, WRC.MakeShowDialogPrompt("Input your new name", WRC.Commands.SetName))
-    characterContext:addOption("Set Name Color", nil, WRC.MakeColorDialogPrompt("New Name Color (blank for default)", WRC.Commands.SetColor))
 
     characterContext:addOption("Grow Hair", nil, WRC.Commands.GrowHair)
     characterContext:addOption("Set Hair Color", nil, WRC.MakeColorDialogPrompt("Set Hair Color", WRC.Commands.SetHairColor))
@@ -910,33 +1107,7 @@ function WRC.Meta.CreateChatSettingsContext(context)
     local saveLast = WRC.Meta.IsSaveLastChatEnabled()
     chatSettingsContext:addOption((saveLast and "Disable" or "Enable") .. " Keep Last", not saveLast and "on" or "off", WRC.Commands.KeepLast)
 
-    local chatColorsOption = chatSettingsContext:addOption("Chat Colors", nil, nil)
-    local chatColorsContext = chatSettingsContext:getNew(chatSettingsContext)
-    chatSettingsContext:addSubMenu(chatColorsOption, chatColorsContext)
-
-    chatColorsContext:addOption("Set Speech Color", nil, WRC.MakeColorDialogPrompt("New Speech Color (blank for default)", WRC.Commands.SetSayColor))
-    chatColorsContext:addOption("Set Emote Color", nil, WRC.MakeColorDialogPrompt("New Emote Color (blank for default)", WRC.Commands.SetEmoteColor))
-    chatColorsContext:addOption("Set Do Color", nil, WRC.MakeColorDialogPrompt("New Do Color (blank for default)", WRC.Commands.SetDoColor))
-    chatColorsContext:addOption("Set OOC Color", nil, WRC.MakeColorDialogPrompt("New OOC Color (blank for default)", WRC.Commands.SetOocColor))
-
-    local volumeColorsOption = chatColorsContext:addOption("Volume Prefix Colors", nil, nil)
-    local volumeColorsContext = chatColorsContext:getNew(chatColorsContext)
-    chatSettingsContext:addSubMenu(volumeColorsOption, volumeColorsContext)
-
-    volumeColorsContext:addOption("Set Whisper Color", nil, WRC.MakeColorDialogPrompt("New Whisper Volume Color (blank for default)", WRC.Commands.SetWhisperVolumeColor))
-    volumeColorsContext:addOption("Set Low Color", nil, WRC.MakeColorDialogPrompt("New Low Volume Color (blank for default)", WRC.Commands.SetLowVolumeColor))
-    volumeColorsContext:addOption("Set Say Color", nil, WRC.MakeColorDialogPrompt("New Say Volume Color (blank for default)", WRC.Commands.SetSayVolumeColor))
-    volumeColorsContext:addOption("Set Loud Color", nil, WRC.MakeColorDialogPrompt("New Loud Volume Color (blank for default)", WRC.Commands.SetLoudVolumeColor))
-    volumeColorsContext:addOption("Set Shout Color", nil, WRC.MakeColorDialogPrompt("New Shout Volume Color (blank for default)", WRC.Commands.SetShoutVolumeColor))
-
-    local unreadTabOption = chatSettingsContext:addOption("Unread Tab Options", nil, nil)
-    local unreadTabContext = chatSettingsContext:getNew(chatSettingsContext)
-    chatSettingsContext:addSubMenu(unreadTabOption, unreadTabContext)
-
-    local _, _, blinking = WRC.Meta.GetUnreadTabOptions()
-    unreadTabContext:addOption("Set Title Color", nil, WRC.MakeColorDialogPrompt("New Title Color (blank for default)", WRC.Meta.SetUnreadTabTextColor))
-    unreadTabContext:addOption("Set Background Color", nil, WRC.MakeColorDialogPrompt("New Background Color (blank for default)", WRC.Meta.SetUnreadTabBackgroundColor))
-    unreadTabContext:addOption((blinking and "Disable" or "Enable") .. " Blinking", not blinking, WRC.Meta.SetUnreadTabBlinking)
+    chatSettingsContext:addOption("Chat Colors/Sounds Menu", nil, WRC.Meta.OpenChatColorsSoundsMenu)
 
     local overheadTypingIndicator = WRC.Meta.GetOverheadTypingIndicator()
     chatSettingsContext:addOption((overheadTypingIndicator and "Disable" or "Enable") .. " Overhead Typing Indicator", not overheadTypingIndicator, WRC.Meta.SetOverheadTypingIndicator)
@@ -946,6 +1117,19 @@ function WRC.Meta.CreateChatSettingsContext(context)
     else
         chatSettingsContext:addOption("Enable Inverted Status", "on", WRC.Commands.InvertStatus)
     end
+end
+
+function WRC.Meta.OpenChatColorsSoundsMenu()
+    require "NWOWCchatcolorsmenu"
+
+    local width = 850
+    local height = 945
+    local x = (getCore():getScreenWidth() - width) / 2
+    local y = (getCore():getScreenHeight() / 2) - height / 2
+
+    local menu = ChatColorsMenu:new(x, y, width, height)
+    menu:initialise()
+    menu:addToUIManager()
 end
 
 function WRC.Meta.CreateAdminContext(context, myPlayer, players)
@@ -993,7 +1177,6 @@ function WRC.Meta.CreateAdminContext(context, myPlayer, players)
         NWOAT_LanguageMenu:new()
     end)
 
-    -- add lang to player
     local addLangOption = adminContext:addOption("Add Language", nil, nil)
     local addLangContext = adminContext:getNew(adminContext)
     adminContext:addSubMenu(addLangOption, addLangContext)

@@ -1,0 +1,21 @@
+module Diamond
+{
+	recipe Craft Paglthan Skirt
+	{
+		keep Needle,
+		keep Scissors,
+		
+		Thread = 20,
+		LeatherStrips = 20,
+		RippedSheets = 40,
+		
+		Result:paglthanskirt,
+		Sound:PutItemInBag,
+		Time:700.0,
+		Category:Tailoring,
+		SkillRequired:Tailoring=7,
+		NeedToBeLearn:False,
+		Prop1:Needle,
+		Prop2:RippedSheets,
+	}
+}

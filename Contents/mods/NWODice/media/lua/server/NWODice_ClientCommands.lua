@@ -1,6 +1,10 @@
 -- NWODice_ClientCommands.lua
 local NWODiceClientCommands = {}
 
+local function trim(str)
+    return tostring(str or ""):gsub("^%s*(.-)%s*$", "%1")
+end
+
 local function getPlayersWithinRadius(originPlayer, radius)
     local nearbyPlayers = {}
 
@@ -42,6 +46,83 @@ local weaponCategoryDisplayNames = {
     ["SMG"] = "Make an additional attack. This attack can also crit"
 }
 
+-- Placeholder framework for custom critical messages.
+-- Keep values empty for now; intended for future expansion.
+local criticalMessageFramework = {
+    default = {
+        success = "",
+        fail = ""
+    },
+    byDiceType = {},
+    byWeaponCategory = {}
+}
+
+local function getCustomCriticalMessage(result, diceType, criticalType)
+    local custom = ""
+
+    local typeCustom = criticalMessageFramework.byDiceType[diceType]
+    if typeCustom and trim(typeCustom[criticalType]) ~= "" then
+        custom = trim(typeCustom[criticalType])
+    end
+
+    if custom == "" and result and result.weaponCategory then
+        local weaponCustom = criticalMessageFramework.byWeaponCategory[result.weaponCategory]
+        if weaponCustom and trim(weaponCustom[criticalType]) ~= "" then
+            custom = trim(weaponCustom[criticalType])
+        end
+    end
+
+    if custom == "" and criticalMessageFramework.default and trim(criticalMessageFramework.default[criticalType]) ~= "" then
+        custom = trim(criticalMessageFramework.default[criticalType])
+    end
+
+    return custom
+end
+
+local function buildCriticalMessage(diceType, result)
+    if not result then
+        return nil
+    end
+
+    local isCombatAttackOrDefense = (diceType == "Melee Attack" or diceType == "Ranged Attack" or
+        diceType == "Melee Defence" or diceType == "Ranged Defense")
+
+    if isCombatAttackOrDefense then
+        if result.isCritical then
+            if diceType == "Melee Defence" or diceType == "Ranged Defense" then
+                return "Critical Defense! Perfect evasion!"
+            elseif result.weaponCategory then
+                local displayName = weaponCategoryDisplayNames[result.weaponCategory] or result.weaponCategory
+                return "Critical Hit, " .. displayName .. "!"
+            else
+                return "Critical Hit!"
+            end
+        end
+        return nil
+    end
+
+    if result.isCriticalFail then
+        local message = "CRITICAL FAIL!"
+        local customFail = getCustomCriticalMessage(result, diceType, "fail")
+        if customFail ~= "" then
+            message = message .. " " .. customFail
+        end
+        return message
+    end
+
+    if result.isCritical then
+        local message = "CRITICAL SUCCESS!"
+
+        local customSuccess = getCustomCriticalMessage(result, diceType, "success")
+        if customSuccess ~= "" then
+            message = message .. " " .. customSuccess
+        end
+        return message
+    end
+
+    return nil
+end
+
 function NWODiceClientCommands.SendDiceResult(args)
     local character = getPlayerByOnlineID(args.onlineID)
     if not character then return end
@@ -57,15 +138,9 @@ function NWODiceClientCommands.SendDiceResult(args)
         message = message .. " Dealt " .. args.result.damage .. " damage."
     end
 
-    if args.result.isCritical then
-        if args.diceType == "Melee Defence" or args.diceType == "Ranged Defense" then
-            message = message .. " Critical Defense! Perfect evasion!"
-        elseif args.result.weaponCategory then
-            local displayName = weaponCategoryDisplayNames[args.result.weaponCategory] or args.result.weaponCategory
-            message = message .. " Critical Hit, " .. displayName .. "!"
-        else
-            message = message .. " Critical Hit!"
-        end
+    local criticalMessage = buildCriticalMessage(args.diceType, args.result)
+    if criticalMessage then
+        message = message .. " " .. criticalMessage
     end
 
     if args.result.injury then
@@ -79,7 +154,8 @@ function NWODiceClientCommands.SendDiceResult(args)
     args.message = message
 
     if args.diceType == "Initiative" then
-        args.username = character:getDescriptor():getForename()
+        args.username = character:getUsername()
+        args.displayName = character:getDescriptor():getForename()
     end
 
     local nearbyPlayers = getPlayersWithinRadius(character, 50)
@@ -98,9 +174,50 @@ function NWODiceClientCommands.SendMessage(args)
     end
 end
 
+function NWODiceClientCommands.ManualInitiativeRoll(args, sender)
+    if not sender then return end
+
+    local accessLevel = sender.getAccessLevel and sender:getAccessLevel() or "None"
+    if accessLevel ~= "Admin" then
+        return
+    end
+
+    local label = trim(args and args.label or "")
+    if label == "" then
+        label = "NPC"
+    end
+
+    local modifierBonus = math.floor(tonumber(args and args.modifierBonus or 0) or 0)
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    local baseRoll = roll1 + roll2
+    local totalResult = baseRoll + modifierBonus
+    local modifierString = modifierBonus >= 0 and ("+ " .. modifierBonus) or ("- " .. math.abs(modifierBonus))
+
+    local payload = {
+        diceType = "Initiative",
+        isManualInitiative = true,
+        displayName = label,
+        result = {
+            baseRoll = baseRoll,
+            modifiers = modifierBonus,
+            totalResult = totalResult
+        },
+        message = label .. " Rolled Initiative, " .. baseRoll .. " " .. modifierString .. " = " .. totalResult .. "!"
+    }
+
+    local nearbyPlayers = getPlayersWithinRadius(sender, 50)
+    for _, p in ipairs(nearbyPlayers) do
+        sendServerCommand(p, "NWODice", "SendDiceResult", payload)
+    end
+end
+
 local function OnClientCommand(module, command, player, args)
     if module == 'NWODice' then
-        NWODiceClientCommands[command](args)
+        local handler = NWODiceClientCommands[command]
+        if handler then
+            handler(args, player)
+        end
     end
 end
 

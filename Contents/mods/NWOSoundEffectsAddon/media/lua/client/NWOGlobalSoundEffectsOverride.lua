@@ -1,6 +1,6 @@
 -- GSE Multi-Tab Extension
--- This file extends the Global Sound Effects mod with multiple categorized tabs.
-local GlobalSoundEffects = require("GlobalSoundEffects_Main")
+-- This file extends the Global Sound Effects mod with multiple categorized tabs. Original UI code by Elyon. Heavily modified with their blessing.
+require("GlobalSoundEffects_Main")
 
 -- Define sound categories with their respective sound effects
 GSE_SoundCategories = {
@@ -517,9 +517,9 @@ function GlobalSoundEffects_Panel:onCommand(effect, command)
             }
 
             if isClient() then
-                sendClientCommand(getPlayer(), "GlobalSoundEffects", "SendAudio", args)
+                sendClientCommand(getPlayer(), "NWOGlobalSoundEffects", "SendAudio", args)
             else
-                GlobalSoundEffects.ReceiveAudio(args)
+                NWOGlobalSoundEffects.ReceiveAudio(args)
             end
         end
     end

@@ -12,6 +12,7 @@ WLR_Auto.Config = {
     Trace = false,
     AlwaysRespawn = false,
     SkipCooldown = false,
+    LogIgnoredItems = true,
 }
 
 function WLR_Auto.Reset()
@@ -40,6 +41,16 @@ function WLR_Auto.TraceLog(message)
     if WLR_Auto.Config.Trace then
         writeLog("AutoLoot", "[TRACE] " .. message)
     end
+end
+
+function WLR_Auto.LogIgnoredItem(itemType, reason, zoneId, containerX, containerY, containerZ)
+    if not WLR_Auto.Config.LogIgnoredItems then return end
+    
+    local coords = string.format("(%d,%d,%d)", containerX or 0, containerY or 0, containerZ or 0)
+    local message = string.format("[BLOCKED] Zone: %s | Container: %s | Item: %s | Reason: %s",
+        zoneId or "unknown", coords, itemType, reason)
+    
+    writeLog("AutoLootBlacklist", message)
 end
 
 require "WLR_Auto/Range"
@@ -125,6 +136,9 @@ end
 local function OnInitGlobalModDataHandler()
     if ModData.exists(WLR_Auto._modDataDebugKey) then
         WLR_Auto.Config = ModData.get(WLR_Auto._modDataDebugKey)
+        if WLR_Auto.Config.LogIgnoredItems == nil then
+            WLR_Auto.Config.LogIgnoredItems = true
+        end
     else
         WLR_Auto.InfoLog("Configuration not found, creating default settings")
         WLR_Auto.Debug = ModData.create(WLR_Auto._modDataDebugKey)
@@ -134,6 +148,7 @@ local function OnInitGlobalModDataHandler()
             Trace = false,
             AlwaysRespawn = false,
             SkipCooldown = false,
+            LogIgnoredItems = true,
         });
     end
     if WLR_Auto.Config.Enabled then

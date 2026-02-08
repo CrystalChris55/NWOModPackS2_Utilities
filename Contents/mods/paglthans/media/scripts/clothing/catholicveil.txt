@@ -1,0 +1,23 @@
+module Diamond
+{
+    item catholicveil {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Catholic Veil,
+        ClothingItem = catholicveil,
+	Icon = catholicveil,
+	CanHaveHoles = true,
+        BodyLocation = EarTop,
+        BloodLocation = Head,
+        BiteDefense = 20,
+        ScratchDefense = 25,
+        NeckProtectionModifier = 1.0,
+        Insulation = 0.75,
+        WindResistance = 1.0,
+        WaterResistance = 1,
+        FabricType = Cotton,
+	weight = 0.2,
+        WorldStaticModel = catholicveil_ground,
+    }
+}
+

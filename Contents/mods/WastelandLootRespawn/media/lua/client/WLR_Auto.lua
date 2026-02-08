@@ -44,6 +44,7 @@ local function AddAutoRespawnMenu(options)
     AddBoolItem(autoMenu, "Trace Logs", "Trace", options.Trace)
     AddBoolItem(autoMenu, "Always Respawn", "AlwaysRespawn", options.AlwaysRespawn)
     AddBoolItem(autoMenu, "Skip Cooldown", "SkipCooldown", options.SkipCooldown)
+    AddBoolItem(autoMenu, "Log Ignored Items", "LogIgnoredItems", options.LogIgnoredItems)
 end
 
 Events.OnFillWorldObjectContextMenu.Add(function (player, c)

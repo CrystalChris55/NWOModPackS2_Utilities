@@ -1,11 +1,11 @@
-local GlobalSoundEffects = {};
+local NWOGlobalSoundEffects_Server = {};
 
-GlobalSoundEffects.SendAudio = function(player, args)
-    sendServerCommand("GlobalSoundEffects", "ReceiveAudio", args);
+NWOGlobalSoundEffects_Server.SendAudio = function(player, args)
+    sendServerCommand("NWOGlobalSoundEffects", "ReceiveAudio", args);
 end
 
 Events.OnClientCommand.Add(function(module, command, player, args)
-    if module == "GlobalSoundEffects" and GlobalSoundEffects[command] then
-        GlobalSoundEffects[command](player, args);
+    if module == "NWOGlobalSoundEffects" and NWOGlobalSoundEffects_Server[command] then
+        NWOGlobalSoundEffects_Server[command](player, args);
     end
 end);

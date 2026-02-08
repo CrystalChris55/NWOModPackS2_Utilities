@@ -23,8 +23,9 @@ end
 -- /color RRR,GGG,BBB
 function WRC.Commands.SetColor(args)
     if not args or args == "" then
-        WRC.Meta.SetColor(nil)
-        WL_Utils.addInfoToChat(WRC.Meta.GetColor() .. "Color reset to default.")
+        local default = WRC.ChatColors["playerDefault"] or { r = 0.8, g = 0.8, b = 0.8 }
+        WRC.Meta.SetNameColor(default.r, default.g, default.b)
+        WL_Utils.addInfoToChat("<RGB:" .. default.r .. "," .. default.g .. "," .. default.b .. ">Name color reset to default.")
         return
     end
     local color = WRC.GetColor(args)
@@ -39,139 +40,14 @@ function WRC.Commands.SetColor(args)
     WL_Utils.addInfoToChat("<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">Color has been updated!")
 end
 
-function WRC.Commands.SetSayColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetSayColor(nil)
-        WL_Utils.addInfoToChat(WRC.Meta.GetSayColor() .. "Say color reset to default.")
-        return
+function WRC.Commands.StopSound()
+    if NWOGlobalSoundEffects then
+        NWOGlobalSoundEffects.stop()
+        NWOGlobalSoundEffects.restoreVolume()
+        WL_Utils.addInfoToChat("Sound Effects stopped!")
+    else
+        WL_Utils.addErrorToChat("NWOGlobalSoundEffects not loaded.")
     end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetSayColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Say color has been updated!")
-end
-
-function WRC.Commands.SetEmoteColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetEmoteColor(nil)
-        WL_Utils.addInfoToChat(WRC.Meta.GetEmoteColor() .. "Emote color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetEmoteColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Emote color has been updated!")
-end
-
-function WRC.Commands.SetDoColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetDoColor(nil)
-        WL_Utils.addInfoToChat("Do color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetDoColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Do color has been updated!")
-end
-
-function WRC.Commands.SetOocColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetOocColor(nil)
-        WL_Utils.addInfoToChat(WRC.Meta.GetOocColor() .. "OOC color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetOocColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "OOC color has been updated!")
-end
-
-function WRC.Commands.SetWhisperVolumeColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetWhisperVolumeColor(WRC.ChatColors["volumeprefixes"]["whisper"])
-        WL_Utils.addInfoToChat(WRC.Meta.GetWhisperVolumeColor() .. "Whisper color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetWhisperVolumeColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Whisper color has been updated!")
-end
-
-function WRC.Commands.SetLowVolumeColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetLowVolumeColor(WRC.ChatColors["volumeprefixes"]["low"])
-        WL_Utils.addInfoToChat(WRC.Meta.GetLowVolumeColor() .. "Low color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetLowVolumeColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Low color has been updated!")
-end
-
-function WRC.Commands.SetSayVolumeColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetSayVolumeColor(WRC.ChatColors["volumeprefixes"]["say"])
-        WL_Utils.addInfoToChat(WRC.Meta.GetSayVolumeColor() .. "Say color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetSayVolumeColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Say color has been updated!")
-end
-
-function WRC.Commands.SetLoudVolumeColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetLoudVolumeColor(WRC.ChatColors["volumeprefixes"]["loud"])
-        WL_Utils.addInfoToChat(WRC.Meta.GetLoudVolumeColor() .. "Loud color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetLoudVolumeColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Loud color has been updated!")
-end
-
-function WRC.Commands.SetShoutVolumeColor(args)
-    if not args or args == "" then
-        WRC.Meta.SetShoutColor(WRC.ChatColors["volumeprefixes"]["shout"])
-        WL_Utils.addInfoToChat(WRC.Meta.GetShoutColor() .. "Shout color reset to default.")
-        return
-    end
-    local color = WRC.GetColor(args)
-    if not color then
-        return
-    end
-    local rgbString = "<RGB:" .. color.r .. "," .. color.g .. "," .. color.b .. ">"
-    WRC.Meta.SetShoutColor(rgbString)
-    WL_Utils.addInfoToChat(rgbString .. "Shout color has been updated!")
 end
 
 function WRC.Commands.SetLang(args)
@@ -530,15 +406,48 @@ local function sortCommands(a, b)
     local bXyRange = getRangeForType(bCommand.type)
     return aXyRange .. aMod < bXyRange .. bMod
 end
--- a few pastel colors
-local commandPossibleColors = {
-    "<RGB:0.5,0.5,1>", -- blue
-    "<RGB:0.5,1,0.5>", -- green
-    "<RGB:1,0.5,0.5>", -- red
-    "<RGB:1,0.5,1>", -- pink
-    "<RGB:1,1,0.5>", -- yellow
-    "<RGB:1,0.75,0.5>", -- orange
-}
+local function getHowToCommandColor(data)
+    if not data then
+        return WRC.Meta.GetSayColor()
+    end
+
+    if data.modifier == "me" then
+        return WRC.Meta.GetEmoteColor()
+    elseif data.modifier == "env" then
+        return WRC.Meta.GetDoColor()
+    elseif data.modifier == "ooc" then
+        return WRC.Meta.GetOocColor()
+    elseif data.modifier == "alert" then
+        return WRC.ChatColors["alert"]
+    end
+
+    if data.type == "whisper" then
+        return WRC.Meta.GetWhisperVolumeColor()
+    elseif data.type == "low" then
+        return WRC.Meta.GetLowVolumeColor()
+    elseif data.type == "loud" then
+        return WRC.Meta.GetLoudVolumeColor()
+    elseif data.type == "shout" then
+        return WRC.Meta.GetShoutVolumeColor()
+    end
+
+    return WRC.Meta.GetSayColor()
+end
+
+local function getHowToCommandGroup(data)
+    local typeName = WRC.ChatTypes[data.type] and WRC.ChatTypes[data.type].name or tostring(data.type)
+    if data.modifier == "me" then
+        return "2_me_" .. data.type, "Emote (" .. typeName .. ")"
+    elseif data.modifier == "env" then
+        return "3_env_" .. data.type, "Environment (" .. typeName .. ")"
+    elseif data.modifier == "ooc" then
+        return "4_ooc_" .. data.type, "OOC (" .. typeName .. ")"
+    elseif data.modifier == "alert" then
+        return "5_alert_" .. data.type, "Alert (" .. typeName .. ")"
+    end
+    return "1_speech_" .. data.type, "Speech (" .. typeName .. ")"
+end
+
 function WRC.Commands.ListAllCommands()
     local commands = {}
     for command, data in pairs(WRC.ChatCommands) do
@@ -548,25 +457,51 @@ function WRC.Commands.ListAllCommands()
     end
     table.sort(commands, sortCommands)
 
-    local lastType = WRC.ChatCommands[commands[1]].type
-    local lastModifier = WRC.ChatCommands[commands[1]].modifier
-    local lastColorIndex = 1
-    local msg = "All possible RP Chat Commands<LINE><LINE><INDENT:8>" .. commandPossibleColors[lastColorIndex]
+    local grouped = {}
+    local groupedOrder = {}
     for _,command in ipairs(commands) do
         local data = WRC.ChatCommands[command]
         if data.type ~= "alert" or WRC.Override(true) then
-            if data.type ~= lastType or data.modifier ~= lastModifier then
-                lastColorIndex = lastColorIndex + 1
-                if lastColorIndex > #commandPossibleColors then
-                    lastColorIndex = 1
-                end
-                msg = msg .. commandPossibleColors[lastColorIndex] .. WL_Utils.MagicSpace
-                lastType = data.type
-                lastModifier = data.modifier
+            local groupKey, groupLabel = getHowToCommandGroup(data)
+            if not grouped[groupKey] then
+                grouped[groupKey] = {
+                    label = groupLabel,
+                    color = getHowToCommandColor(data),
+                    commands = {},
+                }
+                table.insert(groupedOrder, groupKey)
             end
-            msg = msg .. command .. " "
+            table.insert(grouped[groupKey].commands, command)
         end
     end
+
+    table.sort(groupedOrder)
+
+    local msg = "All possible RP Chat Commands<LINE>" ..
+        WRC.ChatColors["info"] .. "Command colors match your current chat color settings.<LINE>"
+
+    for _, groupKey in ipairs(groupedOrder) do
+        local group = grouped[groupKey]
+        msg = msg ..
+            WRC.ChatColors["info"] .. group.label .. ":<LINE>" ..
+            "<INDENT:8>" .. group.color .. table.concat(group.commands, ", ") ..
+            "<LINE><INDENT:0>"
+    end
+
+    local sayColor = WRC.Meta.GetSayColor()
+    msg = msg ..
+        "<LINE><INDENT:0>" ..
+        WRC.ChatColors["info"] .. "Highlight Syntax:<LINE>" ..
+        "<INDENT:8>" .. sayColor .. "Wrap text with matching markers to color only that segment." ..
+        "<LINE>" .. WRC.Meta.GetHighlightColor() .. "[like this]" .. WL_Utils.MagicSpace ..
+        sayColor .. "- Bracket highlight." ..
+        "<LINE>" .. WRC.Meta.GetSlashHighlightColor() .. "/like this/" .. WL_Utils.MagicSpace ..
+        sayColor .. "- Slash highlight." ..
+        "<LINE>" .. WRC.Meta.GetAsteriskHighlightColor() .. "*like this*" .. WL_Utils.MagicSpace ..
+        sayColor .. "- Asterisk highlight." ..
+        "<LINE>" .. WRC.Meta.GetDoubleAsteriskHighlightColor() .. "**like this**" .. WL_Utils.MagicSpace ..
+        sayColor .. "- Double-asterisk highlight."
+
     msg = msg .. "<LINE><INDENT:0>"
     WL_Utils.addInfoToChat(msg)
 end

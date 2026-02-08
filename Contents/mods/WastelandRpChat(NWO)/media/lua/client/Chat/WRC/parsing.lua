@@ -21,27 +21,21 @@ function WRC.Parsing.ParseMessage(message)
         local unMatch = message:match("^%[UN:([^%]]+)%]")
         local x,y,z = message:match("^%[POS:(%d+),(%d+),(%d+)%]")
 
-        -- [UN:username]
         if unMatch then
             playerUsername = unMatch
             message = message:sub(unMatch:len() + 6, message:len())
-        -- [POS:x,y,z]
         elseif x and y and z then
             pos = {x = tonumber(x), y = tonumber(y), z = tonumber(z)}
             message = message:sub(x:len() + y:len() + z:len() + 9, message:len())
-        -- [Radio]
         elseif message:sub(1, 7) == "[radio]" then
             onRadio = true
             message = message:sub(8, message:len())
-        -- [emote]
         elseif message:sub(1, 7) == "[emote]" then
             emote = true
             message = message:sub(8, message:len())
-        -- [Recorder]
         elseif message:sub(1, 10) == "[Recorder]" then
             fromRecorder = true
             message = message:sub(11, message:len())
-        -- [npc]
         elseif message:sub(1, 5) == "[npc]" then
             isNpc = true
             message = message:sub(6, message:len())
@@ -93,7 +87,6 @@ function WRC.Parsing.ParseMessage(message)
     end
 
     if message:sub(1,1) == "/" then
-        -- parse chat type, modifier, and language from message using WRC.ChatCommands
         local space = message:find(" ")
         if not space then
             return nil
@@ -106,11 +99,9 @@ function WRC.Parsing.ParseMessage(message)
         else
             return nil
         end
-        -- remove chat type, modifier, and language from message
         message = message:sub(command:len() + 2, message:len())
     end
 
-    -- remove leading and trailing spaces
     message = message:gsub("^%s*(.-)%s*$", "%1")
 
     if message == "" then
@@ -121,13 +112,11 @@ function WRC.Parsing.ParseMessage(message)
         if WRC.ChatModifiers[chatModifier].singleLine then
             table.insert(parts, {type = WRC.ChatModifiers[chatModifier].type , text = message})
         else
-            -- parse message into parts
             local currentPart = {type = WRC.ChatModifiers[chatModifier].type, text = ""}
             local inQuotes = false
             for i = 1, message:len() do
                 local char = message:sub(i, i)
                 if char == "'" then
-                    -- check if next char is also a single quote. If so, treat it like a double quote
                     if i < message:len() and message:sub(i + 1, i + 1) == "'" then
                         char = "\""
                         i = i + 1
@@ -146,7 +135,6 @@ function WRC.Parsing.ParseMessage(message)
             end
         end
     else
-        -- check if message is wrapped in quotes, and remove them if so
         if message:sub(1,1) == "\"" and message:sub(message:len(), message:len()) == "\"" then
             message = message:sub(2, message:len() - 1)
         end
@@ -175,7 +163,6 @@ end
 
 function WRC.Parsing.GetOriginalMessage(parsedMessage)
     local messageParts = {}
-    -- output tags
     if parsedMessage.playerUsername then
         table.insert(messageParts, "[UN:" .. parsedMessage.playerUsername .. "]")
     end
@@ -194,7 +181,6 @@ function WRC.Parsing.GetOriginalMessage(parsedMessage)
     if parsedMessage.isNpc then
         table.insert(messageParts, "[npc]")
     end
-    -- output type, modifier, and language
     for key, command in pairs(WRC.ChatCommands) do
         if command.type == parsedMessage.chatType and command.modifier == parsedMessage.chatModifier and command.language == parsedMessage.language then
             table.insert(messageParts, key)
@@ -202,7 +188,6 @@ function WRC.Parsing.GetOriginalMessage(parsedMessage)
         end
     end
     table.insert(messageParts, " ")
-    -- output parts
     if not parsedMessage.chatModifier then
         table.insert(messageParts, parsedMessage.parts[2].text)
     else
@@ -363,25 +348,164 @@ function WRC.Parsing.GetSpecialStart(text)
     return nil
 end
 
-function WRC.Parsing.FormatPart(part, omitStart)
+function WRC.Parsing.GetInlineHighlightColor(markerType)
+    if markerType == "slash" then
+        return WRC.Meta.GetSlashHighlightColor()
+    elseif markerType == "asterisk" then
+        return WRC.Meta.GetAsteriskHighlightColor()
+    elseif markerType == "doubleasterisk" then
+        return WRC.Meta.GetDoubleAsteriskHighlightColor()
+    end
+    return WRC.Meta.GetHighlightColor()
+end
+
+function WRC.Parsing.ApplyHighlightToBracketedText(text, baseColor)
+    local result = {}
+    local i = 1
+    local len = text:len()
+
+    local function findSingleAsteriskEnd(startAt)
+        local pos = startAt
+        while pos <= len do
+            local p = text:find("%*", pos)
+            if not p then return nil end
+            local prev = text:sub(p - 1, p - 1)
+            local nextChar = text:sub(p + 1, p + 1)
+            if prev ~= "*" and nextChar ~= "*" then
+                return p
+            end
+            pos = p + 1
+        end
+        return nil
+    end
+
+    while i <= len do
+        local markerType = nil
+        local markerStartLen = 0
+        local markerEndToken = nil
+        local char = text:sub(i, i)
+        local nextTwo = text:sub(i, i + 1)
+
+        if char == "[" then
+            markerType = "bracket"
+            markerStartLen = 1
+            markerEndToken = "]"
+        elseif nextTwo == "**" then
+            markerType = "doubleasterisk"
+            markerStartLen = 2
+            markerEndToken = "**"
+        elseif char == "*" then
+            markerType = "asterisk"
+            markerStartLen = 1
+            markerEndToken = "*"
+        elseif char == "/" then
+            markerType = "slash"
+            markerStartLen = 1
+            markerEndToken = "/"
+        end
+
+        if markerType then
+            local contentStart = i + markerStartLen
+            local endPos = nil
+
+            if markerType == "bracket" then
+                endPos = text:find("%]", contentStart)
+            elseif markerType == "doubleasterisk" then
+                endPos = text:find("%*%*", contentStart)
+            elseif markerType == "asterisk" then
+                endPos = findSingleAsteriskEnd(contentStart)
+            elseif markerType == "slash" then
+                endPos = text:find("/", contentStart, true)
+            end
+
+            if endPos and endPos >= contentStart then
+                local endLen = markerEndToken:len()
+                local fullSegment = text:sub(i, endPos + endLen - 1)
+                local markerColor = WRC.Parsing.GetInlineHighlightColor(markerType)
+                table.insert(result, markerColor .. WL_Utils.MagicSpace .. fullSegment .. WL_Utils.MagicSpace .. baseColor)
+                i = endPos + endLen
+            else
+                table.insert(result, char)
+                i = i + 1
+            end
+        else
+            table.insert(result, char)
+            i = i + 1
+        end
+    end
+
+    return table.concat(result)
+end
+
+function WRC.Parsing.GetChatTypeTextColor(chatType)
+    if chatType == "whisper" then
+        return WRC.Meta.GetWhisperVolumeColor()
+    elseif chatType == "low" then
+        return WRC.Meta.GetLowVolumeColor()
+    elseif chatType == "loud" then
+        return WRC.Meta.GetLoudVolumeColor()
+    elseif chatType == "shout" then
+        return WRC.Meta.GetShoutVolumeColor()
+    end
+    return WRC.Meta.GetSayColor()
+end
+
+function WRC.Parsing.FormatSpeechText(text, speechColor, emoteColor)
+    if not text:find("\"") then
+        local processedText = WRC.Parsing.ApplyHighlightToBracketedText(text, speechColor)
+        return speechColor .. "\"" .. processedText .. "\"" .. WL_Utils.MagicSpace
+    end
+
+    local result = ""
+    local inQuotes = false
+    local current = ""
+
+    local function flushCurrent()
+        if current == "" then return end
+        local color = inQuotes and speechColor or emoteColor
+        local processedText = WRC.Parsing.ApplyHighlightToBracketedText(current, color)
+        result = result .. color .. processedText
+        current = ""
+    end
+
+    for i = 1, text:len() do
+        local char = text:sub(i, i)
+        if char == "\"" then
+            flushCurrent()
+            inQuotes = not inQuotes
+            result = result .. speechColor .. "\""
+        else
+            current = current .. char
+        end
+    end
+
+    flushCurrent()
+    return result .. WL_Utils.MagicSpace
+end
+
+function WRC.Parsing.FormatPart(part, omitStart, chatType)
     local text = part.text
     if text and omitStart then
         text = text:sub(omitStart + 1, text:len())
     end
     if part.type == "text" then
-        local sayColor = WRC.Meta.GetSayColor()
-        return WRC.ChatColors[part.type] .. sayColor .. "\"" .. text .. "\"" .. WL_Utils.MagicSpace
+        local speechColor = WRC.Parsing.GetChatTypeTextColor(chatType)
+        local emoteColor = WRC.Meta.GetEmoteColor()
+        return WRC.Parsing.FormatSpeechText(text, speechColor, emoteColor)
     elseif part.type == "textmuted" then
         return WRC.ChatColors[part.type] .. "\"" .. text .. "\"" .. WL_Utils.MagicSpace
     elseif part.type == "ooc" then
         local oocColor = WRC.Meta.GetOocColor()
-        return oocColor .. "OOC " .. text .. WL_Utils.MagicSpace
+        local processedText = WRC.Parsing.ApplyHighlightToBracketedText(text, oocColor)
+        return oocColor .. "OOC " .. processedText .. WL_Utils.MagicSpace
     elseif part.type == "environment" then
         local doColor = WRC.Meta.GetDoColor()
-        return doColor .. "[[ " .. text .. " ]]" .. WL_Utils.MagicSpace
+        local processedText = WRC.Parsing.ApplyHighlightToBracketedText(text, doColor)
+        return doColor .. " [ " .. processedText .. " ] " .. WL_Utils.MagicSpace
     elseif part.type == "emote" then
         local emoteColor = WRC.Meta.GetEmoteColor()
-        return emoteColor .. text .. WL_Utils.MagicSpace
+        local processedText = WRC.Parsing.ApplyHighlightToBracketedText(text, emoteColor)
+        return emoteColor .. processedText .. WL_Utils.MagicSpace
     elseif part.type == "alert" then
         local alertColor = WRC.ChatColors["alert"]
         return alertColor .. text .. WL_Utils.MagicSpace
@@ -395,7 +519,6 @@ function WRC.Parsing.FormatPart(part, omitStart)
 end
 
 local fontHeight = getTextManager():MeasureStringY(UIFont.NewSmall, "XXX")
--- format a parsed message into a string
 function WRC.Parsing.FormatMessage(parsedMessage)
     local message = ""
     local hadText = false
@@ -410,15 +533,19 @@ function WRC.Parsing.FormatMessage(parsedMessage)
         end
     end
 
-    -- capitalize first letter of the first text part in parts
     for i=1, #parsedMessage.parts do
         if parsedMessage.parts[i].type == "text" then
-            parsedMessage.parts[i].text = parsedMessage.parts[i].text:sub(1, 1):upper() .. parsedMessage.parts[i].text:sub(2, parsedMessage.parts[i].text:len())
+            local partText = parsedMessage.parts[i].text
+            local firstLetter = partText:find("%a")
+            if firstLetter then
+                parsedMessage.parts[i].text = partText:sub(1, firstLetter - 1) ..
+                    partText:sub(firstLetter, firstLetter):upper() ..
+                    partText:sub(firstLetter + 1, partText:len())
+            end
             break
         end
     end
 
-    -- append punctuation to the last text part in parts if it doesn't already have punctuation
     for i=#parsedMessage.parts, 1, -1 do
         if parsedMessage.parts[i].type == "text" then
             local lastChar = parsedMessage.parts[i].text:sub(parsedMessage.parts[i].text:len(), parsedMessage.parts[i].text:len())
@@ -434,9 +561,9 @@ function WRC.Parsing.FormatMessage(parsedMessage)
             hadText = true
         end
         if n == 1 and specialStart then
-            message = message .. WRC.Parsing.FormatPart(part, specialStart:len())
+            message = message .. WRC.Parsing.FormatPart(part, specialStart:len(), parsedMessage.chatType)
         else
-            message = message .. WRC.Parsing.FormatPart(part)
+            message = message .. WRC.Parsing.FormatPart(part, nil, parsedMessage.chatType)
         end
     end
 
@@ -447,16 +574,9 @@ function WRC.Parsing.FormatMessage(parsedMessage)
         end
     end
 
-    if parsedMessage.chatType == "whisper" then
-        message = WRC.Meta.GetWhisperVolumeColor() .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
-    elseif parsedMessage.chatType == "low" then
-        message = WRC.Meta.GetLowVolumeColor() .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
-    elseif parsedMessage.chatType == "say" then
-        message = WRC.Meta.GetSayVolumeColor() .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
-    elseif parsedMessage.chatType == "loud" then
-        message = WRC.Meta.GetLoudVolumeColor() .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
-    elseif parsedMessage.chatType == "shout" then
-        message = WRC.Meta.GetShoutVolumeColor() .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
+    if parsedMessage.chatType and WRC.ChatTypes[parsedMessage.chatType] then
+        local chatTypeColor = WRC.Parsing.GetChatTypeTextColor(parsedMessage.chatType)
+        message = chatTypeColor .. "[" .. WRC.ChatTypes[parsedMessage.chatType].volumePrefix .. "]" .. WL_Utils.MagicSpace .. message
     end
 
     if parsedMessage.fromRecorder then
@@ -530,16 +650,14 @@ local vowelReplacements = {
 
 function getSlurredLetter(char, isWordStart, isWordEnd, strength)
     local vowels = "aeiou"
-    local slurChance = ZombRand(1, 100)  -- Random number between 1 and 100
-    local chance = strength * 10         -- Chance scales with strength (10% per level)
+    local slurChance = ZombRand(1, 100)
+    local chance = strength * 10
 
     if chance > 10 then
-        -- Replace 's' with 'sh' for slurring
         if char:lower() == "s" and slurChance <= chance + 20 then
             return (char == "S") and "Sh" or "sh"
         end
 
-        -- Replace 'r' with 'w' or drag it
         if char:lower() == "r" and slurChance <= chance then
             if slurChance % 2 == 0 then
                 return "w"
@@ -550,38 +668,31 @@ function getSlurredLetter(char, isWordStart, isWordEnd, strength)
     end
 
     if chance > 20 then
-        -- Replace 'l' with 'w' or 'r'
         if char:lower() == "l" and slurChance <= chance then
             return (slurChance % 2 == 0) and "w" or "r"
         end
 
-        -- Replace 'p' with 'b'
         if char:lower() == "p" and slurChance <= chance then
             return (char == "P") and "B" or "b"
         end
 
-        -- Replace 'k' with 'g'
         if char:lower() == "k" and slurChance <= chance then
             return (char == "K") and "G" or "g"
         end
 
-        -- Replace 'v' with 'b'
         if char:lower() == "v" and slurChance <= chance then
             return (char == "V") and "B" or "b"
         end
 
-        -- Replace 'f' with 'v'
         if char:lower() == "f" and slurChance <= chance then
             return (char == "F") and "V" or "v"
         end
     end
 
-    -- Vowel elongation
     if vowels:find(char:lower()) and slurChance <= chance then
         return char:rep(ZombRand(2, 4))
     end
 
-    -- Replace vowels with alternatives if utterly drunk
     if chance > 30 and vowels:find(char:lower()) and slurChance <= chance + 30 then
         local replacements = vowelReplacements[char:lower()]
         if replacements then
@@ -590,7 +701,6 @@ function getSlurredLetter(char, isWordStart, isWordEnd, strength)
         end
     end
 
-    -- Leave character unchanged
     return char
 end
 
@@ -618,7 +728,6 @@ function WRC.Parsing.SlurText(text, strength)
             local slurredText = {}
             local partText = part.text
 
-            -- Character-level slurring
             for i = 1, #partText do
                 local char = partText:sub(i, i)
                 local wordStart = (i == 1 or partText:sub(i - 1, i - 1) == " ")

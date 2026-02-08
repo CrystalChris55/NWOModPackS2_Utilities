@@ -1,0 +1,21 @@
+module Diamond
+{
+	recipe Craft Paglthan Bracers
+	{
+		keep Needle,
+		keep Scissors,
+		
+		Thread = 10,
+		LeatherStrips = 2,
+		RippedSheets = 20,
+		
+		Result:paglthanbracers,
+		Sound:PutItemInBag,
+		Time:700.0,
+		Category:Tailoring,
+		SkillRequired:Tailoring=7,
+		NeedToBeLearn:False,
+		Prop1:Needle,
+		Prop2:RippedSheets,
+	}
+}

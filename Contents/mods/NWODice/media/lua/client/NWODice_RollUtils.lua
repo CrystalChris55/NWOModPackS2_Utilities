@@ -37,12 +37,85 @@ function NWODiceRollUtils.getTraitsModifer(character, stat)
     return total
 end
 
+local function getPanelInstance()
+    return ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
+end
+
+local function getCriticalOverrideMode()
+    local instance = getPanelInstance()
+    if not instance or not instance.isAdminUser or not instance:isAdminUser() then
+        return nil
+    end
+
+    if instance.guaranteedCritFailTickBox and instance.guaranteedCritFailTickBox.selected and instance.guaranteedCritFailTickBox.selected[1] then
+        return "GUARANTEED CRIT FAIL"
+    end
+    if instance.guaranteedCritTickBox and instance.guaranteedCritTickBox.selected and instance.guaranteedCritTickBox.selected[1] then
+        return "GUARANTEED CRIT"
+    end
+
+    return nil
+end
+
+local function rollD6Pair()
+    local roll1 = ZombRand(1, 7)
+    local roll2 = ZombRand(1, 7)
+    local criticalMode = getCriticalOverrideMode()
+
+    if criticalMode == "GUARANTEED CRIT" then
+        roll1, roll2 = 6, 6
+    elseif criticalMode == "GUARANTEED CRIT FAIL" then
+        roll1, roll2 = 1, 1
+    end
+
+    return roll1, roll2, criticalMode
+end
+
+local function isSnakeEyes(roll1, roll2)
+    return roll1 == 1 and roll2 == 1
+end
+
+local function applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
+    if criticalMode == "GUARANTEED CRIT" then
+        return true, false, "override"
+    end
+    if criticalMode == "GUARANTEED CRIT FAIL" then
+        return false, true, "override"
+    end
+    return isCritical, isCriticalFail, nil
+end
+
+local function evaluateCriticalState(roll1, roll2, criticalMode)
+    local isCritical = (roll1 == 6 and roll2 == 6)
+    local isCriticalFail = isSnakeEyes(roll1, roll2)
+    return applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
+end
+
+local function applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail, criticalSource)
+    result.isCritical = isCritical or false
+    result.isCriticalFail = isCriticalFail or false
+
+    if result.isCritical then
+        result.criticalType = "success"
+    elseif result.isCriticalFail then
+        result.criticalType = "fail"
+    end
+
+    if criticalMode then
+        result.criticalOverride = criticalMode
+    end
+    if criticalSource then
+        result.criticalSource = criticalSource
+    end
+end
+
 function NWODiceRollUtils.rollInitiative(character)
     local baseRoll = 0
     local modifiers = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "INI")
@@ -75,6 +148,7 @@ function NWODiceRollUtils.rollInitiative(character)
     end
 
     local totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = applyCriticalOverride(criticalMode, (roll1 == 6 and roll2 == 6), isSnakeEyes(roll1, roll2))
 
     local result =
     {
@@ -82,6 +156,7 @@ function NWODiceRollUtils.rollInitiative(character)
         modifiers = modifiers,
         totalResult = totalResult
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Initiative", result)
 end
 
@@ -89,10 +164,10 @@ function NWODiceRollUtils.rollMeleeAttack(character)
     local baseRoll = 0
     local modifiers = 0
     local isCritical = false
+    local isCriticalFail = false
     local damage = 0
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "MATK")
@@ -147,8 +222,6 @@ function NWODiceRollUtils.rollMeleeAttack(character)
         end
         return false
     end
-
-    local isCritical = false
 
     if isGunOrCrossbow then
         damage = 1
@@ -241,6 +314,8 @@ else
     end
 
     local totalResult = baseRoll + modifiers
+    isCriticalFail = isSnakeEyes(roll1, roll2)
+    isCritical, isCriticalFail = applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
 
     local result =
     {
@@ -248,9 +323,11 @@ else
         modifiers = modifiers,
         totalResult = totalResult,
         isCritical = isCritical,
+        isCriticalFail = isCriticalFail,
         damage = damage,
         weaponCategory = weaponCategoryName
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Melee Attack", result)
 end
 
@@ -258,9 +335,9 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     local baseRoll = 0
     local modifiers = 0
     local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "MDEF")
@@ -302,7 +379,7 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     end
     modifiers = modifiers + weaponPerkModifier
 
-        -- 5- Check for critical defense
+    -- 5- Check for critical defense
     if roll1 == 6 and roll2 == 6 then
         isCritical = true
     end
@@ -332,6 +409,8 @@ function NWODiceRollUtils.rollMeleeDefence(character)
     end
 
     local totalResult = baseRoll + modifiers
+    isCriticalFail = isSnakeEyes(roll1, roll2)
+    isCritical, isCriticalFail = applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
 
     local result =
     {
@@ -339,7 +418,9 @@ function NWODiceRollUtils.rollMeleeDefence(character)
         modifiers = modifiers,
         totalResult = totalResult,
         isCritical = isCritical,
+        isCriticalFail = isCriticalFail,
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Melee Defence", result)
 end
 
@@ -361,12 +442,14 @@ function NWODiceRollUtils.rollRangedAttack(character)
     local totalResult = 0
     local damage = 0
     local isCritical = false
+    local isCriticalFail = false
     local weaponCategoryName = nil
+    local criticalMode = nil
 
     local weapon = character and character:getPrimaryHandItem() or nil
     if weapon and weapon.isAimedFirearm and weapon:isAimedFirearm() then
-        local roll1 = ZombRand(1, 7)
-        local roll2 = ZombRand(1, 7)
+        local roll1, roll2
+        roll1, roll2, criticalMode = rollD6Pair()
         baseRoll = roll1 + roll2
 
         local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RATK")
@@ -517,16 +600,21 @@ function NWODiceRollUtils.rollRangedAttack(character)
         end
 
         totalResult = baseRoll + modifiers
+        isCriticalFail = isSnakeEyes(roll1, roll2)
     end
+
+    isCritical, isCriticalFail = applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
 
     local result = {
         baseRoll = baseRoll,
         modifiers = modifiers,
         totalResult = totalResult,
         isCritical = isCritical,
+        isCriticalFail = isCriticalFail,
         damage = damage,
         weaponCategory = weaponCategoryName
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Ranged Attack", result)
 end
 
@@ -534,9 +622,10 @@ function NWODiceRollUtils.rollThrowableAttack(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RATK")
@@ -572,12 +661,14 @@ function NWODiceRollUtils.rollThrowableAttack(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result = {
         baseRoll = baseRoll,
         modifiers = modifiers,
         totalResult = totalResult
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Throwable Attack", result)
 end
 
@@ -586,9 +677,9 @@ function NWODiceRollUtils.rollRangedDefense(character)
     local modifiers = 0
     local totalResult = 0
     local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RDEF")
@@ -602,7 +693,7 @@ function NWODiceRollUtils.rollRangedDefense(character)
         end
     end
 
-        -- 4- Check for critical defense
+    -- 4- Check for critical defense
     if roll1 == 6 and roll2 == 6 then
         isCritical = true
     end
@@ -626,6 +717,8 @@ function NWODiceRollUtils.rollRangedDefense(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCriticalFail = isSnakeEyes(roll1, roll2)
+    isCritical, isCriticalFail = applyCriticalOverride(criticalMode, isCritical, isCriticalFail)
 
     local result =
     {
@@ -633,7 +726,9 @@ function NWODiceRollUtils.rollRangedDefense(character)
         modifiers = modifiers,
         totalResult = totalResult,
         isCritical = isCritical,
+        isCriticalFail = isCriticalFail,
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Ranged Defense", result)
 end
 
@@ -641,9 +736,10 @@ function NWODiceRollUtils.rollHiding(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "STL")
@@ -656,6 +752,7 @@ function NWODiceRollUtils.rollHiding(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -664,6 +761,7 @@ function NWODiceRollUtils.rollHiding(character)
         totalResult = totalResult,
 
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Hiding", result)
 end
 
@@ -671,9 +769,10 @@ function NWODiceRollUtils.rollPerception(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "PER")
@@ -684,6 +783,7 @@ function NWODiceRollUtils.rollPerception(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
      
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -692,6 +792,7 @@ function NWODiceRollUtils.rollPerception(character)
         totalResult = totalResult,
 
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Perception", result)
 end
 
@@ -700,9 +801,10 @@ function NWODiceRollUtils.rollSkill(character)
     local modifiers = 0
     local totalResult = 0
     local skillText = "ERROR: SKILL NOT FOUND"
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local instance = ISNWODicePanelUI.instance
@@ -721,6 +823,7 @@ function NWODiceRollUtils.rollSkill(character)
         modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
         totalResult = baseRoll + modifiers
+        isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
 
         local result =
@@ -730,6 +833,7 @@ function NWODiceRollUtils.rollSkill(character)
             totalResult = totalResult,
 
         }
+        applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
         NWODiceUtils.sendRollResult(character, skillText, result)
     end
 end
@@ -738,9 +842,10 @@ function NWODiceRollUtils.rollRobustness(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "ROB")
@@ -753,6 +858,7 @@ function NWODiceRollUtils.rollRobustness(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -761,6 +867,7 @@ function NWODiceRollUtils.rollRobustness(character)
         totalResult = totalResult,
 
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Robustness", result)
 end
 
@@ -768,9 +875,10 @@ function NWODiceRollUtils.rollResolve(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local traitsModifiers = NWODiceRollUtils.getTraitsModifer(character, "RSV")
@@ -781,6 +889,7 @@ function NWODiceRollUtils.rollResolve(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -789,6 +898,7 @@ function NWODiceRollUtils.rollResolve(character)
         totalResult = totalResult,
 
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Resolve", result)
 end
 
@@ -796,6 +906,17 @@ end
 function NWODiceRollUtils.rollNormalDIS(character)
     local baseRoll = ZombRand(1, 13)
     local outcome = ""
+    local roll1, roll2, criticalMode = rollD6Pair()
+    local isCritical, isCriticalFail, criticalSource = evaluateCriticalState(roll1, roll2, criticalMode)
+
+    if isCriticalFail and not criticalSource then
+        criticalSource = "snake_eyes"
+    end
+    if isCriticalFail then
+        baseRoll = 1
+    elseif isCritical then
+        baseRoll = 12
+    end
 
     if baseRoll >= 1 and baseRoll <= 3 then
         outcome = "Instant Death"
@@ -818,12 +939,24 @@ function NWODiceRollUtils.rollNormalDIS(character)
         totalResult = baseRoll,
         outcome = outcome
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail, criticalSource)
     NWODiceUtils.sendRollResult(character, "Normal DIS", result)
 end
 
 function NWODiceRollUtils.rollMediumDIS(character)
     local baseRoll = ZombRand(1, 13)
     local outcome = ""
+    local roll1, roll2, criticalMode = rollD6Pair()
+    local isCritical, isCriticalFail, criticalSource = evaluateCriticalState(roll1, roll2, criticalMode)
+
+    if isCriticalFail and not criticalSource then
+        criticalSource = "snake_eyes"
+    end
+    if isCriticalFail then
+        baseRoll = 1
+    elseif isCritical then
+        baseRoll = 12
+    end
 
     if baseRoll >= 1 and baseRoll <= 3 then
         outcome = "Instant Death"
@@ -840,16 +973,28 @@ function NWODiceRollUtils.rollMediumDIS(character)
         totalResult = baseRoll,
         outcome = outcome
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail, criticalSource)
     NWODiceUtils.sendRollResult(character, "Medium DIS", result)
 end
 
 function NWODiceRollUtils.rollDeathZoneDIS(character)
     local baseRoll = ZombRand(1, 13)
     local outcome = ""
+    local roll1, roll2, criticalMode = rollD6Pair()
+    local isCritical, isCriticalFail, criticalSource = evaluateCriticalState(roll1, roll2, criticalMode)
 
-    if baseRoll >= 1 and baseRoll <= 6 then
+    if isCriticalFail and not criticalSource then
+        criticalSource = "snake_eyes"
+    end
+    if isCriticalFail then
+        baseRoll = 1
+    elseif isCritical then
+        baseRoll = 12
+    end
+
+    if baseRoll >= 1 and baseRoll <= 4 then
         outcome = "Instant Death"
-    elseif baseRoll >= 7 and baseRoll <= 12 then
+    elseif baseRoll >= 5 and baseRoll <= 12 then
         outcome = "Permanent Injury"
     end
 
@@ -860,6 +1005,7 @@ function NWODiceRollUtils.rollDeathZoneDIS(character)
         totalResult = baseRoll,
         outcome = outcome
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail, criticalSource)
     NWODiceUtils.sendRollResult(character, "Death Zone DIS", result)
 end
 
@@ -868,17 +1014,33 @@ function NWODiceRollUtils.rollInjury(character, number)
     local totalResult = 0
 
     local baseRoll = ZombRand(1, 21)
+    local roll1, roll2, criticalMode = rollD6Pair()
+    local isCritical, isCriticalFail, criticalSource = evaluateCriticalState(roll1, roll2, criticalMode)
 
-    modifiers = modifiers + number
+    modifiers = modifiers + (tonumber(number) or 0)
 
-    totalResult = baseRoll + modifiers
+    if isCriticalFail and not criticalSource then
+        criticalSource = "snake_eyes"
+    end
 
-    local injury = NWODiceMaps.InjuriesMap[totalResult]
-
-    if totalResult < 1 then
+    local injury = nil
+    if isCriticalFail then
+        baseRoll = 1
+        totalResult = 0
         injury = "Blind"
-    elseif totalResult > 20 then
+    elseif isCritical then
+        baseRoll = 20
+        totalResult = 21
         injury = "Battle-Hardened"
+    else
+        totalResult = baseRoll + modifiers
+        injury = NWODiceMaps.InjuriesMap[totalResult]
+
+        if totalResult < 1 then
+            injury = "Blind"
+        elseif totalResult > 20 then
+            injury = "Battle-Hardened"
+        end
     end
 
     local result =
@@ -888,6 +1050,7 @@ function NWODiceRollUtils.rollInjury(character, number)
         totalResult = totalResult,
         injury = injury
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail, criticalSource)
     NWODiceUtils.sendRollResult(character, "Injury", result)
 end
 
@@ -895,9 +1058,10 @@ function NWODiceRollUtils.rollNimble(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local nimblePerkLevel = character:getPerkLevel(Perks.Nimble)
@@ -907,6 +1071,7 @@ function NWODiceRollUtils.rollNimble(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -914,6 +1079,7 @@ function NWODiceRollUtils.rollNimble(character)
         modifiers = modifiers,
         totalResult = totalResult
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Nimble", result)
 end
 
@@ -921,9 +1087,10 @@ function NWODiceRollUtils.rollStrength(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local strengthPerkLevel = character:getPerkLevel(Perks.Strength)
@@ -933,6 +1100,7 @@ function NWODiceRollUtils.rollStrength(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -940,6 +1108,7 @@ function NWODiceRollUtils.rollStrength(character)
         modifiers = modifiers,
         totalResult = totalResult
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Strength", result)
 end
 
@@ -947,9 +1116,10 @@ function NWODiceRollUtils.rollFitness(character)
     local baseRoll = 0
     local modifiers = 0
     local totalResult = 0
+    local isCritical = false
+    local isCriticalFail = false
 
-    local roll1 = ZombRand(1, 7)
-    local roll2 = ZombRand(1, 7)
+    local roll1, roll2, criticalMode = rollD6Pair()
     baseRoll = roll1 + roll2
 
     local fitnessPerkLevel = character:getPerkLevel(Perks.Fitness)
@@ -959,6 +1129,7 @@ function NWODiceRollUtils.rollFitness(character)
     modifiers = modifiers + NWODiceRollUtils.getHelpModifier()
 
     totalResult = baseRoll + modifiers
+    isCritical, isCriticalFail = evaluateCriticalState(roll1, roll2, criticalMode)
 
     local result =
     {
@@ -966,6 +1137,7 @@ function NWODiceRollUtils.rollFitness(character)
         modifiers = modifiers,
         totalResult = totalResult
     }
+    applyCriticalMetadata(result, criticalMode, isCritical, isCriticalFail)
     NWODiceUtils.sendRollResult(character, "Fitness", result)
 end
 

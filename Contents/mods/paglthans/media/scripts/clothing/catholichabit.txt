@@ -1,0 +1,24 @@
+module Diamond
+{
+    item catholichabit {
+        DisplayCategory = Clothing,
+        Type = Clothing,
+        DisplayName = Catholic Habit,
+        ClothingItem = catholichabit,
+	Icon = catholichabit,
+	CanHaveHoles = true,
+        BodyLocation = Dress,
+        BloodLocation = LongJacket,
+	RunSpeedModifier = 1.2,
+        CombatSpeedModifier = 1.2,
+        BiteDefense = 20,
+        ScratchDefense = 25,
+        Insulation = 0.75,
+        WindResistance = 1.0,
+        WaterResistance = 1,
+        FabricType = Cotton,
+	weight = 0.2,
+        WorldStaticModel = catholichabit_ground,
+    }
+}
+

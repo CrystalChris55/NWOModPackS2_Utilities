@@ -1,113 +1,97 @@
 require ("OptionScreens/MainOptions");
 
-local GlobalSoundEffects = {
+NWOGlobalSoundEffects = {
     initialized = false,
     soundEmitter = FMODSoundEmitter.new(),
     currentSound = nil,
     originalSoundVolume = getSoundManager():getSoundVolume(),
-    isLooping = false,
-    loopingSoundName = nil,
-    loopingArgs = nil,
 };
 
-function GlobalSoundEffects.init()
-    if GlobalSoundEffects.initialized then return; end
-    Events.OnTick.Add(GlobalSoundEffects.update);
-    GlobalSoundEffects.initialized = true;
+function NWOGlobalSoundEffects.init()
+    if NWOGlobalSoundEffects.initialized then return; end
+    Events.OnTick.Add(NWOGlobalSoundEffects.update);
+    NWOGlobalSoundEffects.initialized = true;
 
     local applyOptions = MainOptions.apply;
     function MainOptions:apply(closeAfter)
         applyOptions(self, closeAfter);
-        GlobalSoundEffects.syncVolume();
+        NWOGlobalSoundEffects.syncVolume();
     end
 end
-Events.OnCreatePlayer.Add(GlobalSoundEffects.init);
+Events.OnCreatePlayer.Add(NWOGlobalSoundEffects.init);
 
-function GlobalSoundEffects.syncVolume()
+function NWOGlobalSoundEffects.syncVolume()
     local soundManager = getSoundManager();
-    GlobalSoundEffects.soundEmitter:setVolumeAll(soundManager:getSoundVolume());
-    GlobalSoundEffects.originalSoundVolume = soundManager:getSoundVolume();
+    NWOGlobalSoundEffects.soundEmitter:setVolumeAll(soundManager:getSoundVolume());
+    NWOGlobalSoundEffects.originalSoundVolume = soundManager:getSoundVolume();
 end
 
-function GlobalSoundEffects.update()
-    GlobalSoundEffects.soundEmitter:tick()
-    
-    -- Check if looping is enabled and sound has finished
-    if GlobalSoundEffects.isLooping and GlobalSoundEffects.loopingSoundName and GlobalSoundEffects.loopingArgs then
-        if not GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
-            -- Restart the looping sound
-            GlobalSoundEffects.currentSound = GlobalSoundEffects.soundEmitter:playSoundImpl(GlobalSoundEffects.loopingSoundName, false, nil);
-        end
-    else
-        -- If not looping, restore volume when sound finishes
-        if not GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
-            GlobalSoundEffects.restoreVolume();
-        end
+function NWOGlobalSoundEffects.update()
+    NWOGlobalSoundEffects.soundEmitter:tick()
+    if not NWOGlobalSoundEffects.soundEmitter:isPlaying(NWOGlobalSoundEffects.currentSound) then
+        NWOGlobalSoundEffects.restoreVolume();
     end
 end
 
-function GlobalSoundEffects.playSound(file)
-    if GlobalSoundEffects.currentSound then
-        if GlobalSoundEffects.soundEmitter:isPlaying(GlobalSoundEffects.currentSound) then
-            GlobalSoundEffects.soundEmitter:stopSoundLocal(GlobalSoundEffects.currentSound);
+function NWOGlobalSoundEffects.playSound(file)
+    if NWOGlobalSoundEffects.currentSound then
+        if NWOGlobalSoundEffects.soundEmitter:isPlaying(NWOGlobalSoundEffects.currentSound) then
+            NWOGlobalSoundEffects.soundEmitter:stopSoundLocal(NWOGlobalSoundEffects.currentSound);
         end
     end
-    GlobalSoundEffects.currentSound = GlobalSoundEffects.soundEmitter:playSoundImpl(file, false, nil);
+    NWOGlobalSoundEffects.currentSound = NWOGlobalSoundEffects.soundEmitter:playSoundImpl(file, false, nil);
 end
 
-function GlobalSoundEffects.stop()
-    if GlobalSoundEffects.currentSound then
-        GlobalSoundEffects.soundEmitter:stopSoundLocal(GlobalSoundEffects.currentSound);
-        GlobalSoundEffects.currentSound = nil;
+function NWOGlobalSoundEffects.stop()
+    if NWOGlobalSoundEffects.currentSound then
+        NWOGlobalSoundEffects.soundEmitter:stopSoundLocal(NWOGlobalSoundEffects.currentSound);
+        NWOGlobalSoundEffects.currentSound = nil;
     end
-    -- Clear looping state
-    GlobalSoundEffects.isLooping = false;
-    GlobalSoundEffects.loopingSoundName = nil;
-    GlobalSoundEffects.loopingArgs = nil;
 end
 
-function GlobalSoundEffects.setVolume(value)
+function NWOGlobalSoundEffects.setVolume(value)
     local soundManager = getSoundManager();
-    if not GlobalSoundEffects.soundVolume then
-        GlobalSoundEffects.soundVolume = soundManager:getSoundVolume();
+    if not NWOGlobalSoundEffects.soundVolume then
+        NWOGlobalSoundEffects.soundVolume = soundManager:getSoundVolume();
     end
     soundManager:setSoundVolume(value);
 end
 
-function GlobalSoundEffects.restoreVolume()
+function NWOGlobalSoundEffects.restoreVolume()
     local soundManager = getSoundManager();
-    if GlobalSoundEffects.soundVolume then
-        soundManager:setSoundVolume(GlobalSoundEffects.originalSoundVolume);
-        GlobalSoundEffects.soundVolume = nil;
+    if NWOGlobalSoundEffects.soundVolume then
+        soundManager:setSoundVolume(NWOGlobalSoundEffects.originalSoundVolume);
+        NWOGlobalSoundEffects.soundVolume = nil;
     end
 end
 
-function GlobalSoundEffects.ReceiveAudio(args)
+function NWOGlobalSoundEffects.ReceiveAudio(args)
     local playerObj = getPlayer();
     if not playerObj then return; end
 
     if playerObj:getAccessLevel() == "Admin" or isDebugEnabled() then
-        print('[Global Sound Effects] ' .. tostring(args.audioSFX) .. "  volume:" .. tostring(args.volume) .. " soundGlobal:" .. tostring(args.soundGlobal) .. " looping:" .. tostring(args.looping) .. " x:" .. args.x .. " y:" .. args.y .. " z:" .. args.z .. " radius:" .. args.radius);
+        print('[Global Sound Effects] ' .. tostring(args.audioSFX) .. "  volume:" .. tostring(args.volume) .. " soundGlobal:" .. tostring(args.soundGlobal) .. " x:" .. args.x .. " y:" .. args.y .. " z:" .. args.z .. " radius:" .. args.radius);
     end
 
     if tostring(args.audioSFX) == "GSE_stop" then
-        GlobalSoundEffects.stop();
-        GlobalSoundEffects.restoreVolume();
+        -- Check if stop should be global or radius-based
+        if args.soundGlobal then
+            NWOGlobalSoundEffects.stop();
+            NWOGlobalSoundEffects.restoreVolume();
+        else
+            -- Only stop if player is within the radius
+            local playerX, playerY = playerObj:getX(), playerObj:getY();
+            local distance = math.sqrt((playerX - args.x)^2 + (playerY - args.y)^2);
+            
+            if distance <= args.radius then
+                NWOGlobalSoundEffects.stop();
+                NWOGlobalSoundEffects.restoreVolume();
+            end
+        end
     else
         if args.soundGlobal then
-            GlobalSoundEffects.playSound(args.audioSFX)
-            GlobalSoundEffects.setVolume(args.volume)
-            
-            -- Set looping state
-            if args.looping then
-                GlobalSoundEffects.isLooping = true;
-                GlobalSoundEffects.loopingSoundName = args.audioSFX;
-                GlobalSoundEffects.loopingArgs = args;
-            else
-                GlobalSoundEffects.isLooping = false;
-                GlobalSoundEffects.loopingSoundName = nil;
-                GlobalSoundEffects.loopingArgs = nil;
-            end
+            NWOGlobalSoundEffects.playSound(args.audioSFX)
+            NWOGlobalSoundEffects.setVolume(args.volume)
         else
             -- calculate the distance between the player and the sound source
             local playerX, playerY = playerObj:getX(), playerObj:getY();
@@ -115,28 +99,18 @@ function GlobalSoundEffects.ReceiveAudio(args)
 
             -- if the player is within the radius, play the sound
             if distance <= args.radius then
-                GlobalSoundEffects.playSound(args.audioSFX)
-                GlobalSoundEffects.setVolume(args.volume)
-                
-                -- Set looping state
-                if args.looping then
-                    GlobalSoundEffects.isLooping = true;
-                    GlobalSoundEffects.loopingSoundName = args.audioSFX;
-                    GlobalSoundEffects.loopingArgs = args;
-                else
-                    GlobalSoundEffects.isLooping = false;
-                    GlobalSoundEffects.loopingSoundName = nil;
-                    GlobalSoundEffects.loopingArgs = nil;
-                end
+                NWOGlobalSoundEffects.playSound(args.audioSFX)
+                NWOGlobalSoundEffects.setVolume(args.volume)
             end
         end
     end
 end
 
+
 Events.OnServerCommand.Add(function(module, command, args)
-    if module == "GlobalSoundEffects" and GlobalSoundEffects[command] then
-        GlobalSoundEffects[command](args);
+    if module == "NWOGlobalSoundEffects" and NWOGlobalSoundEffects[command] then
+        NWOGlobalSoundEffects[command](args);
     end
 end)
 
-return GlobalSoundEffects;
+return NWOGlobalSoundEffects

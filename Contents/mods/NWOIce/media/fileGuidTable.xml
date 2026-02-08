@@ -152,4 +152,24 @@
         <guid>NWO-ICE-C00000-000000000033</guid>
     </files>
 
+    <files>
+        <path>media/clothing/clothingItems/NWOSlingAlt3</path>
+        <guid>NWO-ICE-C00000-000000000034</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/NWOSlingA</path>
+        <guid>NWO-ICE-C00000-000000000035</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/NWOSlingAalt</path>
+        <guid>NWO-ICE-C00000-000000000036</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/NWOSlingAalt2</path>
+        <guid>NWO-ICE-C00000-000000000037</guid>
+    </files>
+
 </fileGuidTable>

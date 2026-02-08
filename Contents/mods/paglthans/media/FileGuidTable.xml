@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fileGuidTable>
+        <files>
+		<path>media/clothing/clothingItems/paglthanwrap.xml</path>
+		<guid>78a18433-2508-4ca1-9148-fd8c2d25b287</guid>
+	</files>
+	<files>
+		<path>media/clothing/clothingItems/paglthanskirt.xml</path>
+		<guid>f006c349-fbd2-45c4-915b-7518e68cd6c9</guid>
+	</files>
+	<files>
+		<path>media/clothing/clothingItems/paglthanbracers.xml</path>
+		<guid>e13b93e1-a564-4558-8f50-44c5d49e5f74</guid>
+	</files>
+	<files>
+		<path>media/clothing/clothingItems/catholicfrock.xml</path>
+		<guid>183183ce-52c4-4dca-a020-e8153ae6f41c</guid>
+	</files>
+	<files>
+		<path>media/clothing/clothingItems/catholichabit.xml</path>
+		<guid>a38b2b2b-4ccd-4ff1-817c-8e67332580bb</guid>
+	</files>
+	<files>
+		<path>media/clothing/clothingItems/catholicveil.xml</path>
+		<guid>502079cf-8990-4de0-ac62-7650b0c07242</guid>
+	</files>
+</fileGuidTable>

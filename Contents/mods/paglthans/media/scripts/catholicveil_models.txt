@@ -1,0 +1,6 @@
+module Diamond {
+	model catholicveil_ground
+	{
+		mesh = WorldItems\Clothing\catholicveil_ground,
+	}
+}

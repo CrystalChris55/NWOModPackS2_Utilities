@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Skinned\Clothes\M_catholichabit</m_MaleModel>
+    <m_FemaleModel>Skinned\Clothes\F_catholichabit</m_FemaleModel>
+    <m_GUID>a38b2b2b-4ccd-4ff1-817c-8e67332580bb</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_Masks>1</m_Masks>
+	<m_Masks>2</m_Masks>
+	<m_Masks>3</m_Masks>
+	<m_Masks>5</m_Masks>
+	<m_MasksFolder>media/textures/Clothes/Hat/Masks</m_MasksFolder>
+	<textureChoices>catholichabitblack</textureChoices>
+	<textureChoices>catholichabitwhite</textureChoices>
+	<textureChoices>catholichabitbrown</textureChoices>
+	<textureChoices>catholichabitblue</textureChoices>
+</clothingItem>

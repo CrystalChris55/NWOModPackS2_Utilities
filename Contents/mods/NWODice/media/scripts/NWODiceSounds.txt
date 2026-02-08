@@ -1,0 +1,26 @@
+module Base
+{
+
+sound NWODiceCriticalHit
+{
+    category = Item,
+    loop = false,
+    is3D = true,
+    clip
+			{
+				file = media/sound/NWODiceCriticalHit.ogg,
+			}
+}
+
+sound NWODiceCriticalDefense
+{
+    category = Item,
+    loop = false,
+    is3D = true,
+    clip
+			{
+				file = media/sound/NWODiceCriticalDefense.ogg,
+			}
+}
+
+}

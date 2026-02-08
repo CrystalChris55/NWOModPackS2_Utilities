@@ -1,0 +1,7 @@
+local group = BodyLocations.getGroup("Human")
+
+group:getOrCreateLocation("NWOSling")
+group:getOrCreateLocation("NWOSling2")
+group:getOrCreateLocation("NWOSling3")
+group:getOrCreateLocation("NWOSling4")
+group:getOrCreateLocation("NWOBack2")

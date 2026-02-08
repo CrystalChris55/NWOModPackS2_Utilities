@@ -19,6 +19,19 @@ WLR_Auto = WLR_Auto or {}
 --- @field gasFillRange number[]|nil
 WLR_Auto.Definition = WLR_Auto.Definition or WLBaseObject:derive("Definition")
 
+local function arrayToLookup(tbl)
+    if not tbl then return {} end
+    local lookup = {}
+    for k, v in pairs(tbl) do
+        if type(k) == "number" then
+            lookup[v] = true
+        else
+            lookup[k] = v
+        end
+    end
+    return lookup
+end
+
 --- @param src table
 --- @return WLR_Auto.Definition
 function WLR_Auto.Definition:new(src)
@@ -32,8 +45,8 @@ function WLR_Auto.Definition:new(src)
     o.itemCountToIgnore = src.itemCountToIgnore or 10
     o.maxItems = src.maxItems or 30
     o.frequencyHours = src.frequencyHours or 168 -- 7 days
-    o.ignoredCategories = src.ignoredCategories or {}
-    o.ignoredItems = src.ignoredItems or {}
+    o.ignoredCategories = arrayToLookup(src.ignoredCategories)
+    o.ignoredItems = arrayToLookup(src.ignoredItems)
     o.gasFillChance = src.gasFillChance or 0
     o.gasFillRange = src.gasFillRange or {0, 0}
     return o

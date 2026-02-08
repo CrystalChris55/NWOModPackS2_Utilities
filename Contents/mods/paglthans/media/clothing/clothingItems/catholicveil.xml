@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Skinned\Clothes\M_catholicveil</m_MaleModel>
+    <m_FemaleModel>Skinned\Clothes\F_catholicveil</m_FemaleModel>
+    <m_GUID>502079cf-8990-4de0-ac62-7650b0c07242</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_HatCategory>nohair</m_HatCategory>
+	<m_MasksFolder></m_MasksFolder>
+ 	<m_MasksFolder>media/textures/Clothes/Hat/Masks</m_MasksFolder>
+	<textureChoices>catholicveilblack</textureChoices>
+	<textureChoices>catholicveillightbrown</textureChoices>
+	<textureChoices>catholicveilbrown</textureChoices>
+	<textureChoices>catholicveilred</textureChoices>
+	<textureChoices>catholicveilblonde</textureChoices>
+	<textureChoices>catholicveilblackblack</textureChoices>
+	<textureChoices>catholicveilblacklightbrown</textureChoices>
+	<textureChoices>catholicveilblackbrown</textureChoices>
+	<textureChoices>catholicveilblackred</textureChoices>
+	<textureChoices>catholicveilblackblonde</textureChoices>
+</clothingItem>
