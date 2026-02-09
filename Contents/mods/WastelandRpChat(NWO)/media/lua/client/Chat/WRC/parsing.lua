@@ -588,7 +588,19 @@ function WRC.Parsing.FormatMessage(parsedMessage)
     end
 
     if WRC.Meta.HasAdminHammer(parsedMessage.playerUsername) or parsedMessage.parts[1].type == "alert" then
-        message = WRC.ChatColors["admintag"] .. "[Admin] <IMAGE:Item_Hammer,".. fontHeight .. "," .. fontHeight .. ">" .. WL_Utils.MagicSpace .. message
+        local showAdminMarker = true
+        if WRC.Meta.IsAdminIconEnabled then
+            showAdminMarker = WRC.Meta.IsAdminIconEnabled(parsedMessage.playerUsername)
+        end
+        if showAdminMarker then
+            local iconTag = ""
+            if WRC.Meta.GetAdminIconTag then
+                iconTag = WRC.Meta.GetAdminIconTag(parsedMessage.playerUsername, fontHeight)
+            else
+                iconTag = " <IMAGE:Item_Hammer," .. fontHeight .. "," .. fontHeight .. ">"
+            end
+            message = WRC.ChatColors["admintag"] .. "[Admin]" .. iconTag .. WL_Utils.MagicSpace .. message
+        end
     end
 
     if parsedMessage.radioFrequency and parsedMessage.radioFrequency > 0 then

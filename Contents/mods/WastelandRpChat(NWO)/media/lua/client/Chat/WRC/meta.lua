@@ -58,6 +58,7 @@ local function changeModifer(modifer, enable)
 end
 
 local function getModifier(username, modifier)
+    if not WRC.PlayerModifiers or not username then return false end
     if not WRC.PlayerModifiers[username] then return false end
     if not WRC.PlayerModifiers[username][modifier] then return false end
     return true
@@ -719,6 +720,70 @@ function WRC.Meta.HasAdminHammer(username)
     return getModifier(username, "adminHammer")
 end
 
+local function normalizeAdminIconName(iconName)
+    local name = tostring(iconName or "")
+    if name == "" then
+        name = "Item_Hammer"
+    end
+    if not name:find("^Item_") then
+        name = "Item_" .. name
+    end
+    return name
+end
+
+local function canUseAdminIconSettings()
+    local player = getPlayer()
+    if not player or not player.getAccessLevel then
+        return false
+    end
+    return (player:getAccessLevel() or "None") == "Admin"
+end
+
+function WRC.Meta.GetAdminIcon(username)
+    local user = username or (getPlayer() and getPlayer():getUsername() or nil)
+    local iconName = "Item_Hammer"
+    if user and WRC.AdminIcons and WRC.AdminIcons[user] then
+        iconName = normalizeAdminIconName(WRC.AdminIcons[user])
+    end
+    return iconName
+end
+
+function WRC.Meta.SetAdminIcon(iconName)
+    if not canUseAdminIconSettings() then return end
+    local normalized = normalizeAdminIconName(iconName)
+    WRC.AdminIcons = WRC.AdminIcons or {}
+    WRC.AdminIcons[getPlayer():getUsername()] = normalized
+    sendClientCommand(getPlayer(), "WRC", "SetAdminIcon", {normalized})
+end
+
+function WRC.Meta.IsAdminIconEnabled(username)
+    local user = username or (getPlayer() and getPlayer():getUsername() or nil)
+    if user and WRC.AdminIconEnabled and WRC.AdminIconEnabled[user] ~= nil then
+        return WRC.AdminIconEnabled[user] == true
+    end
+    return true
+end
+
+function WRC.Meta.SetAdminIconEnabled(enabled)
+    if not canUseAdminIconSettings() then return end
+    local value = enabled == true
+    WRC.AdminIconEnabled = WRC.AdminIconEnabled or {}
+    WRC.AdminIconEnabled[getPlayer():getUsername()] = value
+    sendClientCommand(getPlayer(), "WRC", "SetAdminIconEnabled", {value})
+end
+
+function WRC.Meta.GetAdminIconTag(username, fontHeight)
+    if not WRC.Meta.IsAdminIconEnabled(username) then
+        return ""
+    end
+    local iconName = WRC.Meta.GetAdminIcon(username)
+    local iconTexture = getTexture(iconName)
+    if not iconTexture then
+        iconName = "Item_Hammer"
+    end
+    return " <IMAGE:" .. iconName .. "," .. tostring(fontHeight) .. "," .. tostring(fontHeight) .. ">"
+end
+
 function WRC.Meta.EnableNpcTag()
     if not WL_Utils.canModerate(getPlayer()) then return end
     changeModifer("npcTag", true)
@@ -1133,80 +1198,7 @@ function WRC.Meta.OpenChatColorsSoundsMenu()
 end
 
 function WRC.Meta.CreateAdminContext(context, myPlayer, players)
-    local adminOption = context:insertOptionAfter("RP Chat Settings", "RP Chat Admin", nil, nil)
-    local adminContext = context:getNew(context)
-    context:addSubMenu(adminOption, adminContext)
-
-    if WRC.Meta.HasAdminHammer(myPlayer:getUsername()) then
-        adminContext:addOption("Disable Admin Hammer", "off", WRC.Commands.Hammer)
-    else
-        adminContext:addOption("Enable Admin Hammer", "on", WRC.Commands.Hammer)
-    end
-
-    if WRC.Meta.HasNpcTag(myPlayer:getUsername()) then
-        adminContext:addOption("Disable NPC Tag", "off", WRC.Commands.NpcTag)
-    else
-        adminContext:addOption("Enable NPC Tag", "on", WRC.Commands.NpcTag)
-    end
-
-    if WRC.Meta.DisableOverride then
-        adminContext:addOption("Enable Admin Chat Override", "on", WRC.Commands.Override)
-    else
-        adminContext:addOption("Disable Admin Chat Override", "off", WRC.Commands.Override)
-    end
-
-    if WRC.Meta.GetRadioJammer() then
-        adminContext:addOption("Disable Radio Jammer", "off", WRC.Commands.RadioJammer)
-    else
-        adminContext:addOption("Enable Radio Jammer", "on", WRC.Commands.RadioJammer)
-    end
-
-    local usernames = {}
-    for i=0,players:size()-1 do
-        local username = players:get(i):getUsername()
-        table.insert(usernames, {WRC.Meta.GetName(username) .. " (" .. username .. ")", username})
-    end
-    local languages = {}
-    for code, language in pairs(WRC.Languages) do
-        table.insert(languages, {language.name .. " (" .. code .. ")", code})
-    end
-    table.sort(usernames, function (a,b) return a[1] < b[1] end)
-    table.sort(languages, function (a,b) return a[1] < b[1] end)
-
-    adminContext:addOption("Language Manager", adminContext, function(args)
-        NWOAT_LanguageMenu:new()
-    end)
-
-    local addLangOption = adminContext:addOption("Add Language", nil, nil)
-    local addLangContext = adminContext:getNew(adminContext)
-    adminContext:addSubMenu(addLangOption, addLangContext)
-    for _,p in ipairs(usernames) do
-        local userDisplayName = p[1]
-        local username = p[2]
-        local playerOption = addLangContext:addOption(userDisplayName, nil, nil)
-        local playerContext = addLangContext:getNew(addLangContext)
-        addLangContext:addSubMenu(playerOption, playerContext)
-        for _, l in ipairs(languages) do
-            local languageDisplayName = l[1]
-            local code = l[2]
-            playerContext:addOption(languageDisplayName, '"' .. username .. '" ' .. code, WRC.Commands.AddLang)
-        end
-    end
-    local removeLangOption = adminContext:addOption("Remove Language", nil, nil)
-    local removeLangContext = adminContext:getNew(adminContext)
-    adminContext:addSubMenu(removeLangOption, removeLangContext)
-    for _,p in ipairs(usernames) do
-        local userDisplayName = p[1]
-        local username = p[2]
-        local playerOption = removeLangContext:addOption(userDisplayName, nil, nil)
-        local playerContext = removeLangContext:getNew(removeLangContext)
-        removeLangContext:addSubMenu(playerOption, playerContext)
-        for _, l in ipairs(languages) do
-            local languageDisplayName = l[1]
-            local code = l[2]
-            playerContext:addOption(languageDisplayName, '"' .. username .. '" ' .. code, WRC.Commands.RemoveLang)
-        end
-    end
+    -- Deprecated: Admin controls now live in the Chat Colors/Sounds menu Admin tab.
 end
 
 Events.OnLoad.Add(function()

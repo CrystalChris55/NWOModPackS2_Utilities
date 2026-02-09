@@ -1,6 +1,8 @@
 if not isClient() then return end
 
 require "ISUI/ISCollapsableWindow"
+require "ISUI/ISScrollingListBox"
+require "ISUI/ISComboBox"
 
 ChatColorsMenu = ISCollapsableWindow:derive("ChatColorsMenu")
 
@@ -21,7 +23,10 @@ function ChatColorsMenu:new(x, y, width, height)
     o.colorTabControls = {}
     o.soundTabControls = {}
     o.diceTabControls = {}
+    o.adminTabControls = {}
     o.diceColorSettings = {}
+    o.adminIconOptions = nil
+    o.selectedAdminIcon = "Item_Hammer"
     return o
 end
 
@@ -52,11 +57,22 @@ function ChatColorsMenu:getExamplePlayerNameColor()
     return self:parseColorString(WRC.ChatColors["playerDefault"])
 end
 
+function ChatColorsMenu:isAdminUser()
+    local player = getPlayer()
+    if not player or not player.getAccessLevel then
+        return false
+    end
+    local access = player:getAccessLevel() or "None"
+    return access == "Admin"
+end
+
 function ChatColorsMenu:registerTabControl(control, tabKey)
     if tabKey == "sounds" then
         table.insert(self.soundTabControls, control)
     elseif tabKey == "dice" then
         table.insert(self.diceTabControls, control)
+    elseif tabKey == "admin" then
+        table.insert(self.adminTabControls, control)
     else
         table.insert(self.colorTabControls, control)
     end
@@ -76,6 +92,9 @@ function ChatColorsMenu:updateTabButtons()
     if self.diceTabButton then
         self.diceTabButton:setTitle(self.activeTab == "dice" and "[Dice]" or "Dice")
     end
+    if self.adminTabButton then
+        self.adminTabButton:setTitle(self.activeTab == "admin" and "[Admin]" or "Admin")
+    end
     if self.soundsTabButton then
         self.soundsTabButton:setTitle(self.activeTab == "sounds" and "[Sound Settings]" or "Sound Settings")
     end
@@ -89,8 +108,15 @@ function ChatColorsMenu:setActiveTab(tabKey)
     for _, control in ipairs(self.diceTabControls) do
         control:setVisible(tabKey == "dice")
     end
+    for _, control in ipairs(self.adminTabControls) do
+        control:setVisible(tabKey == "admin")
+    end
     for _, control in ipairs(self.soundTabControls) do
         control:setVisible(tabKey == "sounds")
+    end
+    if tabKey == "admin" then
+        self:clearAdminIconSearch(true)
+        self:clearAdminPlayerSearch(true)
     end
     self:updateTabButtons()
 end
@@ -128,6 +154,14 @@ function ChatColorsMenu:populatePanel()
     self.diceTabButton:instantiate()
     self.diceTabButton.tabKey = "dice"
     self:addChild(self.diceTabButton)
+
+    if self:isAdminUser() then
+        self.adminTabButton = ISButton:new(448, tabY, 140, 24, "Admin", self, ChatColorsMenu.onTabButtonClick)
+        self.adminTabButton:initialise()
+        self.adminTabButton:instantiate()
+        self.adminTabButton.tabKey = "admin"
+        self:addChild(self.adminTabButton)
+    end
     
     self.colorSettings = {
         {
@@ -143,7 +177,7 @@ function ChatColorsMenu:populatePanel()
                 {text=self:getExamplePlayerNameText(" "), colorGetter=function() return self:getExamplePlayerNameColor() end},
                 {text="says", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end},
                 {text=", \"Hello there!\"", colorGetter=function() return self:parseColorString(WRC.Meta.GetSayColor()) end},
-                {text=" as he smiles.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
+                {text=" as they smiles.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
             }
         },
         {
@@ -197,7 +231,7 @@ function ChatColorsMenu:populatePanel()
                 {text=self:getExamplePlayerNameText(" "), colorGetter=function() return self:getExamplePlayerNameColor() end},
                 {text="whispers", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end},
                 {text=", \"Psst...\"", colorGetter=function() return self:parseColorString(WRC.Meta.GetWhisperVolumeColor()) end},
-                {text=" as he leans in.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
+                {text=" as they lean in.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
             }
         },
         {
@@ -229,7 +263,7 @@ function ChatColorsMenu:populatePanel()
                 {text=self:getExamplePlayerNameText(" "), colorGetter=function() return self:getExamplePlayerNameColor() end},
                 {text="loudly says", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end},
                 {text=", \"Watch out!\"", colorGetter=function() return self:parseColorString(WRC.Meta.GetLoudVolumeColor()) end},
-                {text=" as he points ahead.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
+                {text=" as they point ahead.", colorGetter=function() return self:parseColorString(WRC.Meta.GetEmoteColor()) end}
             }
         },
         {
@@ -470,6 +504,10 @@ function ChatColorsMenu:populatePanel()
     local soundCardWidth = 520
     local soundCardX = math.floor((self.width - soundCardWidth) / 2)
     self:createSoundSettings(soundCardX, y + 4, soundCardWidth)
+
+    if self:isAdminUser() then
+        self:createAdminSettings(10, y + 4, self.width - 20)
+    end
     
     local buttonY = y + 850
     self.okButton = ISButton:new(self.width - 120, buttonY, 100, 25, "OK", self, ChatColorsMenu.onOK)
@@ -763,6 +801,580 @@ function ChatColorsMenu:onSoundOptionStep(button)
 
     button.soundSetter(options[nextIndex].id)
     self:refreshSoundSelectorLabel(button.soundLabel, button.soundGetter)
+end
+
+function ChatColorsMenu:getAdminIconOptions()
+    if self.adminIconOptions then
+        return self.adminIconOptions
+    end
+
+    local seen = {}
+    local options = {}
+    local function addIconName(iconName)
+        local icon = tostring(iconName or "")
+        if icon == "" then return end
+        if not icon:find("^Item_") then
+            icon = "Item_" .. icon
+        end
+        if seen[icon] then return end
+        if getTexture(icon) then
+            seen[icon] = true
+            table.insert(options, icon)
+        end
+    end
+
+    addIconName("Item_Hammer")
+
+    if getAllItems then
+        local allItems = getAllItems()
+        if allItems and allItems.size then
+            for i = 0, allItems:size() - 1 do
+                local item = allItems:get(i)
+                if item and item.getIcon then
+                    addIconName(item:getIcon())
+                end
+            end
+        end
+    end
+
+    table.sort(options, function(a, b)
+        return tostring(a or "") < tostring(b or "")
+    end)
+    self.adminIconOptions = options
+    return self.adminIconOptions
+end
+
+function ChatColorsMenu:refreshAdminIconPreview()
+    if not self.adminIconPreviewPanel then return end
+    if not self.selectedAdminIcon or self.selectedAdminIcon == "" then
+        self.selectedAdminIcon = "Item_Hammer"
+    end
+    self.adminIconPreviewPanel.iconName = self.selectedAdminIcon
+    if self.adminSelectedIconLabel then
+        self:setLabelText(self.adminSelectedIconLabel, self.selectedAdminIcon)
+    end
+end
+
+function ChatColorsMenu:refreshAdminIconList()
+    if not self.adminIconList then return end
+    local searchText = ""
+    if self.adminIconSearchEntry then
+        searchText = string.lower(tostring(self.adminIconSearchEntry:getText() or ""))
+    end
+
+    local previousSelection = self.selectedAdminIcon
+    local options = self:getAdminIconOptions()
+    self.adminIconList:clear()
+
+    local selectedIndex = 0
+    local rowCount = 0
+    for _, iconName in ipairs(options) do
+        local safeIconName = tostring(iconName or "")
+        local lowerName = string.lower(safeIconName)
+        if searchText == "" or string.find(lowerName, searchText, 1, true) then
+            local data = {
+                iconName = safeIconName,
+                texture = getTexture(safeIconName)
+            }
+            self.adminIconList:addItem(safeIconName, data)
+            rowCount = rowCount + 1
+            if safeIconName == previousSelection then
+                selectedIndex = rowCount
+            end
+        end
+    end
+
+    local listItems = self.adminIconList.items or {}
+    selectedIndex = tonumber(selectedIndex) or 0
+    if selectedIndex > 0 then
+        self.adminIconList.selected = selectedIndex
+    elseif #listItems > 0 then
+        self.adminIconList.selected = 1
+        local first = listItems[1]
+        if first and first.item and first.item.iconName then
+            self.selectedAdminIcon = first.item.iconName
+        end
+    end
+
+    self:refreshAdminIconPreview()
+end
+
+function ChatColorsMenu:onAdminIconListMouseDown(item)
+    if not item or not item.item or not item.item.iconName then return end
+    self.selectedAdminIcon = item.item.iconName
+    self:refreshAdminIconPreview()
+end
+
+function ChatColorsMenu:onAdminIconSearchChanged()
+    self:refreshAdminIconList()
+end
+
+function ChatColorsMenu:clearAdminIconSearch(refreshList)
+    if self.adminIconSearchEntry then
+        local currentText = tostring(self.adminIconSearchEntry:getText() or "")
+        if currentText ~= "" then
+            self.adminIconSearchEntry:setText("")
+        end
+    end
+    if refreshList and self.adminIconList then
+        self:refreshAdminIconList()
+    end
+end
+
+function ChatColorsMenu:onAdminIconApply()
+    local selected = self.adminIconList and self.adminIconList.selected or 0
+    local row = self.adminIconList and self.adminIconList.items and self.adminIconList.items[selected] or nil
+    if not row or not row.item or not row.item.iconName then return end
+
+    self.selectedAdminIcon = row.item.iconName
+    if WRC.Meta and WRC.Meta.SetAdminIcon then
+        WRC.Meta.SetAdminIcon(self.selectedAdminIcon)
+    end
+    self:clearAdminIconSearch(true)
+    self:refreshAdminIconPreview()
+end
+
+function ChatColorsMenu:getSelectedComboData(combo)
+    if not combo then return nil end
+    local selectedIndex = combo.selected or 0
+    if selectedIndex <= 0 then return nil end
+    return combo:getOptionData(selectedIndex)
+end
+
+function ChatColorsMenu:addLocalInfo(text)
+    if WL_Utils and WL_Utils.addInfoToChat then
+        WL_Utils.addInfoToChat(tostring(text or ""))
+    end
+end
+
+function ChatColorsMenu:refreshAdminPlayerOptions()
+    if not self.adminPlayerList then return end
+    local currentlySelected = self:getSelectedAdminPlayerUsername()
+    local searchText = ""
+    if self.adminPlayerSearchEntry then
+        searchText = string.lower(tostring(self.adminPlayerSearchEntry:getText() or ""))
+    end
+    self.adminPlayerList:clear()
+
+    local players = {}
+    local onlinePlayers = getOnlinePlayers()
+    if onlinePlayers then
+        for i = 0, onlinePlayers:size() - 1 do
+            local player = onlinePlayers:get(i)
+            if player then
+                local username = player:getUsername()
+                local displayName = WRC.Meta.GetName and WRC.Meta.GetName(username) or username
+                table.insert(players, {
+                    label = tostring(displayName) .. " (" .. tostring(username) .. ")",
+                    username = username
+                })
+            end
+        end
+    end
+
+    table.sort(players, function(a, b)
+        return tostring(a.label or "") < tostring(b.label or "")
+    end)
+    local selectedIndex = 0
+    local rowCount = 0
+    for i, playerData in ipairs(players) do
+        local lowerLabel = string.lower(tostring(playerData.label or ""))
+        local lowerUser = string.lower(tostring(playerData.username or ""))
+        if searchText == ""
+            or string.find(lowerLabel, searchText, 1, true)
+            or string.find(lowerUser, searchText, 1, true) then
+            self.adminPlayerList:addItem(playerData.label, playerData)
+            rowCount = rowCount + 1
+            if currentlySelected and currentlySelected == playerData.username then
+                selectedIndex = rowCount
+            end
+        end
+    end
+
+    local listItems = self.adminPlayerList.items or {}
+    if selectedIndex > 0 then
+        self.adminPlayerList.selected = selectedIndex
+    elseif #listItems > 0 then
+        self.adminPlayerList.selected = 1
+    end
+end
+
+function ChatColorsMenu:getSelectedAdminPlayerUsername()
+    local list = self.adminPlayerList
+    if not list then return nil end
+    local selectedIndex = tonumber(list.selected) or 0
+    if selectedIndex <= 0 then return nil end
+    local row = list.items and list.items[selectedIndex] or nil
+    if not row or not row.item then return nil end
+    return row.item.username
+end
+
+function ChatColorsMenu:onAdminPlayerListMouseDown(item)
+    if not item then return end
+    local index = item.index or tonumber(item) or 0
+    if index <= 0 then return end
+    if self.adminPlayerList then
+        self.adminPlayerList.selected = index
+    end
+end
+
+function ChatColorsMenu:onAdminPlayerSearchChanged()
+    self:refreshAdminPlayerOptions()
+end
+
+function ChatColorsMenu:clearAdminPlayerSearch(refreshList)
+    if self.adminPlayerSearchEntry then
+        local currentText = tostring(self.adminPlayerSearchEntry:getText() or "")
+        if currentText ~= "" then
+            self.adminPlayerSearchEntry:setText("")
+        end
+    end
+    if refreshList and self.adminPlayerList then
+        self:refreshAdminPlayerOptions()
+    end
+end
+
+function ChatColorsMenu:refreshAdminLanguageOptions()
+    if not self.adminLanguageCombo then return end
+    local currentlySelected = self:getSelectedComboData(self.adminLanguageCombo)
+    self.adminLanguageCombo:clear()
+
+    local languages = {}
+    for code, language in pairs(WRC.Languages or {}) do
+        table.insert(languages, {
+            code = code,
+            label = tostring(language.name) .. " (" .. tostring(code) .. ")"
+        })
+    end
+    table.sort(languages, function(a, b)
+        return tostring(a.label or "") < tostring(b.label or "")
+    end)
+
+    local selectedIndex = 1
+    for i, languageData in ipairs(languages) do
+        self.adminLanguageCombo:addOptionWithData(languageData.label, languageData.code)
+        if currentlySelected and currentlySelected == languageData.code then
+            selectedIndex = i
+        end
+    end
+
+    if #languages > 0 then
+        self.adminLanguageCombo.selected = selectedIndex
+    end
+end
+
+function ChatColorsMenu:onAdminLanguageAction(button)
+    local username = self:getSelectedAdminPlayerUsername()
+    local languageCode = self:getSelectedComboData(self.adminLanguageCombo)
+    if not username or not languageCode then return end
+
+    local myPlayer = getPlayer()
+    if not myPlayer then return end
+
+    local isAddAction = button and button.isAddLanguage
+    local languageName = languageCode
+    if WRC.Languages and WRC.Languages[languageCode] and WRC.Languages[languageCode].name then
+        languageName = WRC.Languages[languageCode].name
+    end
+
+    local displayName = username
+    if WRC.Meta and WRC.Meta.GetName then
+        local name = WRC.Meta.GetName(username)
+        if name and name ~= "" then
+            displayName = tostring(name) .. " (" .. tostring(username) .. ")"
+        end
+    end
+
+    if username == myPlayer:getUsername() then
+        if isAddAction then
+            WRC.Meta.AddKnownLanguage(languageCode)
+            self:addLocalInfo("Added language " .. tostring(languageName) .. " to " .. displayName .. ".")
+        else
+            WRC.Meta.RemoveKnownLanguage(languageCode)
+            self:addLocalInfo("Removed language " .. tostring(languageName) .. " from " .. displayName .. ".")
+        end
+        self:clearAdminPlayerSearch(true)
+        return
+    end
+
+    if isAddAction then
+        WRC.Meta.AddLanguageTo(username, languageCode)
+        self:addLocalInfo("Added language " .. tostring(languageName) .. " to " .. displayName .. ".")
+    else
+        WRC.Meta.RemoveLanguageFrom(username, languageCode)
+        self:addLocalInfo("Removed language " .. tostring(languageName) .. " from " .. displayName .. ".")
+    end
+    self:clearAdminPlayerSearch(true)
+end
+
+function ChatColorsMenu:onAdminToggleButton(button)
+    if not button or not button.toggleGetter or not button.toggleSetter then return end
+    local newValue = not button.toggleGetter()
+    button.toggleSetter(newValue)
+    self:applyCheckboxVisual(button, newValue)
+end
+
+function ChatColorsMenu:createAdminSettings(x, y, width)
+    local controls = {}
+    local function add(control)
+        self:addChild(control)
+        table.insert(controls, control)
+    end
+
+    local label = ISLabel:new(x, y, FONT_HGT_SMALL, "Admin Settings:", 1, 1, 1, 1, UIFont.Small, true)
+    label:initialise()
+    label:instantiate()
+    add(label)
+
+    local sectionX = x - 5
+    local sectionWidth = width
+    local sectionGap = 10
+    local sectionY = y + 18
+
+    local function addSectionCard(yy, height)
+        local card = ISPanel:new(sectionX, yy, sectionWidth, height)
+        card:initialise()
+        card:instantiate()
+        card.backgroundColor = {r = 0, g = 0, b = 0, a = 0}
+        card.borderColor = {r = 0.45, g = 0.45, b = 0.45, a = 1}
+        add(card)
+    end
+
+    local function makeToggleSection(yy, title, description, getter, setter)
+        local sectionHeight = 56
+        addSectionCard(yy, sectionHeight)
+
+        local checkbox = ISButton:new(x + 6, yy + 8, 22, 20, "", self, ChatColorsMenu.onAdminToggleButton)
+        checkbox:initialise()
+        checkbox:instantiate()
+        checkbox.toggleGetter = getter
+        checkbox.toggleSetter = setter
+        checkbox.borderColor = {r = 0.65, g = 0.65, b = 0.65, a = 1}
+        checkbox.backgroundColor = {r = 0.1, g = 0.1, b = 0.1, a = 0.8}
+        checkbox.backgroundColorMouseOver = {r = 0.2, g = 0.2, b = 0.2, a = 0.9}
+        self:applyCheckboxVisual(checkbox, getter())
+        add(checkbox)
+
+        local titleLabel = ISLabel:new(x + 34, yy + 10, FONT_HGT_SMALL, title, 1, 1, 1, 1, UIFont.Small, true)
+        titleLabel:initialise()
+        titleLabel:instantiate()
+        add(titleLabel)
+
+        local descLabel = ISLabel:new(x + 34, yy + 24, FONT_HGT_SMALL, description, 0.75, 0.75, 0.75, 1, UIFont.Small, true)
+        descLabel:initialise()
+        descLabel:instantiate()
+        add(descLabel)
+
+        return yy + sectionHeight + sectionGap
+    end
+
+    local me = getPlayer()
+    local myUsername = me and me:getUsername() or ""
+
+    sectionY = makeToggleSection(
+        sectionY,
+        "NPC Tag",
+        "Toggles [NPC] chat tag for your messages.",
+        function() return WRC.Meta.HasNpcTag(myUsername) end,
+        function(value)
+            if value then WRC.Meta.EnableNpcTag() else WRC.Meta.DisableNpcTag() end
+        end
+    )
+
+    sectionY = makeToggleSection(
+        sectionY,
+        "Admin Chat Override",
+        "Bypasses roleplay chat restrictions.",
+        function() return not WRC.Meta.DisableOverride end,
+        function(value)
+            WRC.Meta.DisableOverride = not value
+            if value == true then
+                self:addLocalInfo("Admin chat override enabled.")
+            else
+                self:addLocalInfo("Admin chat override disabled.")
+            end
+        end
+    )
+
+    sectionY = makeToggleSection(
+        sectionY,
+        "Radio Jammer",
+        "Blocks radio delivery for players.",
+        function() return WRC.Meta.GetRadioJammer() == true end,
+        function(value)
+            WRC.Meta.SetRadioJammer(value == true)
+            if value == true then
+                self:addLocalInfo("Radio jammer enabled.")
+            else
+                self:addLocalInfo("Radio jammer disabled.")
+            end
+        end
+    )
+
+    local iconSectionHeight = 286
+    addSectionCard(sectionY, iconSectionHeight)
+
+    local iconTitle = ISLabel:new(x + 6, sectionY + 10, FONT_HGT_SMALL, "Admin Icon", 1, 1, 1, 1, UIFont.Small, true)
+    iconTitle:initialise()
+    iconTitle:instantiate()
+    add(iconTitle)
+
+    local iconToggle = ISButton:new(x + 6, sectionY + 28, 22, 20, "", self, ChatColorsMenu.onAdminToggleButton)
+    iconToggle:initialise()
+    iconToggle:instantiate()
+    iconToggle.toggleGetter = function() return WRC.Meta.IsAdminIconEnabled(myUsername) end
+    iconToggle.toggleSetter = function(value) WRC.Meta.SetAdminIconEnabled(value == true) end
+    iconToggle.borderColor = {r = 0.65, g = 0.65, b = 0.65, a = 1}
+    iconToggle.backgroundColor = {r = 0.1, g = 0.1, b = 0.1, a = 0.8}
+    iconToggle.backgroundColorMouseOver = {r = 0.2, g = 0.2, b = 0.2, a = 0.9}
+    self:applyCheckboxVisual(iconToggle, iconToggle.toggleGetter())
+    add(iconToggle)
+
+    local iconToggleLabel = ISLabel:new(x + 34, sectionY + 30, FONT_HGT_SMALL, "Show [Admin] tag and icon", 1, 1, 1, 1, UIFont.Small, true)
+    iconToggleLabel:initialise()
+    iconToggleLabel:instantiate()
+    add(iconToggleLabel)
+
+    local searchLabel = ISLabel:new(x + 6, sectionY + 56, FONT_HGT_SMALL, "Search:", 0.85, 0.85, 0.85, 1, UIFont.Small, true)
+    searchLabel:initialise()
+    searchLabel:instantiate()
+    add(searchLabel)
+
+    local searchEntry = ISTextEntryBox:new("", x + 58, sectionY + 54, sectionWidth - 70, 20)
+    searchEntry:initialise()
+    searchEntry:instantiate()
+    searchEntry.onTextChange = function() self:onAdminIconSearchChanged() end
+    add(searchEntry)
+    self.adminIconSearchEntry = searchEntry
+
+    local listY = sectionY + 80
+    local listH = 150
+    local iconList = ISScrollingListBox:new(x + 6, listY, sectionWidth - 12, listH)
+    iconList:initialise()
+    iconList:instantiate()
+    iconList.font = UIFont.Small
+    iconList.itemheight = 22
+    iconList.drawBorder = true
+    iconList.onmousedown = function(a, b)
+        local row = b or a
+        self:onAdminIconListMouseDown(row)
+    end
+    iconList.doDrawItem = function(listbox, yy, item, alt)
+        listbox:drawRectBorder(0, yy, listbox:getWidth(), listbox.itemheight - 1, 0.9, listbox.borderColor.r, listbox.borderColor.g, listbox.borderColor.b)
+        if listbox.selected == item.index then
+            listbox:drawRect(0, yy, listbox:getWidth(), listbox.itemheight - 1, 0.3, 0.4, 0.65, 0.2)
+        end
+        local data = item.item or {}
+        if data.texture then
+            listbox:drawTextureScaledAspect(data.texture, 4, yy + 2, 18, 18, 1.0, 1.0, 1.0, 1.0)
+        end
+        listbox:drawText(data.iconName or item.text, 28, yy + 3, 1, 1, 1, 1, UIFont.Small)
+        return yy + listbox.itemheight
+    end
+    add(iconList)
+    self.adminIconList = iconList
+
+    self.selectedAdminIcon = WRC.Meta.GetAdminIcon and WRC.Meta.GetAdminIcon(myUsername) or "Item_Hammer"
+
+    local selectedLabelTitle = ISLabel:new(x + 6, sectionY + 236, FONT_HGT_SMALL, "Selected:", 0.85, 0.85, 0.85, 1, UIFont.Small, true)
+    selectedLabelTitle:initialise()
+    selectedLabelTitle:instantiate()
+    add(selectedLabelTitle)
+
+    local selectedIconLabel = ISLabel:new(x + 66, sectionY + 236, FONT_HGT_SMALL, self.selectedAdminIcon, 1, 1, 1, 1, UIFont.Small, true)
+    selectedIconLabel:initialise()
+    selectedIconLabel:instantiate()
+    add(selectedIconLabel)
+    self.adminSelectedIconLabel = selectedIconLabel
+
+    local previewPanel = ISPanel:new(x + 6, sectionY + 252, sectionWidth - 130, 24)
+    previewPanel:initialise()
+    previewPanel:instantiate()
+    previewPanel.backgroundColor = {r = 0.08, g = 0.08, b = 0.08, a = 0.8}
+    previewPanel.borderColor = {r = 0.4, g = 0.4, b = 0.4, a = 1}
+    previewPanel.iconName = self.selectedAdminIcon
+    previewPanel.owner = self
+    previewPanel.render = function(panel)
+        ISPanel.render(panel)
+        local iconName = panel.iconName or "Item_Hammer"
+        local texture = getTexture(iconName)
+        if texture then
+            panel:drawTextureScaledAspect(texture, 4, 2, 20, 20, 1.0, 1.0, 1.0, 1.0)
+        end
+        panel:drawText(iconName, 28, 4, 1, 1, 1, 1, UIFont.Small)
+    end
+    add(previewPanel)
+    self.adminIconPreviewPanel = previewPanel
+
+    local applyIconButton = ISButton:new(x + sectionWidth - 116, sectionY + 252, 110, 24, "Apply Icon", self, ChatColorsMenu.onAdminIconApply)
+    applyIconButton:initialise()
+    applyIconButton:instantiate()
+    add(applyIconButton)
+
+    sectionY = sectionY + iconSectionHeight + sectionGap
+
+    local languageSectionHeight = 220
+    addSectionCard(sectionY, languageSectionHeight)
+
+    local langTitle = ISLabel:new(x + 6, sectionY + 10, FONT_HGT_SMALL, "Admin Language Tools", 1, 1, 1, 1, UIFont.Small, true)
+    langTitle:initialise()
+    langTitle:instantiate()
+    add(langTitle)
+
+    local playerLabel = ISLabel:new(x + 6, sectionY + 32, FONT_HGT_SMALL, "Player Search:", 0.85, 0.85, 0.85, 1, UIFont.Small, true)
+    playerLabel:initialise()
+    playerLabel:instantiate()
+    add(playerLabel)
+
+    local playerSearchEntry = ISTextEntryBox:new("", x + 96, sectionY + 30, sectionWidth - 102, 20)
+    playerSearchEntry:initialise()
+    playerSearchEntry:instantiate()
+    playerSearchEntry.onTextChange = function() self:onAdminPlayerSearchChanged() end
+    add(playerSearchEntry)
+    self.adminPlayerSearchEntry = playerSearchEntry
+
+    local playerList = ISScrollingListBox:new(x + 6, sectionY + 56, sectionWidth - 12, 88)
+    playerList:initialise()
+    playerList:instantiate()
+    playerList.font = UIFont.Small
+    playerList.itemheight = 22
+    playerList.drawBorder = true
+    playerList.onmousedown = function(a, b)
+        local row = b or a
+        self:onAdminPlayerListMouseDown(row)
+    end
+    add(playerList)
+    self.adminPlayerList = playerList
+
+    local languageLabel = ISLabel:new(x + 6, sectionY + 150, FONT_HGT_SMALL, "Language:", 0.85, 0.85, 0.85, 1, UIFont.Small, true)
+    languageLabel:initialise()
+    languageLabel:instantiate()
+    add(languageLabel)
+
+    local languageCombo = ISComboBox:new(x + 60, sectionY + 148, sectionWidth - 66, 20, self, nil)
+    languageCombo:initialise()
+    languageCombo:instantiate()
+    add(languageCombo)
+    self.adminLanguageCombo = languageCombo
+
+    local addLanguageButton = ISButton:new(x + 6, sectionY + 176, 110, 22, "Add Language", self, ChatColorsMenu.onAdminLanguageAction)
+    addLanguageButton:initialise()
+    addLanguageButton:instantiate()
+    addLanguageButton.isAddLanguage = true
+    add(addLanguageButton)
+
+    local removeLanguageButton = ISButton:new(x + 122, sectionY + 176, 126, 22, "Remove Language", self, ChatColorsMenu.onAdminLanguageAction)
+    removeLanguageButton:initialise()
+    removeLanguageButton:instantiate()
+    removeLanguageButton.isAddLanguage = false
+    add(removeLanguageButton)
+
+    self:refreshAdminPlayerOptions()
+    self:refreshAdminLanguageOptions()
+    self:refreshAdminIconList()
+    self:refreshAdminIconPreview()
+
+    self:registerTabControls(controls, "admin")
 end
 
 function ChatColorsMenu:createSoundSettings(x, y, width)

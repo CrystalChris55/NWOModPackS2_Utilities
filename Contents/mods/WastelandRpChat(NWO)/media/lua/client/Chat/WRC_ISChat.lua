@@ -262,9 +262,6 @@ function ISChat:onGearButtonClick()
         WRC.Meta.CreateActionsContext(context, myPlayer, players)
         WRC.Meta.CreateCharacterContext(context, myPlayer)
         WRC.Meta.CreateChatSettingsContext(context)
-        if WRC.Override(true) then
-            WRC.Meta.CreateAdminContext(context, myPlayer, players)
-        end
     end
 end
 

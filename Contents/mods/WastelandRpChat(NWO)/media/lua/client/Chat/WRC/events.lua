@@ -34,6 +34,10 @@ function WRC.Events.OnReceiveGlobalModData(key, modData)
         WRC.LimpRight = modData
     elseif key == "WRC_GlobalState" then
         WRC.GlobalState = modData
+    elseif key == "WRC_AdminIcons" then
+        WRC.AdminIcons = modData
+    elseif key == "WRC_AdminIconEnabled" then
+        WRC.AdminIconEnabled = modData
     end
 end
 
@@ -48,6 +52,8 @@ function WRC.Events.OnConnected()
     ModData.request("WRC_LimpLeft")
     ModData.request("WRC_LimpRight")
     ModData.request("WRC_GlobalState")
+    ModData.request("WRC_AdminIcons")
+    ModData.request("WRC_AdminIconEnabled")
 end
 
 function WRC.Events.onServerCommand(module, command, args)

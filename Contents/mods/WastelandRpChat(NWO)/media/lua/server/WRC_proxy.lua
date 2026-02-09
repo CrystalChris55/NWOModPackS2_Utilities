@@ -37,6 +37,37 @@ local function SetPlayerColor(player, r, g, b)
     ModData.transmit("WRC_PlayerColors")
 end
 
+local function canUseAdminOption(player)
+    if not player or not player.getAccessLevel then return false end
+    local access = player:getAccessLevel() or "None"
+    return access == "Admin"
+end
+
+local function SetAdminIcon(player, iconName)
+    if not canUseAdminOption(player) then return end
+    local username = player:getUsername()
+    PlayerDB.AdminIcons = PlayerDB.AdminIcons or {}
+    local icon = tostring(iconName or "")
+    if icon == "" then
+        icon = "Item_Hammer"
+    end
+    if not icon:find("^Item_") then
+        icon = "Item_" .. icon
+    end
+    PlayerDB.AdminIcons[username] = icon
+    ModData.add("WRC_AdminIcons", PlayerDB.AdminIcons)
+    ModData.transmit("WRC_AdminIcons")
+end
+
+local function SetAdminIconEnabled(player, enabled)
+    if not canUseAdminOption(player) then return end
+    local username = player:getUsername()
+    PlayerDB.AdminIconEnabled = PlayerDB.AdminIconEnabled or {}
+    PlayerDB.AdminIconEnabled[username] = enabled == true
+    ModData.add("WRC_AdminIconEnabled", PlayerDB.AdminIconEnabled)
+    ModData.transmit("WRC_AdminIconEnabled")
+end
+
 local function SetPlayerLanguage(player, language)
     if not player or not language then return end
     PlayerDB.PlayerLanguages[player:getUsername()] = language
@@ -161,6 +192,10 @@ local function onWRCCommand(module, command, sendingPlayer, args)
     elseif command == "SetModifier" then
         local direction, modifier = args[1], args[2]
         SetModifier(sendingPlayer, direction, modifier)
+    elseif command == "SetAdminIcon" then
+        SetAdminIcon(sendingPlayer, args and args[1] or nil)
+    elseif command == "SetAdminIconEnabled" then
+        SetAdminIconEnabled(sendingPlayer, args and args[1] or nil)
     elseif command == "InvitePrivate"
     or     command == "PrivateUnavailable"
     or     command == "AcceptPrivateInvite"
@@ -231,6 +266,8 @@ local function ProcessLastSeenTimes()
             PlayerDB.PlayerNames[username] = nil
             PlayerDB.PlayerAfk[username] = nil
             PlayerDB.PlayerStatus[username] = nil
+            PlayerDB.AdminIcons[username] = nil
+            PlayerDB.AdminIconEnabled[username] = nil
         end
     end
     ModData.add("WRC_LastSeenTimes", PlayerDB.LastSeenTimes)
@@ -244,6 +281,8 @@ local function ProcessLastSeenTimes()
     ModData.add("WRC_InjuredAbove", PlayerDB.InjuredAbove)
     ModData.add("WRC_LimpLeft", PlayerDB.LimpLeft)
     ModData.add("WRC_LimpRight", PlayerDB.LimpRight)
+    ModData.add("WRC_AdminIcons", PlayerDB.AdminIcons)
+    ModData.add("WRC_AdminIconEnabled", PlayerDB.AdminIconEnabled)
 end
 
 local function OnInitGlobalModData(isNewGame)
@@ -258,6 +297,8 @@ local function OnInitGlobalModData(isNewGame)
     PlayerDB.InjuredAbove = ModData.getOrCreate("WRC_InjuredAbove")
     PlayerDB.LimpLeft = ModData.getOrCreate("WRC_LimpLeft")
     PlayerDB.LimpRight = ModData.getOrCreate("WRC_LimpRight")
+    PlayerDB.AdminIcons = ModData.getOrCreate("WRC_AdminIcons")
+    PlayerDB.AdminIconEnabled = ModData.getOrCreate("WRC_AdminIconEnabled")
     GlobalState = ModData.getOrCreate("WRC_GlobalState")
 
     if GlobalState.radioJammer == nil then
