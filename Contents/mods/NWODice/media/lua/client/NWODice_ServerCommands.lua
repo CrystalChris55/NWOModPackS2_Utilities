@@ -178,9 +178,30 @@ function NWODiceServerCommands.SendMessage(args)
     NWODiceUtils.addLineInChat(message, messageArgs)
 end
 
+function NWODiceServerCommands.ReceiveNearbyPlayerHP(args)
+    local instance = ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
+    if not instance or not instance.updateNearbyPlayerHPEntry then
+        return
+    end
+
+    instance:updateNearbyPlayerHPEntry(args)
+end
+
+function NWODiceServerCommands.ReceiveAdminTrackerState(args)
+    local instance = ISNWODicePanelUI and ISNWODicePanelUI.instance or nil
+    if not instance or not instance.applyAdminTrackerStateFromServer then
+        return
+    end
+
+    instance:applyAdminTrackerStateFromServer(args)
+end
+
 local function OnServerCommand(module, command, args)
     if module == 'NWODice' then
-        NWODiceServerCommands[command](args)
+        local handler = NWODiceServerCommands[command]
+        if handler then
+            handler(args)
+        end
     end
 end
 

@@ -1,5 +1,14 @@
 -- NWODice_ClientCommands.lua
 local NWODiceClientCommands = {}
+local PLAYER_HP_SYNC_RADIUS = 65
+local DICE_ROLL_BROADCAST_RADIUS = 65
+local INITIATIVE_ROLL_BROADCAST_RADIUS = 65
+NWODiceClientCommands.playerHPStateByOnlineID = NWODiceClientCommands.playerHPStateByOnlineID or {}
+local DEFAULT_ADMIN_STATUS_EFFECTS = {
+    "Prone",
+    "Focus",
+    "Brace"
+}
 
 local function trim(str)
     return tostring(str or ""):gsub("^%s*(.-)%s*$", "%1")
@@ -24,6 +33,80 @@ local function getPlayersWithinRadius(originPlayer, radius)
 
     return nearbyPlayers
 end
+
+local function isAdminPlayer(player)
+    if not player or not player.getAccessLevel then
+        return false
+    end
+    return player:getAccessLevel() == "Admin"
+end
+
+local function nowMs()
+    if getTimestampMs then
+        return getTimestampMs()
+    end
+    return os.time() * 1000
+end
+
+local function cloneStringArray(values, fallback)
+    local out = {}
+    if type(values) == "table" then
+        for _, value in ipairs(values) do
+            local normalized = trim(value)
+            if normalized ~= "" then
+                table.insert(out, normalized)
+            end
+        end
+    end
+
+    if #out == 0 and type(fallback) == "table" then
+        for _, value in ipairs(fallback) do
+            table.insert(out, tostring(value))
+        end
+    end
+
+    return out
+end
+
+local function cloneTrackerPlayers(source)
+    local out = {}
+    if type(source) ~= "table" then
+        return out
+    end
+
+    for username, state in pairs(source) do
+        local normalizedUsername = trim(username)
+        if normalizedUsername ~= "" and type(state) == "table" then
+            local displayName = trim(state.displayName)
+            if displayName == "" then
+                displayName = normalizedUsername
+            end
+            out[normalizedUsername] = {
+                username = normalizedUsername,
+                displayName = displayName,
+                turnTaken = state.turnTaken == true,
+                statuses = cloneStringArray(state.statuses, nil)
+            }
+        end
+    end
+
+    return out
+end
+
+local function sanitizeAdminTrackerState(raw)
+    raw = type(raw) == "table" and raw or {}
+    return {
+        adminRoundCount = math.max(1, math.floor(tonumber(raw.adminRoundCount) or 1)),
+        adminStatusEffects = cloneStringArray(raw.adminStatusEffects, DEFAULT_ADMIN_STATUS_EFFECTS),
+        adminTrackerPlayers = cloneTrackerPlayers(raw.adminTrackerPlayers)
+    }
+end
+
+local function copyAdminTrackerState(state)
+    return sanitizeAdminTrackerState(state)
+end
+
+NWODiceClientCommands.adminTrackerState = sanitizeAdminTrackerState(NWODiceClientCommands.adminTrackerState)
 
 local weaponCategoryDisplayNames = {
     ["LongBlunt"] = "Shove the target",
@@ -158,7 +241,12 @@ function NWODiceClientCommands.SendDiceResult(args)
         args.displayName = character:getDescriptor():getForename()
     end
 
-    local nearbyPlayers = getPlayersWithinRadius(character, 50)
+    local broadcastRadius = DICE_ROLL_BROADCAST_RADIUS
+    if args.diceType == "Initiative" then
+        broadcastRadius = INITIATIVE_ROLL_BROADCAST_RADIUS
+    end
+
+    local nearbyPlayers = getPlayersWithinRadius(character, broadcastRadius)
     for _, p in ipairs(nearbyPlayers) do
         sendServerCommand(p, "NWODice", "SendDiceResult", args)
     end
@@ -168,9 +256,104 @@ function NWODiceClientCommands.SendMessage(args)
     local character = getPlayerByOnlineID(args.onlineID)
     if not character then return end
 
-    local nearbyPlayers = getPlayersWithinRadius(character, 50)
+    local nearbyPlayers = getPlayersWithinRadius(character, DICE_ROLL_BROADCAST_RADIUS)
     for _, p in ipairs(nearbyPlayers) do
         sendServerCommand(p, "NWODice", "SendMessage", args)
+    end
+end
+
+function NWODiceClientCommands.UpdatePlayerHealthState(args, sender)
+    if not sender then return end
+
+    local hp = tonumber(args and args.healthPoints)
+    if not hp then
+        return
+    end
+    local armourPoints = tonumber(args and args.armourPoints)
+    local armourType = trim(args and args.armourType or "")
+    if armourType == "" then
+        armourType = "No Armour"
+    end
+
+    local onlineID = sender:getOnlineID()
+    local entry = {
+        onlineID = onlineID,
+        username = sender:getUsername(),
+        displayName = sender:getDescriptor():getForename(),
+        healthPoints = math.floor(hp),
+        armourPoints = armourPoints and math.floor(armourPoints) or 0,
+        armourType = armourType,
+        updatedAt = nowMs()
+    }
+    NWODiceClientCommands.playerHPStateByOnlineID[onlineID] = entry
+
+    local nearbyPlayers = getPlayersWithinRadius(sender, PLAYER_HP_SYNC_RADIUS)
+    for _, p in ipairs(nearbyPlayers) do
+        if isAdminPlayer(p) then
+            sendServerCommand(p, "NWODice", "ReceiveNearbyPlayerHP", entry)
+        end
+    end
+end
+
+function NWODiceClientCommands.RequestNearbyPlayersHP(args, sender)
+    if not sender or not isAdminPlayer(sender) then
+        return
+    end
+
+    local nearbyPlayers = getPlayersWithinRadius(sender, PLAYER_HP_SYNC_RADIUS)
+    for _, nearbyPlayer in ipairs(nearbyPlayers) do
+        local onlineID = nearbyPlayer:getOnlineID()
+        local entry = NWODiceClientCommands.playerHPStateByOnlineID[onlineID]
+
+        if not entry then
+            local modData = nearbyPlayer:getModData()
+            local state = modData and modData.NWODicePanelState or nil
+            local hp = state and tonumber(state.healthPoints) or nil
+            local armourPoints = state and tonumber(state.armourPoints) or nil
+            local armourType = state and tostring(state.armourType or "No Armour") or "No Armour"
+            if hp or armourPoints then
+                entry = {
+                    onlineID = onlineID,
+                    username = nearbyPlayer:getUsername(),
+                    displayName = nearbyPlayer:getDescriptor():getForename(),
+                    healthPoints = hp and math.floor(hp) or nil,
+                    armourPoints = armourPoints and math.floor(armourPoints) or 0,
+                    armourType = armourType,
+                    updatedAt = nowMs()
+                }
+                NWODiceClientCommands.playerHPStateByOnlineID[onlineID] = entry
+            end
+        end
+
+        if entry then
+            sendServerCommand(sender, "NWODice", "ReceiveNearbyPlayerHP", entry)
+        end
+    end
+end
+
+function NWODiceClientCommands.RequestAdminTrackerState(args, sender)
+    if not sender or not isAdminPlayer(sender) then
+        return
+    end
+
+    NWODiceClientCommands.adminTrackerState = sanitizeAdminTrackerState(NWODiceClientCommands.adminTrackerState)
+    sendServerCommand(sender, "NWODice", "ReceiveAdminTrackerState",
+        copyAdminTrackerState(NWODiceClientCommands.adminTrackerState))
+end
+
+function NWODiceClientCommands.UpdateAdminTrackerState(args, sender)
+    if not sender or not isAdminPlayer(sender) then
+        return
+    end
+
+    NWODiceClientCommands.adminTrackerState = sanitizeAdminTrackerState(args)
+    local payload = copyAdminTrackerState(NWODiceClientCommands.adminTrackerState)
+
+    local nearbyPlayers = getPlayersWithinRadius(sender, PLAYER_HP_SYNC_RADIUS)
+    for _, p in ipairs(nearbyPlayers) do
+        if isAdminPlayer(p) then
+            sendServerCommand(p, "NWODice", "ReceiveAdminTrackerState", payload)
+        end
     end
 end
 
@@ -206,7 +389,7 @@ function NWODiceClientCommands.ManualInitiativeRoll(args, sender)
         message = label .. " Rolled Initiative, " .. baseRoll .. " " .. modifierString .. " = " .. totalResult .. "!"
     }
 
-    local nearbyPlayers = getPlayersWithinRadius(sender, 50)
+    local nearbyPlayers = getPlayersWithinRadius(sender, INITIATIVE_ROLL_BROADCAST_RADIUS)
     for _, p in ipairs(nearbyPlayers) do
         sendServerCommand(p, "NWODice", "SendDiceResult", payload)
     end

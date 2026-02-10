@@ -12,6 +12,24 @@ WRC.ISChatOriginal = WRC.ISChatOriginal or {}
 
 local fntSize = getTextManager():getFontFromEnum(UIFont.Small):getLineHeight()
 
+local function toggleNWODicePanel()
+    if not ISNWODicePanelUI then
+        pcall(require, "ISUI/ISNWODicePanelUI")
+    end
+
+    if not ISNWODicePanelUI then
+        return
+    end
+
+    if ISNWODicePanelUI.instance then
+        ISNWODicePanelUI.instance:close()
+    else
+        local ui = ISNWODicePanelUI:new(0, 0, getPlayer())
+        ui:initialise()
+        ui:addToUIManager()
+    end
+end
+
 WRC.ISChatOriginal.initialise = WRC.ISChatOriginal.initialise or ISChat.initialise
 function ISChat:initialise()
     WRC.ISChatOriginal.initialise(self)
@@ -189,7 +207,21 @@ WRC.ISChatOriginal.createChildren = WRC.ISChatOriginal.createChildren or ISChat.
 function ISChat:createChildren()
     WRC.ISChatOriginal.createChildren(self)
 
-    self.muteTypingButton = ISButton:new(self.gearButton:getX() - 30, 1, 20, 16, "", self, ISChat
+    self.dicePanelButton = ISButton:new(self.gearButton:getX() - 34, -1, 24, 20, "", self, ISChat
+        .onDicePanelButtonClick)
+    self.dicePanelButton.anchorRight = true
+    self.dicePanelButton.anchorLeft = false
+    self.dicePanelButton:initialise()
+    self.dicePanelButton.borderColor.a = 0.0
+    self.dicePanelButton.backgroundColor.a = 0.0
+    self.dicePanelButton.backgroundColorMouseOver.a = 0.0
+    self.dicePanelButton:setImage(getTexture("media/ui/dice.png"))
+    self.dicePanelButton:forceImageSize(24, 20)
+    self.dicePanelButton:setUIName("toggle dice panel")
+    self:addChild(self.dicePanelButton)
+    self.dicePanelButton:setVisible(true)
+
+    self.muteTypingButton = ISButton:new(self.dicePanelButton:getX() - 30, 1, 20, 16, "", self, ISChat
         .onMuteTypingButtonClick)
     self.muteTypingButton.anchorRight = true
     self.muteTypingButton.anchorLeft = false
@@ -353,6 +385,10 @@ function ISChat:onMuteTypingButtonClick()
     else
         self.muteTypingButton:setImage(getTexture("media/ui/WRC_typing_on.png"))
     end
+end
+
+function ISChat:onDicePanelButtonClick()
+    toggleNWODicePanel()
 end
 
 function ISChat:onChatSettingsButtonClick()
